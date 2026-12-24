@@ -200,7 +200,7 @@ def test_only_proven_no_drops(counted):
 
 def test_missing_row(counted):
     path = counted / "data/universe.csv"
-    path.write_text("\n".join(l for l in path.read_text("utf8").split("\n") if not l.startswith("238,")), "utf8",
+    path.write_text("\n".join(row for row in path.read_text("utf8").split("\n") if not row.startswith("238,")), "utf8",
                     newline="\n")
     assert any("universe.csv" in p for p in run.check())
 
@@ -509,8 +509,9 @@ def test_menu_does_not_fill_an_empty_page():
 
 
 @pytest.mark.parametrize("answer, proved", [("no", True), ("yes", False)])
-def test_menu_proves_only_no(monkeypatch, answer, proved):
+def test_menu_proves_only_no(project, monkeypatch, answer, proved):
     """Посетитель видит меню не сразу: оно показывает, что сервис для всех, но «да» должно стоять на самой странице."""
+    merge(project)
     links, prompts = "Pest control (/pest/)\nPool Service (/pool/)\nPainting (/painting/)", []
     monkeypatch.setattr(run, "page_text", lambda url: "Alpha for lawn care" + run.MENU + links)
     monkeypatch.setattr(run, "agent", lambda prompt, *a: prompts.append(prompt) or (
