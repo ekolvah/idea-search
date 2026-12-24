@@ -1,0 +1,50 @@
+# agent-process:managed
+# Rendered by the agent-process installer (init.py); rerun it instead of editing this file.
+name: auto-merge
+
+on:
+  # Every same-repository, non-draft PR merges on the person's approval and green required
+  # checks. `pull_request_target` runs the default branch's definition and checks out nothing,
+  # so no head edits or runs the job that reads the App's key (ADR 0051).
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # Deployable from the default branch only, so a pushed branch's workflow cannot read the key.
+    environment: auto-merge
+    steps:
+      # Without the client id or the key, which `init`'s post-merge step `merge-app` sets, the
+      # run warns and succeeds: a red check would block every PR on a step the agent cannot do.
+      - name: Check the App's client id and key
+        id: app
+        env:
+          AGENT_APP_CLIENT_ID: ${{ vars.AGENT_APP_CLIENT_ID }}
+          AGENT_APP_KEY: ${{ secrets.AGENT_APP_KEY }}
+        run: |
+          if [ -n "$AGENT_APP_CLIENT_ID" ] && [ -n "$AGENT_APP_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::AGENT_APP_CLIENT_ID or AGENT_APP_KEY is not set: auto-merge is not enabled; run agent-process init once the installation PR has merged"
+          fi
+
+      # The App's token, not GITHUB_TOKEN: a merge under GITHUB_TOKEN starts no workflow.
+      - name: Mint the App's token
+        id: token
+        if: steps.app.outputs.ready == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AGENT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AGENT_APP_KEY }}
+
+      - name: Enable auto-merge
+        if: steps.app.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge --auto --squash "$PR"
