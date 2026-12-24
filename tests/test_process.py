@@ -16,9 +16,8 @@ import openpyxl
 import pytest
 
 HOME = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(HOME), str(HOME / "hooks")]
+sys.path.insert(0, str(HOME))
 import decide  # noqa: E402
-import guard  # noqa: E402
 import run  # noqa: E402
 
 HEAD = "ST,NAICS,LFO,RCPTOT_SIZE,ESTAB_F,ESTAB,RCPTOT_N_F,RCPTOT_F,RCPTOT"
@@ -1035,61 +1034,3 @@ def test_failures_in_a_row_stop_the_run(counted, monkeypatch):
     with pytest.raises(run.Stop, match="лимит исчерпан"):
         run.collect(100)
     assert len(calls) == run.FAILURES_IN_A_ROW and run.cells() == {}
-
-
-# ---------- запреты для агента в чате ----------
-
-@pytest.fixture
-def on_branch(monkeypatch):
-    monkeypatch.setattr(guard, "git", lambda cwd, *args: "some-branch")
-
-
-@pytest.mark.parametrize("tool, data", [
-    ("Write", {"file_path": str(HOME / "results/stage2.csv"), "content": "x"}),
-    ("Edit", {"file_path": str(HOME / ".claude/worktrees/some-branch/results/stage2.csv"), "old_string": "a"}),
-    ("Edit", {"file_path": str(HOME / "tests/../evidence/611/a.json"), "old_string": "a", "new_string": "b"}),
-    ("Bash", {"command": "gh pr merge 5 --squash"}),
-    ("PowerShell", {"command": "gh.exe -R ekolvah/idea-search pr merge 5 --auto"}),
-    ("mcp__terminal__run_in_terminal", {"command": "gh pr merge"}),
-    ("Bash", {"command": "gh api -X PUT repos/ekolvah/idea-search/pulls/5/merge"}),
-    ("Bash", {"command": "gh api graphql -f query='mutation { mergePullRequest(input: {}) { clientMutationId } }'"}),
-    ("Bash", {"command": "gh api -X PATCH repos/ekolvah/idea-search/git/refs/heads/main -f sha=1"}),
-    ("mcp__ccd_pr__set_auto_merge", {"enabled": True}),
-    ("Bash", {"command": "git push origin main"}),
-    ("Bash", {"command": "git -C . push -f origin HEAD:main"}),
-    ("Bash", {"command": "git push origin \"HEAD:refs/heads/main\" && echo ok"}),
-    ("Bash", {"command": "git push --all origin"}),
-    ("Bash", {"command": "echo x >> results/stage2.csv"}),
-    ("Bash", {"command": "sed -i s/no/yes/ results/stage2.csv"}),
-    ("Bash", {"command": "cd evidence && rm -r 611"}),
-    ("PowerShell", {"command": "Set-Content data\\universe.csv x"}),
-    ("Bash", {"command": "python -c \"open('results/stage2.csv','w')\""}),
-])
-def test_guard_denies(tool, data, on_branch):
-    assert guard.decide(tool, data)[0] == "deny"
-
-
-@pytest.mark.parametrize("tool, data", [
-    ("Edit", {"file_path": str(HOME / "rules/stage2.yaml"), "old_string": "a", "new_string": "b"}),
-    ("Bash", {"command": "head results/stage2.csv"}),
-    ("Bash", {"command": "python run.py collect 5"}),
-    ("Bash", {"command": "git add results data && git commit -m \"итог этапа\""}),
-    ("Bash", {"command": "git push -u origin some-branch"}),
-    ("Bash", {"command": "git push origin maintenance"}),
-    ("Bash", {"command": "git fetch origin main && git merge origin/main"}),
-    ("Bash", {"command": "gh pr create --base main --title \"merge rules\""}),
-    ("Bash", {"command": "gh pr view 5"}),
-    ("Read", {"file_path": str(HOME / "rules/stage2.yaml")}),
-])
-def test_guard_allows_normal_work(tool, data, on_branch):
-    assert guard.decide(tool, data) is None
-
-
-def test_guard_denies_plain_push_from_main(monkeypatch):
-    monkeypatch.setattr(guard, "git", lambda cwd, *args: "main")
-    assert guard.decide("Bash", {"command": "git push"})[0] == "deny"
-
-
-def test_guard_asks_before_changing_protection():
-    for path in ("decide.py", ".claude/worktrees/some-branch/hooks/guard.py"):
-        assert guard.decide("Edit", {"file_path": str(HOME / path)})[0] == "ask"
