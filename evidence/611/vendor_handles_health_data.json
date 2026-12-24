@@ -1,0 +1,70 @@
+{
+ "code": "611",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-23T18:12:51+00:00",
+ "version": "8cdf1e8aa424fee4e04d1723c3d1979cfce89abce6fe7d55b8a90665431d1e49",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1675139,
+  "searches": [
+   {
+    "query": "does HIPAA apply to student information system software vendor schools FERPA not HIPAA vendor",
+    "ok": true
+   },
+   {
+    "query": "\"HIPAA does not apply\" edtech vendors student health records FERPA software company",
+    "ok": true
+   },
+   {
+    "query": "student information system vendor statement \"HIPAA does not apply to\" our company FERPA privacy FAQ SIS",
+    "ok": true
+   },
+   {
+    "query": "is our LMS / school software HIPAA compliant? \"HIPAA does not apply\" vendor FAQ schools \"we are not\" business associate education software",
+    "ok": true
+   },
+   {
+    "query": "Instructure Canvas OR PowerSchool OR Blackbaud HIPAA \"business associate\" statement education records not subject to HIPAA vendor",
+    "ok": true
+   },
+   {
+    "query": "\"Is Gradelink\" OR \"Classe365\" OR \"school management software\" \"HIPAA compliant?\" \"HIPAA does not apply\" student information system FAQ \"FERPA, not HIPAA\"",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://docs.blackbaud.com/communication-preferences/products/education",
+    "code": 403
+   },
+   {
+    "url": "https://mycabinetschoolhealth.com/feeds/blog/hipaa-compliance-software",
+    "code": 200
+   },
+   {
+    "url": "https://www.accountablehq.com/post/hipaa-doesn-t-apply-to-ferpa-education-records-here-s-why",
+    "code": 200
+   },
+   {
+    "url": "https://www.hipaavault.com/resources/ferpa-vs-hipaa/",
+    "code": 200
+   },
+   {
+    "url": "https://www.ofashandfire.com/blog/ferpa-compliance-edtech-software-guide",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": true,
+ "pages": [],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

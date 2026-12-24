@@ -1,0 +1,86 @@
+{
+ "code": "54194",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-23T18:10:16+00:00",
+ "version": "1efcd743e46d7153eaf2128e1fc55f705f3b9aa6f8016830cbaf16b63577db90",
+ "collected": {
+  "answer": "no",
+  "urls": [
+   "https://charthound.ai/blog/veterinary-data-security-compliance",
+   "https://www.forasoft.com/blog/article/veterinary-telemedicine-platform",
+   "https://obsidianridge.io/blog/compliance/veterinary-practice-cybersecurity-pet-data-hipaa"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1286961,
+  "searches": [
+   {
+    "query": "veterinary practice management software HIPAA does not apply to veterinary records vendor",
+    "ok": true
+   },
+   {
+    "query": "\"veterinary software\" \"HIPAA does not apply\" our platform pet records security vendor FAQ",
+    "ok": true
+   },
+   {
+    "query": "veterinary practice management software security page \"we are not subject to HIPAA\" OR \"HIPAA does not apply to veterinary software\" vendor",
+    "ok": true
+   },
+   {
+    "query": "veterinary software company \"HIPAA\" \"doesn't apply to veterinary\" we as software provider security practice management PIMS blog",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.vetsoftwarehub.com/article/best-veterinary-software-security-soc2-hipaa",
+    "code": 429
+   },
+   {
+    "url": "https://obsidianridge.io/blog/compliance/veterinary-practice-cybersecurity-pet-data-hipaa",
+    "code": 200
+   },
+   {
+    "url": "https://www.vetsoftwarehub.com/article/veterinary-compliance-software-2026-soc-2-hipaa-and-boards",
+    "code": 429
+   },
+   {
+    "url": "https://www.getvetscribe.com/blog/veterinary-ai-scribe-data-privacy",
+    "code": 200
+   },
+   {
+    "url": "https://charthound.ai/blog/veterinary-data-security-compliance",
+    "code": 200
+   },
+   {
+    "url": "https://charthound.ai/blog/veterinary-data-security-compliance",
+    "code": 200
+   },
+   {
+    "url": "https://www.forasoft.com/blog/article/veterinary-telemedicine-platform",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [
+  {
+   "url": "https://charthound.ai/blog/veterinary-data-security-compliance",
+   "page_sha256": "36a35c688be712a2d3fe8d871ca7c93bae9a0ed6ebf217cf5175e4c333dacc1c",
+   "page_chars": 12226,
+   "answer": "no",
+   "quote": "We built ChartHound with the assumption that veterinary practices deserve the same security standards as human healthcare software, even though no regulation requires it.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0233318
+  }
+ ],
+ "quote_found": true,
+ "verifier": "no",
+ "answer": "no"
+}

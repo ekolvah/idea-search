@@ -1,0 +1,1256 @@
+{
+ "code": "48411",
+ "question": "products",
+ "at": "2026-12-23T17:17:23+00:00",
+ "version": "9d6bec562a9e2e5351d0d0f04493d2659268f5cf48526ec1d6f80996bf3607e1",
+ "collected": {
+  "products": [
+   {
+    "name": "TruckingOffice",
+    "customers": [
+     "https://www.truckingoffice.com/pricing/",
+     "https://sourceforge.net/software/product/TruckingOffice/"
+    ],
+    "price": [
+     "https://www.truckingoffice.com/pricing/",
+     "https://sourceforge.net/software/product/TruckingOffice/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.selecthub.com/p/trucking-software/truckingoffice/"
+    ]
+   },
+   {
+    "name": "Dump Truck Dispatcher",
+    "customers": [
+     "https://www.sourceforge.net/software/product/Dump-Truck-Dispatcher",
+     "https://bulkhaulsoftware.com/"
+    ],
+    "price": [
+     "https://www.dumptruckdispatcher.com/pricing",
+     "https://www.sourceforge.net/software/product/Dump-Truck-Dispatcher"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.sourceforge.net/software/product/Dump-Truck-Dispatcher"
+    ]
+   },
+   {
+    "name": "ITS Dispatch",
+    "customers": [
+     "https://sourceforge.net/software/product/ITS-Dispatch/"
+    ],
+    "price": [
+     "https://www.selecthub.com/p/trucking-software/its-dispatch/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.selecthub.com/p/trucking-software/its-dispatch/"
+    ]
+   },
+   {
+    "name": "TruckX",
+    "customers": [
+     "https://sourceforge.net/software/product/TruckX/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/TruckX/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/TruckX/"
+    ]
+   },
+   {
+    "name": "TruckLogics",
+    "customers": [
+     "https://sourceforge.net/software/product/TruckLogics/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/TruckLogics/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.selecthub.com/p/trucking-software/rigbooks/"
+    ]
+   },
+   {
+    "name": "Rigbooks",
+    "customers": [
+     "https://rigbooks.com/"
+    ],
+    "price": [
+     "https://rigbooks.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "DumpTruckBoss",
+    "customers": [
+     "https://dumptruckboss.com/"
+    ],
+    "price": [
+     "https://dumptruckboss.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TruckBoss",
+    "customers": [
+     "https://gettruckboss.app/"
+    ],
+    "price": [
+     "https://gettruckboss.app/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "IronKlad Truck Pro",
+    "customers": [
+     "https://ironkladtruckpro.com/"
+    ],
+    "price": [
+     "https://ironkladtruckpro.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Truckbase",
+    "customers": [
+     "https://www.truckbase.com/pricing",
+     "https://sourceforge.net/software/product/Truckbase/"
+    ],
+    "price": [
+     "https://www.truckbase.com/pricing",
+     "https://sourceforge.net/software/product/Truckbase/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TenTrucks",
+    "customers": [
+     "https://tentrucks.com/pricing"
+    ],
+    "price": [
+     "https://tentrucks.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Trucking365",
+    "customers": [
+     "https://trucking365.io/en/tms-software-for-carriers",
+     "https://trucking365.io/en/pricing"
+    ],
+    "price": [
+     "https://trucking365.io/en/pricing",
+     "https://trucking365.io/en/tms-software-for-carriers"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Load Ledger",
+    "customers": [
+     "https://apps.apple.com/us/app/load-ledger/id6762313852"
+    ],
+    "price": [
+     "https://apps.apple.com/us/app/load-ledger/id6762313852"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Supertruck",
+    "customers": [
+     "https://supertruck.ai/"
+    ],
+    "price": [
+     "https://supertruck.ai/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "AxleVault",
+    "customers": [
+     "https://axlevault.com/"
+    ],
+    "price": [
+     "https://axlevault.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.6644165000000002,
+  "searches": [
+   {
+    "query": "local trucking dispatch software for dump truck owner operators pricing per month",
+    "ok": true
+   },
+   {
+    "query": "hot shot trucking software for owner operators $ per month",
+    "ok": true
+   },
+   {
+    "query": "dump truck ticketing software small fleet pricing monthly bootstrapped founder",
+    "ok": true
+   },
+   {
+    "query": "drayage dispatch software for small carriers pricing per month",
+    "ok": true
+   },
+   {
+    "query": "indiehackers trucking software solo founder owner operators subscription",
+    "ok": true
+   },
+   {
+    "query": "trucking software \"I built\" solo developer owner-operator TMS $ per month \"one-man\" OR \"family-owned\" small team trucking app",
+    "ok": true
+   },
+   {
+    "query": "site:play.google.com trucking owner operator app subscription per month review \"subscription\" trucker expenses loads",
+    "ok": true
+   },
+   {
+    "query": "sourceforge trucking software reviews owner operator \"cons\" TruckingOffice OR TruckLogics OR \"ITS Dispatch\" OR Truckbytes",
+    "ok": true
+   },
+   {
+    "query": "dispatch software for dump trucks \"per month\" small family-built founder truck owner created app haulers",
+    "ok": true
+   },
+   {
+    "query": "TMS for small carriers pricing page \"per month\" Truckbytes OR \"Toro TMS\" OR TruckLogger OR DispatchMVP OR HaulOps",
+    "ok": true
+   },
+   {
+    "query": "trucking software about us \"solo founder\" OR \"bootstrapped\" OR \"two-person team\" owner-operators monthly subscription trucker built this app",
+    "ok": true
+   },
+   {
+    "query": "news.ycombinator Show HN trucking dispatch software owner operators I built $ per month",
+    "ok": true
+   },
+   {
+    "query": "softwaresuggest OR selecthub trucking software reviews cons expensive TruckingOffice Rigbooks \"ITS Dispatch\" AscendTMS Truckbase user review complaint",
+    "ok": true
+   },
+   {
+    "query": "TruckLogics OR Motive OR TruckX app Google Play review \"per month\" complaint trucker subscription cancel charged sourceforge reviews trucking software",
+    "ok": true
+   },
+   {
+    "query": "ITS Dispatch pricing owner-operator $50 per month 1-2 trucks truckstop",
+    "ok": true
+   },
+   {
+    "query": "\"TruckingOffice\" OR \"Rigbooks\" family business small team about us founder trucking software company story",
+    "ok": true
+   },
+   {
+    "query": "sourceforge.net trucking TMS product user review \"expensive\" OR \"bugs\" owner operator software Truckbase Motive reviews sourceforge",
+    "ok": true
+   },
+   {
+    "query": "HaulStats OR EnvioHQ trucking solo founder built pricing per month",
+    "ok": true
+   },
+   {
+    "query": "small trucking app \"it's just me\" OR \"one-man team\" developer trucker load tracking subscription monthly indie",
+    "ok": true
+   },
+   {
+    "query": "dump truck OR hauling app founder \"I'm a solo developer\" OR \"we are a team of two\" truck drivers tickets invoicing monthly",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.truckingoffice.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://rigbooks.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.indiehackers.com/product/enviohq",
+    "code": 403
+   },
+   {
+    "url": "https://www.sourceforge.net/software/product/Dump-Truck-Dispatcher",
+    "code": 200
+   },
+   {
+    "url": "https://www.dumptruckdispatcher.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.itsdispatch.com/pricing.php",
+    "code": null
+   },
+   {
+    "url": "https://www.trucklogics.com/products/owner-operators",
+    "code": 403
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=ca.truxtrax",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.dat.unified",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TruckingOffice/",
+    "code": 200
+   },
+   {
+    "url": "https://bulkhaulsoftware.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.truxello.com/pricing",
+    "code": 404
+   },
+   {
+    "url": "https://tentrucks.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://trucking365.io/en/tms-software-for-carriers",
+    "code": 200
+   },
+   {
+    "url": "https://readytms.com/tms-flat-pricing-trucking",
+    "code": 200
+   },
+   {
+    "url": "https://truckbytes.com/pricing",
+    "code": null
+   },
+   {
+    "url": "https://www.truckstop.com/product/its-dispatch/",
+    "code": 403
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Rigbooks/",
+    "code": 404
+   },
+   {
+    "url": "https://ascendtms.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.truckbase.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.opervo.io/founder",
+    "code": 301
+   },
+   {
+    "url": "https://gettruckboss.app/",
+    "code": 200
+   },
+   {
+    "url": "https://ironkladtruckpro.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.truckieapp.com/",
+    "code": 200
+   },
+   {
+    "url": "https://axlevault.com/",
+    "code": 200
+   },
+   {
+    "url": "https://supertruck.ai/",
+    "code": 200
+   },
+   {
+    "url": "https://metruks.com/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TruckX/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/ITS-Dispatch/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/truckingoffice",
+    "code": 200
+   },
+   {
+    "url": "https://truckstop.com/product/its-dispatch/pricing/",
+    "code": 403
+   },
+   {
+    "url": "https://readytms.com/",
+    "code": 200
+   },
+   {
+    "url": "https://trucking365.io/en/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.rigbooks.com/about",
+    "code": 404
+   },
+   {
+    "url": "https://www.truckingoffice.com/about/",
+    "code": 404
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TruckLogics/",
+    "code": 200
+   },
+   {
+    "url": "https://www.selecthub.com/p/trucking-software/truckingoffice/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Motive/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.triplogpro",
+    "code": 200
+   },
+   {
+    "url": "https://haulstat-marketing.pages.dev/",
+    "code": 200
+   },
+   {
+    "url": "https://www.itsdispatch.com/",
+    "code": null
+   },
+   {
+    "url": "https://www.selecthub.com/p/trucking-software/rigbooks/",
+    "code": 200
+   },
+   {
+    "url": "https://www.selecthub.com/p/trucking-software/its-dispatch/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Truckbase/",
+    "code": 200
+   },
+   {
+    "url": "https://www.overdriveonline.com/business/article/14894675/loadpal-introduces-its-new-mobile-app-for-drivers",
+    "code": 403
+   },
+   {
+    "url": "https://apps.apple.com/us/app/load-ledger/id6762313852",
+    "code": 200
+   },
+   {
+    "url": "https://www.ccjdigital.com/ccj-innovators/article/15833480/one-fleet-owners-journey-through-ai-to-a-custom-tms",
+    "code": 403
+   },
+   {
+    "url": "https://dumptruckboss.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.haulgrid.net/",
+    "code": 200
+   },
+   {
+    "url": "https://haulmaps.com/",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/dtl-dump-truck-loads/id6677005707",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "min_products": 5,
+ "products": [
+  {
+   "name": "TruckingOffice",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.truckingoffice.com/pricing/",
+       "problem": "сайт закрыт",
+       "detail": "код 403"
+      },
+      {
+       "url": "https://sourceforge.net/software/product/TruckingOffice/",
+       "page_sha256": "2d9c830538d47d750769677ec81bdeabc9df8d6d547b1b37f2f6e363ebfeabfe",
+       "page_chars": 13419,
+       "answer": "yes",
+       "quote": "TruckingOffice is an online trucking management platform developed to support small and mid-sized trucking businesses with up to 10 trucks.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.037034000000000004
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.truckingoffice.com/pricing/",
+       "problem": "сайт закрыт",
+       "detail": "код 403"
+      },
+      {
+       "url": "https://sourceforge.net/software/product/TruckingOffice/",
+       "page_sha256": "913631cb5957b0603176c10932556b66515dca6bce62dd291fb72e09f105afda",
+       "page_chars": 13861,
+       "answer": "yes",
+       "quote": "How much does TruckingOffice cost? Pricing for TruckingOffice starts at $20.00/month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0260518
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://www.selecthub.com/p/trucking-software/truckingoffice/",
+       "page_sha256": "f12c0598c34eacdb6dd1ad18b3a60bd8f800be2171473d5fbca9f60ed3a8cd1a",
+       "page_chars": 16249,
+       "answer": "yes",
+       "quote": "A significant drawback highlighted by users is the absence of direct integration with QuickBooks, requiring manual data transfer for accounting purposes.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0292858
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Dump Truck Dispatcher",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.sourceforge.net/software/product/Dump-Truck-Dispatcher",
+       "page_sha256": "5d1365ccc5fea4f358bc8cb66b49b3a170b8ede8675b39e81a65ddfdefd514f9",
+       "page_chars": 18517,
+       "answer": "no",
+       "quote": "Dump Truck Dispatcher is an all-in-one cloud-based fleet management platform built specifically for the Bulk Haul Industry.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0354278
+      }
+     ],
+     "quote_found": true,
+     "verifier": "no",
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "ITS Dispatch",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/ITS-Dispatch/",
+       "page_sha256": "42590a7a8b31e0b6a6e49c5cdd3c535e078c5adde86a97eefe1ea5a60d2ba6fa",
+       "page_chars": 15931,
+       "answer": "yes",
+       "quote": "ITS Dispatch by Truckstop.com brings a powerful and intuitive Trucking and Freight Broker software that makes the managing and tracking of leads easy.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0318038
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.selecthub.com/p/trucking-software/its-dispatch/",
+       "page_sha256": "9cac141fd15f30374ae04274668c1c2436fb5a396d6d0120cf7c3bd3ca5075f8",
+       "page_chars": 14244,
+       "answer": "yes",
+       "quote": "Based on our most recent analysis, ITS Dispatch pricing starts at $75 (Monthly).",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0263978
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://www.selecthub.com/p/trucking-software/its-dispatch/",
+       "page_sha256": "9cac141fd15f30374ae04274668c1c2436fb5a396d6d0120cf7c3bd3ca5075f8",
+       "page_chars": 14244,
+       "answer": "yes",
+       "quote": "Some users have reported that ITS Dispatch lacks the flexibility to tailor the system to their specific needs, such as creating custom fields or workflows.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0283338
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "TruckX",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TruckX/",
+       "page_sha256": "1037a9f54bd8c51de4aa3343937a36c32913c66311ce5a49a5bd14b190069e47",
+       "page_chars": 21060,
+       "answer": "yes",
+       "quote": "Overall, TruckX's ELD product is a solid investment for trucking companies aiming to improve compliance and operational efficiency.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0405398
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TruckX/",
+       "page_sha256": "0354af2d7dede02a266277ac0ea026f8eaea63798b3a9646ea5e5badc7db3fe7",
+       "page_chars": 20816,
+       "answer": "yes",
+       "quote": "How much does TruckX cost? Pricing for TruckX starts at $30/month/per truck.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0366158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TruckX/",
+       "page_sha256": "3effffe0b4a812d079a3c062b8372fafeacfe0a2ef433abd16455036c32c82bd",
+       "page_chars": 20816,
+       "answer": "yes",
+       "quote": "There’s a downside though, initial configuration can be challenging and time-consuming. The process is not hard to follow, but for the person who isn’t familiar with ELD technology, it can be a bit frustrating.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0366598
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "TruckLogics",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TruckLogics/",
+       "page_sha256": "0234c890872a5acee1972514b590f9abca668ffaa6e8b79156d2716d7015b51f",
+       "page_chars": 14674,
+       "answer": "yes",
+       "quote": "Audience Trucking Business Owners or Managers Go to About page About TruckLogics TruckLogics is a web-based TMS platform",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0308898
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TruckLogics/",
+       "page_sha256": "ace8b0ae945fb5225bcdf38fc529b62d6c4293dbaf08db9bd3e3612d1a1f5761",
+       "page_chars": 14296,
+       "answer": "yes",
+       "quote": "How much does TruckLogics cost? Pricing for TruckLogics starts at $7.95/month/user.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0275318
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://www.selecthub.com/p/trucking-software/rigbooks/",
+       "page_sha256": "2e82d2803776e7ab6fe2ad56da91613b62e4cf02f48f75d25cea02ba89726aac",
+       "page_chars": 91124,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.08579780000000001,
+       "problem": "прочитано только начало"
+      }
+     ],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Rigbooks",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://rigbooks.com/",
+       "page_sha256": "04dead483eadb0a71d37c2e3350c4262671248170f087dec41dfc4cbbb256db5",
+       "page_chars": 15735,
+       "answer": "yes",
+       "quote": "Every aspect of Rigbooks is built to handle trucking bookkeeping, and trucking only.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0294778
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://rigbooks.com/",
+       "page_sha256": "04dead483eadb0a71d37c2e3350c4262671248170f087dec41dfc4cbbb256db5",
+       "page_chars": 15735,
+       "answer": "yes",
+       "quote": "Rigbooks is free for 30-days. After that it costs $19 per month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0272758
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "DumpTruckBoss",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://dumptruckboss.com/",
+       "page_sha256": "7bf5c6208d88359e76a7fb0512dff4342212f7b6579127439359aecacbbbd60b",
+       "page_chars": 9691,
+       "answer": "no",
+       "quote": "Built for dump truck owners — not generic businesses. DumpTruckBoss is designed around the way dump truck businesses actually work.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0232078
+      }
+     ],
+     "quote_found": true,
+     "verifier": "no",
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "TruckBoss",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://gettruckboss.app/",
+       "page_sha256": "7160b2baac51f29f23ead37fab07e86223cf7e636cc25abcd09dcd43c11f3406",
+       "page_chars": 7978,
+       "answer": "yes",
+       "quote": "You didn't get into trucking to be buried in paperwork. But that's where most owner-operators end up.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0210418
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://gettruckboss.app/",
+       "page_sha256": "7160b2baac51f29f23ead37fab07e86223cf7e636cc25abcd09dcd43c11f3406",
+       "page_chars": 7978,
+       "answer": "yes",
+       "quote": "Solo Owner-operator, 1 truck. $25 /mo Founding members: $19/mo for life",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0184618
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "IronKlad Truck Pro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://ironkladtruckpro.com/",
+       "page_sha256": "0f9ff8ff935665ad8325edf79d5082693d7e9f9b996184468a72e406bb03a9c4",
+       "page_chars": 5487,
+       "answer": "yes",
+       "quote": "Run your trucking business without the spreadsheets. The all-in-one app for owner-operators and small fleets.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0163398
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://ironkladtruckpro.com/",
+       "page_sha256": "0f9ff8ff935665ad8325edf79d5082693d7e9f9b996184468a72e406bb03a9c4",
+       "page_chars": 5487,
+       "answer": "yes",
+       "quote": "$27 a month locked in for life after a 14-day free trial (up to 3 trucks, $4 a month for each truck after that), or $147 once",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0148938
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Truckbase",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.truckbase.com/pricing",
+       "page_sha256": "2f83ca9a8c94adf924af82d6d3a46a9ded66c4529517d7aab1b312a1b9606479",
+       "page_chars": 6710,
+       "answer": "yes",
+       "quote": "Elevate your trucking experience with Truckbase empowering long haul, cross border, and regional carriers.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.021241799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.truckbase.com/pricing",
+       "page_sha256": "2f83ca9a8c94adf924af82d6d3a46a9ded66c4529517d7aab1b312a1b9606479",
+       "page_chars": 6710,
+       "answer": "yes",
+       "quote": "Please note that our new minimum price is $290 / month (billed annually)",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0162178
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TenTrucks",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://tentrucks.com/pricing",
+       "page_sha256": "ce9871aa2049e3e46dfe366e1aaf4ec3b003a23100b4e165dd819a16c7cc11dc",
+       "page_chars": 13616,
+       "answer": "no",
+       "quote": "ELD by industry Construction Oil & gas Field services Delivery Food & beverage Waste & recycling Agriculture Utilities & telecom Landscaping Public sector Manufacturing",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0290798
+      }
+     ],
+     "quote_found": true,
+     "verifier": "no",
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "Trucking365",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://trucking365.io/en/tms-software-for-carriers",
+       "page_sha256": "b20b9f729ce5e35967bd8c9553efef8c4e887fbecb12472d0a6b0e060f3572ad",
+       "page_chars": 32003,
+       "answer": "yes",
+       "quote": "Trucking365 TMS is the best cloud-based trucking management software for dispatchers and trucking companies of any size, from single owner operators only to large trucking corporations.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0476138
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://trucking365.io/en/pricing",
+       "page_sha256": "368a21146d1cc60c91e1b3f83b36fb13c6c3c8f3c4fe88dabfbf6bf2818cea02",
+       "page_chars": 3396,
+       "answer": "yes",
+       "quote": "Owner Best for solo owner-operators running a single truck. $39 / per month Limits 1 truck 1 user",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0117158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Load Ledger",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/load-ledger/id6762313852",
+       "page_sha256": "a3316bd6a3e856c69e7a81c60fb5ee5401d53fdb60e09c218f3f14ea8d5ccdba",
+       "page_chars": 12771,
+       "answer": "yes",
+       "quote": "Built for expediters and owner-operators — cargo van, Sprinter, straight truck, or semi. Know what a load really pays you",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0297498
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/load-ledger/id6762313852",
+       "page_sha256": "a3316bd6a3e856c69e7a81c60fb5ee5401d53fdb60e09c218f3f14ea8d5ccdba",
+       "page_chars": 12771,
+       "answer": "yes",
+       "quote": "Pro: $9.99/month — unlimited loads and RunCheck scores, receipt photos and load paperwork, Per Diem Tracker, Smart Run Scanner, and exports.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0266978
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Supertruck",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://supertruck.ai/",
+       "page_sha256": "6f342fdbe5b078e45e8b46a508e076b23ac6f86a30863bcb30b20736f87f8230",
+       "page_chars": 10200,
+       "answer": "yes",
+       "quote": "Supertruck finds the money small fleets miss: detention you never billed, invoices that never went out, and trucks that quietly lose money.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0246358
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://supertruck.ai/",
+       "page_sha256": "6f342fdbe5b078e45e8b46a508e076b23ac6f86a30863bcb30b20736f87f8230",
+       "page_chars": 10200,
+       "answer": "yes",
+       "quote": "Owner Operators start at $75/month (1 admin + 1 driver). Fleets start at $150/month (2 admins + up to 3 drivers).",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0218158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "AxleVault",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://axlevault.com/",
+       "page_sha256": "3066f9f1914cb5fb5cf4a4442a5480c4ef4814e3d1bf1a6359d6d68ff1aa4c4b",
+       "page_chars": 4246,
+       "answer": "yes",
+       "quote": "Bookkeeping and expense tracking built for owner-operators and small fleets — loads in, money out, receipts that read themselves, and compliance deadlines that never sneak up on you.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0128838
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://axlevault.com/",
+       "page_sha256": "3066f9f1914cb5fb5cf4a4442a5480c4ef4814e3d1bf1a6359d6d68ff1aa4c4b",
+       "page_chars": 4246,
+       "answer": "yes",
+       "quote": "The first 1,000 companies get founding member pricing: $4.99/month (or $49.99/year — two months free), locked in for life, after a 14-day free trial.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0128098
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}

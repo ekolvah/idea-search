@@ -1,0 +1,45 @@
+{
+ "code": "48411",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-23T18:09:03+00:00",
+ "version": "0dbc143395dc2e2d58257fd21bf24335b9aa695ef874c48414ac8fa58bd863a2",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1084174,
+  "searches": [
+   {
+    "query": "trucking dispatch software HIPAA compliant DOT medical records driver qualification file software",
+    "ok": true
+   },
+   {
+    "query": "HIPAA does not apply to trucking software DOT medical certificates employment records vendor",
+    "ok": true
+   },
+   {
+    "query": "\"HIPAA\" trucking TMS OR fleet software \"we are not a covered entity\" OR \"HIPAA does not apply\" driver medical card software",
+    "ok": true
+   },
+   {
+    "query": "local trucking dispatch software vendor \"HIPAA compliant\" fleet driver records",
+    "ok": true
+   },
+   {
+    "query": "driver qualification file software privacy \"not subject to HIPAA\" OR \"HIPAA compliant\" DOT medical certificates trucking carriers platform",
+    "ok": true
+   }
+  ],
+  "opened": []
+ },
+ "over_limit": false,
+ "pages": [],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

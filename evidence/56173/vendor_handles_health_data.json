@@ -1,0 +1,50 @@
+{
+ "code": "56173",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-23T18:11:37+00:00",
+ "version": "4129a5739a521c66f8d350b0797396d55aac45949eb329c2f31cf1c8910dedd3",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.10669429999999999,
+  "searches": [
+   {
+    "query": "landscaping business software HIPAA compliance",
+    "ok": true
+   },
+   {
+    "query": "lawn care software \"HIPAA\" landscaping software vendor privacy policy health information not applicable",
+    "ok": true
+   },
+   {
+    "query": "Jobber OR \"Service Autopilot\" OR LMN OR Aspire terms of service \"HIPAA\" \"protected health information\" field service software not designed",
+    "ok": true
+   },
+   {
+    "query": "Jobber terms of service sensitive personal information health information HIPAA prohibited customer data lawn care software",
+    "ok": true
+   },
+   {
+    "query": "\"landscaping\" OR \"lawn care\" software \"not HIPAA compliant\" OR \"HIPAA does not apply\" vendor",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.getjobber.com/data-import-terms-of-service/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

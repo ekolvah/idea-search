@@ -1,0 +1,44 @@
+# Этап 2. Отсев по цифрам, без агента.
+# Менять можно в ветке. Действует только то, что человек слил в main на GitHub.
+client: мелкие фирмы США и люди, работающие на себя
+
+thresholds:
+  min_capable_firms:
+    value: 20000
+    why: >-
+      Нужно 100 плательщиков. Беру, что платить будет 1 фирма из 200, то есть 0,5%.
+      100 / 0,005 = 20 000. Доля 0,5% — предположение, не факт.
+  min_change:
+    value: -0.05
+    why: >-
+      Число людей, работающих на себя в этой отрасли, с 2022 по 2024 год упало не больше чем на 5%.
+      Порог — предположение.
+
+solo_receipt_classes:
+  value: ["122", "123", "125", "131", "133", "141", "1411"]
+  why: >-
+    Считаем только тех, у кого выручка от $50 000 в год: остальным трудно платить за сервис. Порог — предположение.
+
+employer_size_label:
+  value: "<\\s*20\\b"
+  why: К ним прибавляем фирмы с работниками, где меньше 20 человек. Крупные выбирают сервис долго и через отделы.
+
+# Отрасли, где сервис для мелких фирм уже живёт на подписке. Если правила отсеют такую, правила плохие.
+# На этапе 3 по ним проверяем сбор: набирают ли они порог. Кандидатами они от этого не становятся.
+control:
+  - code: "56172"
+    name: уборка
+    product: ZenMaid
+    source: https://www.indiehackers.com/post/suhsqkDZB1zIwRmXxrFm
+  - code: "611"
+    name: частные уроки музыки
+    product: My Music Staff
+    source: https://www.mymusicstaff.com/?p=40899
+  - code: "56179"
+    name: обслуживание бассейнов
+    product: Skimmer
+    source: https://getskimmer.com/pricing
+  - code: "56173"
+    name: уход за газонами
+    product: EarthaPro
+    source: https://lawnandlandscape.com/news/earthapro-landscape-software-designed-for-small-business

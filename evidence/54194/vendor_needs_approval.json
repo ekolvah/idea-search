@@ -1,0 +1,78 @@
+{
+ "code": "54194",
+ "question": "vendor_needs_approval",
+ "at": "2026-12-23T18:03:25+00:00",
+ "version": "e016cb958959ee4acded4a437b6577cd0fb486c377bd4cb161ece6889834557b",
+ "collected": {
+  "answer": "no",
+  "urls": [
+   "https://www.fda.gov/animal-veterinary/animal-health-literacy/how-fda-regulates-animal-devices",
+   "https://www.fda.gov/medical-devices/digital-health-center-excellence/step-2-software-function-intended-administrative-support-health-care-facility"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1031309,
+  "searches": [
+   {
+    "query": "veterinary practice management software pricing scheduling invoicing for small clinics sign up",
+    "ok": true
+   },
+   {
+    "query": "AVMA veterinary software no certification required practice management software not regulated choosing",
+    "ok": true
+   },
+   {
+    "query": "FDA software functions administrative support of a health care facility appointment schedules billing not a device 520(o)(1)(A) guidance",
+    "ok": true
+   },
+   {
+    "query": "veterinary practice management software industry not regulated no certification required unlike human EHR ONC certification veterinary software",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/how-fda-regulates-animal-devices",
+    "code": 200
+   },
+   {
+    "url": "https://www.fda.gov/medical-devices/digital-health-center-excellence/step-2-software-function-intended-administrative-support-health-care-facility",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [
+  {
+   "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/how-fda-regulates-animal-devices",
+   "page_sha256": "07e5e125f3adade32cb3ef16c52ca2a03d4382fbe85954caca1014ee8cf2220d",
+   "page_chars": 6777,
+   "answer": "unknown",
+   "quote": "",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0168578,
+   "problem": "страница не отвечает на вопрос"
+  },
+  {
+   "url": "https://www.fda.gov/medical-devices/digital-health-center-excellence/step-2-software-function-intended-administrative-support-health-care-facility",
+   "page_sha256": "572ba1e4c85beff00e390aa87fff3b79958941090623e5f15e02f556db663bfc",
+   "page_chars": 7851,
+   "answer": "unknown",
+   "quote": "",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0228698,
+   "problem": "страница не отвечает на вопрос"
+  }
+ ],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

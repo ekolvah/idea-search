@@ -1,0 +1,57 @@
+{
+ "code": "56172",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-23T18:13:50+00:00",
+ "version": "6904245f9e4dbe35df6c624f865fcb1293c3a035a6b46a53d0b65064632e7f6d",
+ "collected": {
+  "answer": "unknown",
+  "urls": [
+   "https://thecleaningsoftware.com/terms-conditions/",
+   "https://zoftwarehub.com/en-bh/products/janitorial-manager/zoftware-analysis"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.12610680000000002,
+  "searches": [
+   {
+    "query": "janitorial cleaning business software HIPAA compliance business associate cleaning company software",
+    "ok": true
+   },
+   {
+    "query": "janitorial software \"HIPAA\" \"we do not\" protected health information cleaning inspection app healthcare facilities",
+    "ok": true
+   },
+   {
+    "query": "cleaning software terms of service \"protected health information\" HIPAA \"not a business associate\" janitorial OR Swept OR CleanTelligent OR Aspire",
+    "ok": true
+   },
+   {
+    "query": "Swept OR CleanTelligent OR \"Janitorial Manager\" OR ZenMaid terms of service HIPAA protected health information",
+    "ok": true
+   },
+   {
+    "query": "janitorial software vendor privacy policy OR terms \"HIPAA\" \"business associate\" cleaning company app \"not intended\" health information",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://zoftwarehub.com/en-bh/products/janitorial-manager/zoftware-analysis",
+    "code": 200
+   },
+   {
+    "url": "https://thecleaningsoftware.com/terms-conditions/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

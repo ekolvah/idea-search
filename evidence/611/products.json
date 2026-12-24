@@ -1,0 +1,1303 @@
+{
+ "code": "611",
+ "question": "products",
+ "at": "2026-12-23T17:48:31+00:00",
+ "version": "b9f562b12ac6957a3b40ca1aa412ab3ca36b32d35f2248e983a449c5a5cb104d",
+ "collected": {
+  "products": [
+   {
+    "name": "TutorTally",
+    "customers": [
+     "https://tutortally.com/",
+     "https://tutortally.com/blog/best-invoicing-apps-for-tutors.html"
+    ],
+    "price": [
+     "https://tutortally.com/",
+     "https://tutortally.com/blog/best-invoicing-apps-for-tutors.html"
+    ],
+    "small_team": [
+     "https://tutortally.com/",
+     "https://tutortally.com/blog/best-invoicing-apps-for-tutors.html"
+    ],
+    "complaint": []
+   },
+   {
+    "name": "iClassPro",
+    "customers": [
+     "https://www.iclasspro.com/pricing",
+     "https://www.softwaresuggest.com/iclasspro"
+    ],
+    "price": [
+     "https://www.iclasspro.com/pricing",
+     "https://sourceforge.net/software/product/iClassPro/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.softwaresuggest.com/iclasspro"
+    ]
+   },
+   {
+    "name": "Dance Master Pro",
+    "customers": [
+     "https://sourceforge.net/software/product/Dance-Master-Pro/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/Dance-Master-Pro/",
+     "https://sourceforge.net/software/compare/CompuDance-vs-Dance-Master-Pro/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/Dance-Master-Pro/",
+     "https://sourceforge.net/software/compare/CompuDance-vs-Dance-Master-Pro/"
+    ]
+   },
+   {
+    "name": "TutorBird",
+    "customers": [
+     "https://www.tutorbird.com/pricing/"
+    ],
+    "price": [
+     "https://www.tutorbird.com/pricing/",
+     "https://sourceforge.net/software/product/tutorbird/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "My Music Staff",
+    "customers": [
+     "https://www.mymusicstaff.com/pricing/"
+    ],
+    "price": [
+     "https://www.mymusicstaff.com/pricing/",
+     "https://www.softwaresuggest.com/my-music-staff"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Teachworks",
+    "customers": [
+     "https://teachworks.com/pricing"
+    ],
+    "price": [
+     "https://teachworks.com/pricing",
+     "https://sourceforge.net/software/product/Teachworks/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Jackrabbit Class",
+    "customers": [
+     "https://www.jackrabbitclass.com/pricing/"
+    ],
+    "price": [
+     "https://www.jackrabbitclass.com/pricing/",
+     "https://sourceforge.net/software/product/Jackrabbit-Class/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Studio Pro",
+    "customers": [
+     "https://gostudiopro.com/pricing"
+    ],
+    "price": [
+     "https://gostudiopro.com/pricing",
+     "https://sourceforge.net/software/product/DanceStudio-Pro/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TutorCruncher",
+    "customers": [
+     "https://tutorcruncher.com/pricing"
+    ],
+    "price": [
+     "https://www.softwaresuggest.com/tutorcruncher"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Duet",
+    "customers": [
+     "https://www.duetpartner.com/"
+    ],
+    "price": [
+     "https://www.duetpartner.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "MakeMusic Studio",
+    "customers": [
+     "https://www.studio.makemusic.com/pricing"
+    ],
+    "price": [
+     "https://www.studio.makemusic.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Drivloop",
+    "customers": [
+     "https://drivloop.com/"
+    ],
+    "price": [
+     "https://drivloop.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Total Drive",
+    "customers": [
+     "https://totaldrive.co.uk/"
+    ],
+    "price": [
+     "https://totaldrive.co.uk/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Nova Music",
+    "customers": [
+     "https://trynovamusic.com/"
+    ],
+    "price": [
+     "https://trynovamusic.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "My Music Lessons",
+    "customers": [
+     "https://sourceforge.net/software/product/My-Music-Lessons/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/My-Music-Lessons/"
+    ],
+    "small_team": [],
+    "complaint": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.6387641000000001,
+  "searches": [
+   {
+    "query": "tutoring business management software for independent tutors pricing per month",
+    "ok": true
+   },
+   {
+    "query": "music teacher studio management software pricing per month solo founder",
+    "ok": true
+   },
+   {
+    "query": "dance studio management software pricing monthly small studios",
+    "ok": true
+   },
+   {
+    "query": "indiehackers bootstrapped software for tutors solo founder MRR tutoring SaaS",
+    "ok": true
+   },
+   {
+    "query": "driving school software pricing per month small driving instructors USA",
+    "ok": true
+   },
+   {
+    "query": "\"I built\" software for music teachers solo developer subscription studio app about",
+    "ok": true
+   },
+   {
+    "query": "tutoring OR music studio software \"solo founder\" OR \"one-person\" OR \"small family business\" about us tutors scheduling billing app built by a teacher",
+    "ok": true
+   },
+   {
+    "query": "news.ycombinator Show HN software for tutors OR driving instructors OR music teachers subscription \"per month\" solo",
+    "ok": true
+   },
+   {
+    "query": "softwaresuggest OR selecthub TutorBird OR \"My Music Staff\" OR Teachworks reviews cons \"expensive\" OR \"difficult\" user review",
+    "ok": true
+   },
+   {
+    "query": "play.google.com app for tutors OR music teachers OR driving instructors subscription reviews lesson scheduling billing",
+    "ok": true
+   },
+   {
+    "query": "small family-run software company for swim schools OR dance studios OR driving schools \"our team of\" two founders pricing per month about us",
+    "ok": true
+   },
+   {
+    "query": "DanceStudio-Pro OR iClassPro OR \"Jackrabbit\" parent portal app google play reviews studio owner complaint",
+    "ok": true
+   },
+   {
+    "query": "tutoring music lesson driving school software user reviews cons",
+    "ok": true
+   },
+   {
+    "query": "\"solo developer\" OR \"I'm a driving instructor\" OR \"I'm a teacher and built\" app for driving instructors OR dance teachers OR tutors about pricing monthly",
+    "ok": true
+   },
+   {
+    "query": "news.ycombinator \"I use\" TutorBird OR \"My Music Staff\" OR Teachworks OR TutorCruncher expensive OR annoying piano teacher",
+    "ok": true
+   },
+   {
+    "query": "tutoring OR music lesson software about page \"I'm the founder\" \"just me\" OR \"two of us\" bootstrapped tutor scheduling invoicing app per month",
+    "ok": true
+   },
+   {
+    "query": "softwaresuggest OR sourceforge review \"as a studio owner\" dance OR gymnastics OR swim OR music school software cons expensive support",
+    "ok": true
+   },
+   {
+    "query": "softwaresuggest reviews Jackrabbit Class OR DanceStudio-Pro OR \"My Music Staff\" OR Sawyer OR TutorCruncher cons",
+    "ok": true
+   },
+   {
+    "query": "tutor OR music teacher OR driving instructor app Google Play review \"subscription\" expensive teacher lesson manager solo developer",
+    "ok": true
+   },
+   {
+    "query": "TutorBird OR \"My Music Staff\" OR \"Total Drive\" instructor app reviews complaint teacher",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.tutorbird.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.mymusicstaff.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.musicteachershelper.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/tutorbird/",
+    "code": 200
+   },
+   {
+    "url": "https://www.indiehackers.com/product/studio-ledger",
+    "code": 403
+   },
+   {
+    "url": "https://www.indiehackers.com/product/teeachie",
+    "code": 403
+   },
+   {
+    "url": "https://www.cadencecalendar.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.duetpartner.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.indiehackers.com/post/everyone-told-her-to-expand-beyond-tutors-she-said-no-and-it-hit-8k-mrr-anyway-8808dcc124",
+    "code": 403
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Music-Teachers-Helper/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/tutorcruncher",
+    "code": 200
+   },
+   {
+    "url": "https://info.dancestudio-pro.com/pricing",
+    "code": 301
+   },
+   {
+    "url": "https://gostudiopro.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.duetpartner.com/about",
+    "code": 404
+   },
+   {
+    "url": "https://teachworks.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Teachworks/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/tutorbird",
+    "code": 404
+   },
+   {
+    "url": "https://www.selecthub.com/p/tutoring-software/tutorcruncher/",
+    "code": 404
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.dancestudio_pro.dsp_portal&hl=en_US",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/My-Music-Lessons/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/drivingschool",
+    "code": 200
+   },
+   {
+    "url": "https://driveinstructor.pro/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://drivloop.com/",
+    "code": 200
+   },
+   {
+    "url": "https://trynovamusic.com/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.dancestudio_pro.dsp_portal&hl=en_NZ",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/iClassPro/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Jackrabbit-Class/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/iclasspro",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/compare/CompuDance-vs-Dance-Master-Pro/",
+    "code": 200
+   },
+   {
+    "url": "https://tutortally.com/blog/best-invoicing-apps-for-tutors.html",
+    "code": 200
+   },
+   {
+    "url": "https://tutorflit.com/",
+    "code": 404
+   },
+   {
+    "url": "https://www.softwaresuggest.com/music-school-software",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/my-music-staff",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/dancestudio-pro",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/DanceStudio-Pro/",
+    "code": 200
+   },
+   {
+    "url": "https://www.jackrabbitclass.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://tutorcruncher.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.iclasspro.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://tutortally.com/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.dancestudio_pro.dsp_portal&hl=en_US",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Dance-Master-Pro/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/My-Music-Staff/",
+    "code": 200
+   },
+   {
+    "url": "https://www.studio.makemusic.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.compudance.com/pricing",
+    "code": 404
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.totaldrive.com.totaldrive&hl=en_GB",
+    "code": 200
+   },
+   {
+    "url": "https://totaldrive.co.uk/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "min_products": 5,
+ "products": [
+  {
+   "name": "TutorTally",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://tutortally.com/",
+       "page_sha256": "d9ac7da842a81927730fdaf302c3239d1cbaf320828f0d1e77a05174a0657646",
+       "page_chars": 17721,
+       "answer": "yes",
+       "quote": "TutorTally keeps your whole tutoring business in one place — lessons, students, payments and proper PDF invoices",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.032277799999999995
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://tutortally.com/",
+       "page_sha256": "d9ac7da842a81927730fdaf302c3239d1cbaf320828f0d1e77a05174a0657646",
+       "page_chars": 17721,
+       "answer": "yes",
+       "quote": "Annual or Monthly $29.99 / year One payment a year, less than a year of the subscription apps. Or $7.99 a month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0306298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [
+      {
+       "url": "https://tutortally.com/",
+       "page_sha256": "d9ac7da842a81927730fdaf302c3239d1cbaf320828f0d1e77a05174a0657646",
+       "page_chars": 17721,
+       "answer": "yes",
+       "quote": "Hi, I'm Martin. I'm a solo developer from Copenhagen, Denmark, and I build TutorTally from my home in Taipei.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0304438
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "iClassPro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.iclasspro.com/pricing",
+       "page_sha256": "3322d34e6581910fee78a47a8ddf2caee373f340418918768c8387946f562007",
+       "page_chars": 12618,
+       "answer": "yes",
+       "quote": "Plans suited for Gymnastics, Cheer, Swim and Dance Schools of every size.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.026237800000000002
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.iclasspro.com/pricing",
+       "page_sha256": "3322d34e6581910fee78a47a8ddf2caee373f340418918768c8387946f562007",
+       "page_chars": 12618,
+       "answer": "yes",
+       "quote": "Signature Plan $ 139 USD Per Month, Per Location Learn More Elite Plan $ 199 USD Per Month, Per Location",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0249258
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/iclasspro",
+       "page_sha256": "f8c3da28e045513e5423dbca5dd657d5b7f84f7804c7e6bbd8b1e55158f4d831",
+       "page_chars": 11625,
+       "answer": "yes",
+       "quote": "I was very excited when I got it in hand, but it was very disappointing for its manual activity.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0237298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Dance Master Pro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Dance-Master-Pro/",
+       "page_sha256": "8d5d63846352378346d5f3c68bc3206c521cacd02d5216f858f2c3a662868f44",
+       "page_chars": 14995,
+       "answer": "yes",
+       "quote": "Dance Master Pro is ideal for ballet schools, dance academies and performing arts studios looking for a simple and powerful way to manage their studio operations.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0281298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Dance-Master-Pro/",
+       "page_sha256": "36be6368348e133f9a582199a5513f4591ffcf7cbbaa1b86aa2f9339207268cc",
+       "page_chars": 15061,
+       "answer": "yes",
+       "quote": "How much does Dance Master Pro cost? Pricing for Dance Master Pro starts at $29/month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0264158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Dance-Master-Pro/",
+       "page_sha256": "b99c3b3a51a87d41641cad2f83ac30449ab911b265ba64cee244bb445780dfe2",
+       "page_chars": 15035,
+       "answer": "yes",
+       "quote": "Cons: Some advanced features take a bit of time to set up initially, but the team handled the full setup for us so it was not an issue.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.029231800000000002
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "TutorBird",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.tutorbird.com/pricing/",
+       "page_sha256": "5a027a9ba78e1b0c79a488fe731f0457ba616ea08c98cffdde76f74cce8b94cc",
+       "page_chars": 6746,
+       "answer": "yes",
+       "quote": "Tutor management software for tutors, tutoring centers & test prep centers.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.017411799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.tutorbird.com/pricing/",
+       "page_sha256": "5a027a9ba78e1b0c79a488fe731f0457ba616ea08c98cffdde76f74cce8b94cc",
+       "page_chars": 6746,
+       "answer": "yes",
+       "quote": "Simple pricing that grows with your tutoring business – no hidden fees ! $ 16.95 /month + $ 4.95 per each additional tutor or staff member",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0157718
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "My Music Staff",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.mymusicstaff.com/pricing/",
+       "page_sha256": "99ced7fe3df9786ed05c0d71fc2cd1b3497bb679dd6e038de3d151836b70ae2e",
+       "page_chars": 7033,
+       "answer": "yes",
+       "quote": "Studio management software for music teachers, studios & schools.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.017653799999999997
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.mymusicstaff.com/pricing/",
+       "page_sha256": "99ced7fe3df9786ed05c0d71fc2cd1b3497bb679dd6e038de3d151836b70ae2e",
+       "page_chars": 7033,
+       "answer": "yes",
+       "quote": "Simple pricing that grows with your studio – no hidden fees ! $ 16.95 /month + $ 4.95 per each additional teacher or staff member",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0160458
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Teachworks",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://teachworks.com/pricing",
+       "page_sha256": "e25348d8d482935e9228e79b386552641d8811ad874ab6e39f8cee95e76327e4",
+       "page_chars": 6289,
+       "answer": "yes",
+       "quote": "Plans for Education Companies of All Sizes | Teachworks Features Overview",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0173178
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://teachworks.com/pricing",
+       "page_sha256": "e25348d8d482935e9228e79b386552641d8811ad874ab6e39f8cee95e76327e4",
+       "page_chars": 6289,
+       "answer": "yes",
+       "quote": "Starter $16.49 /mo + $0.350 per student lesson monthly Try it for Free",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0156918
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Jackrabbit Class",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.jackrabbitclass.com/pricing/",
+       "page_sha256": "64039eb56a11548e8338ae2a0dafae4818f519e994a5feddf42948e8353ea983",
+       "page_chars": 10293,
+       "answer": "yes",
+       "quote": "We’re proud to be the trusted partner of swim schools, gymnastics gyms, cheerleading programs and music schools across the globe.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0238378
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.jackrabbitclass.com/pricing/",
+       "page_sha256": "64039eb56a11548e8338ae2a0dafae4818f519e994a5feddf42948e8353ea983",
+       "page_chars": 10293,
+       "answer": "yes",
+       "quote": "Jackrabbit Class Tiered Pricing $ 49 starting price per month All core software features",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.021315800000000003
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Studio Pro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://gostudiopro.com/pricing",
+       "page_sha256": "dfda12782b9396f3892101ebaed2d44ae6d9d7b77df0c720cf3434471d72d2c1",
+       "page_chars": 5386,
+       "answer": "yes",
+       "quote": "Dance Dance Registration Recitals & Ticketing Dance Studio Apps Dance Studio Marketing Cheer Cheer Gym Marketing Gymnastics Gymnastics Marketing Theatre Martial Arts",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0184138
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://gostudiopro.com/pricing",
+       "page_sha256": "dfda12782b9396f3892101ebaed2d44ae6d9d7b77df0c720cf3434471d72d2c1",
+       "page_chars": 5386,
+       "answer": "yes",
+       "quote": "BASE PACKAGE Essentials $49 Per Month BASE+ PACKAGE Premier $79 Per Month Pro Package Elite $165 Per Month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0147858
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TutorCruncher",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://tutorcruncher.com/pricing",
+       "page_sha256": "f08f45ad4449f3ccebec1e93f39ecb4e4f1185361694c2e530e0bede6f7fc54c",
+       "page_chars": 1938,
+       "answer": "yes",
+       "quote": "The most comprehensive software for tutoring companies",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0097698
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/tutorcruncher",
+       "page_sha256": "78739d641d25244fa957e401dbe777a9fa50586eef2c77f2e63174c670664ecf",
+       "page_chars": 6178,
+       "answer": "yes",
+       "quote": "Pay as you go : $ 12/month + 0.8% of revenue Startup : $ 50/month + 0.5% of revenue Enterprise : $ 750/month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0159958
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Duet",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.duetpartner.com/",
+       "page_sha256": "f011b825d570da5b42e175e00a441cdb2bb178ac0c115b67a118af8e8d17a04e",
+       "page_chars": 10681,
+       "answer": "yes",
+       "quote": "Duet, the pioneering software for independent music teachers, puts all of your business tools into one place.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0221598
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.duetpartner.com/",
+       "page_sha256": "f011b825d570da5b42e175e00a441cdb2bb178ac0c115b67a118af8e8d17a04e",
+       "page_chars": 10681,
+       "answer": "yes",
+       "quote": "Monthly Plan $9 | Monthly Free until September 1st when you sign up in June*",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.020449799999999997
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "MakeMusic Studio",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.studio.makemusic.com/pricing",
+       "page_sha256": "5a528ed39541e869fbba618b669376f31f6234962fe273c6bd9a0961d169c0c1",
+       "page_chars": 4149,
+       "answer": "yes",
+       "quote": "Your free listing in front of students searching for teachers like you. Automated reminders Text and email reminders to students and parents, resulting in fewer no-shows.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0153238
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.studio.makemusic.com/pricing",
+       "page_sha256": "5a528ed39541e869fbba618b669376f31f6234962fe273c6bd9a0961d169c0c1",
+       "page_chars": 4149,
+       "answer": "yes",
+       "quote": "Is there a limit on students or appointments? None at all. 8 students or 80, you’ll pay the same $19.95 /month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.012807800000000001
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Drivloop",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://drivloop.com/",
+       "page_sha256": "ed31bbb561caa974f62cf63b41a41c02f6442301a5dd000f6c3342c578cd0cd9",
+       "page_chars": 4783,
+       "answer": "yes",
+       "quote": "New Software built for driving schools Run your whole driving school from one app",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0133158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://drivloop.com/",
+       "page_sha256": "ed31bbb561caa974f62cf63b41a41c02f6442301a5dd000f6c3342c578cd0cd9",
+       "page_chars": 4783,
+       "answer": "yes",
+       "quote": "Starter $99 /month For a solo instructor or a small school Up to 2 instructors",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0127378
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Total Drive",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://totaldrive.co.uk/",
+       "page_sha256": "2bf37951501213d8eb7f62d09c70daef892db4d1c04dd269e408622c9d0b2d22",
+       "page_chars": 9820,
+       "answer": "yes",
+       "quote": "Award-winning business management software for driving instructors and multi-car schools.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0203978
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://totaldrive.co.uk/",
+       "page_sha256": "2bf37951501213d8eb7f62d09c70daef892db4d1c04dd269e408622c9d0b2d22",
+       "page_chars": 9820,
+       "answer": "yes",
+       "quote": "Plans start at £18 a month per instructor. Basic is £18, Ultimate £23, Pro £24 and Elite £26, all including VAT.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.019535800000000002
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Nova Music",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://trynovamusic.com/",
+       "page_sha256": "5d71fc61c667e16359329d1c3c407b40fed4083ea3d1f8c5899609ef34a724a4",
+       "page_chars": 7134,
+       "answer": "yes",
+       "quote": "Built for piano teachers, guitar instructors, voice coaches, and private studios switching from spreadsheets.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0165918
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://trynovamusic.com/",
+       "page_sha256": "5d71fc61c667e16359329d1c3c407b40fed4083ea3d1f8c5899609ef34a724a4",
+       "page_chars": 7134,
+       "answer": "yes",
+       "quote": "The Pro plan ($10/month or $100/year) adds unlimited students, billing, calendar sync, and more.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0158558
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "My Music Lessons",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/My-Music-Lessons/",
+       "page_sha256": "62d6d3c28b54e19c14a674214a96bd25575300467ad5c985496e590b3d86ac94",
+       "page_chars": 13551,
+       "answer": "yes",
+       "quote": "Scheduling Software designed specifically for private Music Teachers, Music Schools and their Students.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0255438
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/My-Music-Lessons/",
+       "page_sha256": "682a20b1ec2e310e989206568fa18ba0c0f4f4d13759559d1f853705e9a0a995",
+       "page_chars": 13489,
+       "answer": "yes",
+       "quote": "How much does My Music Lessons cost? Pricing for My Music Lessons starts at $12.48 per month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0242298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}

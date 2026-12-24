@@ -1,0 +1,1385 @@
+{
+ "code": "56173",
+ "question": "products",
+ "at": "2026-12-23T17:43:15+00:00",
+ "version": "73324e75c832301902641d66721a6d7def6dd08133d4f89151f27149fa32d30d",
+ "collected": {
+  "products": [
+   {
+    "name": "LawnPro",
+    "customers": [
+     "https://apps.apple.com/us/app/lawn-pro/id1470438010"
+    ],
+    "price": [
+     "https://lawnprosoftware.com/pricing/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/lawn-pro/id1470438010"
+    ]
+   },
+   {
+    "name": "Service Autopilot",
+    "customers": [
+     "https://sourceforge.net/software/product/Service-Autopilot/"
+    ],
+    "price": [
+     "https://www.serviceautopilot.com/pricing/",
+     "https://sourceforge.net/software/product/Service-Autopilot/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/service-autopilot/id789828673?see-all=reviews&platform=iphone"
+    ]
+   },
+   {
+    "name": "SingleOps",
+    "customers": [
+     "https://granum.com/singleops/pricing/",
+     "https://sourceforge.net/software/product/SingleOps/"
+    ],
+    "price": [
+     "https://granum.com/singleops/pricing/",
+     "https://sourceforge.net/software/product/SingleOps/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/singleops/id1483784211?see-all=reviews&platform=iphone"
+    ]
+   },
+   {
+    "name": "Arborgold",
+    "customers": [
+     "https://arborgold.com/pricing/",
+     "https://sourceforge.net/software/product/Arborgold/"
+    ],
+    "price": [
+     "https://arborgold.com/pricing/",
+     "https://sourceforge.net/software/product/Arborgold/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/Arborgold/"
+    ]
+   },
+   {
+    "name": "LawnBook",
+    "customers": [
+     "https://lawnbook.app/",
+     "https://apps.apple.com/us/app/lawnbook-smart-lawn-care/id6759881051"
+    ],
+    "price": [
+     "https://lawnbook.app/",
+     "https://apps.apple.com/us/app/lawnbook-smart-lawn-care/id6759881051"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/lawnbook-smart-lawn-care/id6759881051"
+    ]
+   },
+   {
+    "name": "Lawn Buddy",
+    "customers": [
+     "https://lawnbuddy.com/blog/about-lawn-buddy-software-for-lawn-landscape-professionals/",
+     "https://apps.apple.com/us/app/lawn-buddy-management-software/id1208560996"
+    ],
+    "price": [
+     "https://lawnbuddy.com/pricing/",
+     "https://apps.apple.com/us/app/lawn-buddy-management-software/id1208560996"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/lawn-buddy-management-software/id1208560996"
+    ]
+   },
+   {
+    "name": "ArboStar",
+    "customers": [
+     "https://www.softwaresuggest.com/arbostar",
+     "https://sourceforge.net/software/product/ArboStar/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/ArboStar/",
+     "https://sourceforge.net/software/arborist"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.softwaresuggest.com/arbostar/reviews",
+     "https://sourceforge.net/software/product/ArboStar/"
+    ]
+   },
+   {
+    "name": "Mowbius",
+    "customers": [
+     "https://getmowbius.com/alternatives",
+     "https://apps.apple.com/us/app/mowbius-lawn-care-management/id1518447898"
+    ],
+    "price": [
+     "https://getmowbius.com/alternatives",
+     "https://apps.apple.com/us/app/mowbius-lawn-care-management/id1518447898"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/mowbius-lawn-care-management/id1518447898"
+    ]
+   },
+   {
+    "name": "Yardbook",
+    "customers": [
+     "https://www.softwaresuggest.com/yardbook",
+     "https://getmowbius.com/alternatives/yardbook"
+    ],
+    "price": [
+     "https://getmowbius.com/alternatives/yardbook",
+     "https://getmowbius.com/alternatives"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "LMN",
+    "customers": [
+     "https://granum.com/lmn/pricing/"
+    ],
+    "price": [
+     "https://granum.com/lmn/pricing/",
+     "https://sourceforge.net/software/product/LMN/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "SynkedUP",
+    "customers": [
+     "https://synkedup.com/pricing/"
+    ],
+    "price": [
+     "https://synkedup.com/pricing/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "ArborNote",
+    "customers": [
+     "https://www.arbornote.com/pricing/"
+    ],
+    "price": [
+     "https://www.arbornote.com/pricing/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "GorillaDesk",
+    "customers": [
+     "https://gorilladesk.com/industries/lawn-care-software/"
+    ],
+    "price": [
+     "https://gorilladesk.com/pricing/",
+     "https://sourceforge.net/software/product/GorillaDesk/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "VizTerra",
+    "customers": [
+     "https://www.structurestudios.com/vizterra-3d-landscape-design-software"
+    ],
+    "price": [
+     "https://www.structurestudios.com/vizterra-3d-landscape-design-software"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "FieldCentral",
+    "customers": [
+     "https://www.hindsitesoftware.com/"
+    ],
+    "price": [
+     "https://www.hindsitesoftware.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.7838347000000001,
+  "searches": [
+   {
+    "query": "lawn care business software pricing per month solo operator",
+    "ok": true
+   },
+   {
+    "query": "tree service arborist software pricing per month small tree care company",
+    "ok": true
+   },
+   {
+    "query": "landscape design software for landscapers subscription price per month",
+    "ok": true
+   },
+   {
+    "query": "indiehackers OR \"Show HN\" solo founder built lawn care software for landscapers",
+    "ok": true
+   },
+   {
+    "query": "\"lawn care\" app \"I'm a solo developer\" OR \"solo founder\" OR \"two-person team\" lawn mowing software $ per month",
+    "ok": true
+   },
+   {
+    "query": "sourceforge lawn care software reviews \"cons\" LawnPro OR Yardbook OR \"Service Autopilot\" OR SingleOps",
+    "ok": true
+   },
+   {
+    "query": "play.google.com lawn care business app reviews Yardbook LawnPro \"Lawn Buddy\" android",
+    "ok": true
+   },
+   {
+    "query": "tree care software SingleOps ArboStar Arborgold reviews cons pricing",
+    "ok": true
+   },
+   {
+    "query": "SingleOps pricing per month tree care landscaping software",
+    "ok": true
+   },
+   {
+    "query": "landscaping software pricing per month LMN SynkedUP Aspire Arborgold HindSite",
+    "ok": true
+   },
+   {
+    "query": "\"one-man\" OR \"solo founder\" OR \"I built\" lawn care software app founder about \"I run a lawn care business\" subscription",
+    "ok": true
+   },
+   {
+    "query": "VizTerra OR \"PRO Landscape\" OR ArborNote pricing per month official page",
+    "ok": true
+   },
+   {
+    "query": "indiehackers landscaping OR \"lawn care\" OR arborist SaaS bootstrapped solo founder MRR",
+    "ok": true
+   },
+   {
+    "query": "lawn care OR landscaping software \"bootstrapped\" \"team of\" founder story small company Yardbook OR SynkedUP OR ArborNote OR \"Lawn Buddy\"",
+    "ok": true
+   },
+   {
+    "query": "LawnPro OR Yardbook OR \"Lawn Buddy\" OR SynkedUP reviews complaints cons lawn care software",
+    "ok": true
+   },
+   {
+    "query": "\"Yard Desq\" OR \"YardBill\" OR \"ArbHQ\" OR \"MyTreesApp\" founder solo built lawn care tree surgeon software pricing per month",
+    "ok": true
+   },
+   {
+    "query": "arborist built software \"just me\" OR \"solo developer\" OR \"I'm a tree surgeon\" tree care quoting app subscription per month",
+    "ok": true
+   },
+   {
+    "query": "Yardbook app reviews App Store complaints; \"Service Autopilot\" app reviews App Store; SingleOps app reviews",
+    "ok": true
+   },
+   {
+    "query": "\"solo developer\" OR \"one-person\" lawn care app Mowbius OR LawnBook OR Mour OR Runcina who makes it",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://sourceforge.net/software/arborist",
+    "code": 200
+   },
+   {
+    "url": "https://lawnprosoftware.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.yardbook.com/pricing",
+    "code": 403
+   },
+   {
+    "url": "https://getmowbius.com/alternatives",
+    "code": 200
+   },
+   {
+    "url": "https://mour.app/",
+    "code": 200
+   },
+   {
+    "url": "https://runcina.app/",
+    "code": 200
+   },
+   {
+    "url": "https://lawnbook.app/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Yardbook/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.yardbook.app",
+    "code": 404
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.app.yardbook&hl=en_US&gl=US",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.lawnprosoftware.lawnproapp",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/arbostar",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Arborgold/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/SingleOps/",
+    "code": 200
+   },
+   {
+    "url": "https://synkedup.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://golmn.com/pricing/",
+    "code": 301
+   },
+   {
+    "url": "https://singleops.com/pricing/",
+    "code": 301
+   },
+   {
+    "url": "https://arborgold.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.hindsitesoftware.com/",
+    "code": 200
+   },
+   {
+    "url": "https://granum.com/lmn/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://granum.com/singleops/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.arbornote.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://prolandscape.com/en/buy-now/",
+    "code": 200
+   },
+   {
+    "url": "https://www.structurestudios.com/vizterra-3d-landscape-design-software",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/arbostar/reviews",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/ArboStar/",
+    "code": 200
+   },
+   {
+    "url": "https://getmowbius.com/about",
+    "code": 404
+   },
+   {
+    "url": "https://mour.app/about",
+    "code": 200
+   },
+   {
+    "url": "https://runcina.app/about",
+    "code": 404
+   },
+   {
+    "url": "https://lawnbook.app/about",
+    "code": 404
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.lawnbook.app",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.app.yardbook&hl=en_CA",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.lawnprosoftware.lawnproapp&hl=en_NZ&gl=US",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/LMN/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Service-Autopilot/",
+    "code": 200
+   },
+   {
+    "url": "https://www.serviceautopilot.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://gorilladesk.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.app.yardbook&hl=en_US",
+    "code": 200
+   },
+   {
+    "url": "https://getmowbius.com/alternatives/yardbook",
+    "code": 200
+   },
+   {
+    "url": "https://houseler.com/industries/lawn-care-software",
+    "code": 200
+   },
+   {
+    "url": "https://lawnbuddy.com/blog/about-lawn-buddy-software-for-lawn-landscape-professionals/",
+    "code": 200
+   },
+   {
+    "url": "https://lawnbuddy.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/lawn-pro/id1470438010",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.lawnbuddyict.provider&hl=en",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/lawn-buddy-management-software/id1208560996",
+    "code": 200
+   },
+   {
+    "url": "https://arbtask.com/index.html",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/mytreesapp/id6756896804",
+    "code": 200
+   },
+   {
+    "url": "https://www.mytreesapp.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/yardbook",
+    "code": 200
+   },
+   {
+    "url": "https://prolandscape.com/en/",
+    "code": 200
+   },
+   {
+    "url": "https://gorilladesk.com/industries/lawn-care-software/",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/service-autopilot/id789828673?see-all=reviews&platform=iphone",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/singleops/id1483784211?see-all=reviews&platform=iphone",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/mowbius-lawn-care-management/id1518447898",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/lawnbook-smart-lawn-care/id6759881051",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/search?term=synkedup",
+    "code": 404
+   },
+   {
+    "url": "https://sourceforge.net/software/product/GorillaDesk/",
+    "code": 200
+   },
+   {
+    "url": "https://alternativeto.net/software/lawnbook/about",
+    "code": 200
+   },
+   {
+    "url": "https://lawnbook.app/blog/best-free-lawn-care-apps",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "min_products": 5,
+ "products": [
+  {
+   "name": "LawnPro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/lawn-pro/id1470438010",
+       "page_sha256": "65a19d26a0d0434fdf3132b25370922c4a0bba3f41779f88f5c2b4696b2dd603",
+       "page_chars": 15971,
+       "answer": "yes",
+       "quote": "LawnPro runs your lawn care and landscaping business from the truck or the office: scheduling, routes, estimates, invoices, payments and your crews, all in one app.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0309458
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://lawnprosoftware.com/pricing/",
+       "page_sha256": "28f5aa8ff3e57fabd19e89a41088da68910fa8999ea501e4aedca37f0227eeec",
+       "page_chars": 15363,
+       "answer": "yes",
+       "quote": "LawnPro offers four plans: Solo (Free, 1 user), Startup ($39/month, 3 employees), Grow ($129/month, 7 employees), and Plus ($249/month, 15 employees).",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0291438
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/lawn-pro/id1470438010",
+       "page_sha256": "65a19d26a0d0434fdf3132b25370922c4a0bba3f41779f88f5c2b4696b2dd603",
+       "page_chars": 15971,
+       "answer": "yes",
+       "quote": "It’s not loading estimates that we’ve given. It’s spotty loading customers lately and for the past several months now, the time tracking for employees has been having huge issues.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0293938
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Service Autopilot",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Service-Autopilot/",
+       "page_sha256": "1e5d6e523d0dc5a2325c3fe6f03d4d1094dee41568b9516a61bde883511c5ee2",
+       "page_chars": 17922,
+       "answer": "no",
+       "quote": "For Builders Supported For Electricians Supported For Field Service Businesses Supported For HVAC Supported For Plumbers Supported For Roofers Supported",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0339298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "no",
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "SingleOps",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://granum.com/singleops/pricing/",
+       "page_sha256": "42c6b29a4c814c099c8b085454a2bc5b2b4076e259f0819d642d6a0db2888040",
+       "page_chars": 16129,
+       "answer": "yes",
+       "quote": "SingleOps helps arborists get organized, exceed client expectations, and see measurable results.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.030725799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://granum.com/singleops/pricing/",
+       "page_sha256": "42c6b29a4c814c099c8b085454a2bc5b2b4076e259f0819d642d6a0db2888040",
+       "page_chars": 16129,
+       "answer": "yes",
+       "quote": "SingleOps Essential Book a demo $220/mo USD, billed monthly $200/mo USD, billed annually",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0291938
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/singleops/id1483784211?see-all=reviews&platform=iphone",
+       "page_sha256": "3c13a926058c3242f347169cf2991ad3a4dca9f3baeeb8dc7bbcf49df85b9d52",
+       "page_chars": 12596,
+       "answer": "yes",
+       "quote": "after using it for multiple years I have found it lacks a few key features. Primarily the ability for customers to ‘pay all’ open invoices.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0240138
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Arborgold",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://arborgold.com/pricing/",
+       "page_sha256": "ddfc96f46c35b2cbcd230ff570113230fbb13b161bc5a3148c2006fb1f6833a8",
+       "page_chars": 10923,
+       "answer": "yes",
+       "quote": "Take the next step with the industry's best software for lawn, tree, and landscape companies.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0236178
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://arborgold.com/pricing/",
+       "page_sha256": "ddfc96f46c35b2cbcd230ff570113230fbb13b161bc5a3148c2006fb1f6833a8",
+       "page_chars": 10923,
+       "answer": "yes",
+       "quote": "Starter Jumpstart efficiency with Arborgold's essential CRM, estimating, scheduling, and invoicing tools. $129 /mo ** Get Started",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.021771799999999997
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Arborgold/",
+       "page_sha256": "37eddf6995b310e4166dd41b2471a2a429aeab6adb335567a0808187bc51afb8",
+       "page_chars": 20100,
+       "answer": "yes",
+       "quote": "I would say the only con is the learning curve. As it is a niche software, there's no way around having to spend some time learning how to use it.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0343518
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "LawnBook",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://lawnbook.app/",
+       "page_sha256": "103c3b57b42ee131740be5d1a9e652173688a42bb05c28b5fb1fda54e04720b6",
+       "page_chars": 17458,
+       "answer": "yes",
+       "quote": "The all-in-one toolkit for lawn care professionals. Clients, jobs, invoices, routes, expenses and taxes in one app, with on-device AI insights.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0340658
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://lawnbook.app/",
+       "page_sha256": "103c3b57b42ee131740be5d1a9e652173688a42bb05c28b5fb1fda54e04720b6",
+       "page_chars": 17458,
+       "answer": "yes",
+       "quote": "Pro Most popular Solo lawn-care pros $9.99 /mo Billed monthly $6.67 /mo $79.99 billed yearly",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0340278
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/lawnbook-smart-lawn-care/id6759881051",
+       "page_sha256": "2a013f702eb4ba9e1d261f17497ad2edf1b63612c473104b7748c5d2e2e10130",
+       "page_chars": 24029,
+       "answer": "yes",
+       "quote": "I don’t like you can’t select the previous month to see your previous revenue",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0450618
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Lawn Buddy",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://lawnbuddy.com/blog/about-lawn-buddy-software-for-lawn-landscape-professionals/",
+       "page_sha256": "c07e922696ac1f1722478a03def3e3b69542339ff8b8ecb31998e1c86d96f654",
+       "page_chars": 8953,
+       "answer": "yes",
+       "quote": "Phil was able to translate those tensions into technology solutions we have today: a fully functioning app exclusively for lawn care professionals.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0192678
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://lawnbuddy.com/pricing/",
+       "page_sha256": "c1a8987377e3efafdc181e1e2eaedcb20ee25cebef72738dd651556457a4220f",
+       "page_chars": 9133,
+       "answer": "yes",
+       "quote": "Standard $ 12 / month 3.8% plus $.30 on all CC payments can be passed to purchaser Get Started Pro $ 39 / month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0184658
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/lawn-buddy-management-software/id1208560996",
+       "page_sha256": "0dcf6769db2de678e20c74b79141f04ac359d54bf5650213cf878d2e9ec94ea3",
+       "page_chars": 16851,
+       "answer": "yes",
+       "quote": "I’m a 1 man biz that needs something on the go that will save time and not cost me any by flipping thru a bunch of unnecessary taps and pages and dealing with bugs.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0331498
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "ArboStar",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/arbostar",
+       "page_sha256": "fc8edaf960310104e2fd87400da5d6ec1e680515f12df1c8099616b15379116e",
+       "page_chars": 13157,
+       "answer": "yes",
+       "quote": "The high-tech, cloud-based business management software is designed for landscaping and tree care businesses of any scale.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0266778
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/ArboStar/",
+       "page_sha256": "f95fa933df5ea02d07996b6630a6780979b727cfdc3fea85368856c17e3cc7e9",
+       "page_chars": 34880,
+       "answer": "yes",
+       "quote": "How much does ArboStar cost? Pricing for ArboStar starts at $200/month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.057915799999999996
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/arbostar/reviews",
+       "page_sha256": "8e631d3d924b5738e74b476b67e09ff1c7159d2c3fe9fe128e18739b7ba9641e",
+       "page_chars": 37457,
+       "answer": "yes",
+       "quote": "Many modules are a good thing, but they can also be a bit overwhelming at first.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0625718
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Mowbius",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://getmowbius.com/alternatives",
+       "page_sha256": "130ef7b9f54e523ca63f30e2917082be76cd3ff3ec52e9e9be5e5947154357e4",
+       "page_chars": 9551,
+       "answer": "yes",
+       "quote": "The CRM for solo lawn care and landscaping pros. Customers, jobs, schedule and revenue in one app.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.021303799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://getmowbius.com/alternatives",
+       "page_sha256": "130ef7b9f54e523ca63f30e2917082be76cd3ff3ec52e9e9be5e5947154357e4",
+       "page_chars": 9551,
+       "answer": "yes",
+       "quote": "One price, $12.99/month or $59.99/year after a 14-day trial, with no ads, no per-seat fees, and no contract.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0203118
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/mowbius-lawn-care-management/id1518447898",
+       "page_sha256": "8c0ab79fec1967dbdb67fc7f91b17f0fb60989c82f43cb67a0a751afee7ad542",
+       "page_chars": 10976,
+       "answer": "yes",
+       "quote": "This app would be ok if it could receive and process cc payments and send and receive invoices maybe even have an in app customer chat option.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0235998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Yardbook",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/yardbook",
+       "page_sha256": "6193bc7d62015b8af9549d27b2c3f70f138a5e59d2c05c6abea05aca4ab31b64",
+       "page_chars": 4302,
+       "answer": "yes",
+       "quote": "Yardbook is landscape design software that helps lawn and landscaping businesses manage clients, scheduling, invoicing, and service workflows.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.013775800000000001
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://getmowbius.com/alternatives/yardbook",
+       "page_sha256": "fbcbdcb06b1410fc7c4eba923395c3824bba461d563dd545a65a08f7a3e4044d",
+       "page_chars": 8724,
+       "answer": "yes",
+       "quote": "Yardbook is free with ads, $34.99 per month for the Business plan, or $49.99 per month for the Enterprise plan",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0190058
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "LMN",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://granum.com/lmn/pricing/",
+       "page_sha256": "ebeee05d17504174443c5ecbe12c391b67c9c2616f259fa209acddc54096f7e0",
+       "page_chars": 17611,
+       "answer": "yes",
+       "quote": "LMN helps landscapers get organized, optimize daily processes, and impress clients to keep them coming back.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.032201799999999996
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://granum.com/lmn/pricing/",
+       "page_sha256": "ebeee05d17504174443c5ecbe12c391b67c9c2616f259fa209acddc54096f7e0",
+       "page_chars": 17611,
+       "answer": "yes",
+       "quote": "Starting at $297 /mo* Includes 1 office/crew lead license & 5 crew member licenses.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0306958
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "SynkedUP",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://synkedup.com/pricing/",
+       "page_sha256": "9c67034d5c2c0cb6fb7184bb56857720c5b88ec84152b9459607421fb749b8b1",
+       "page_chars": 12765,
+       "answer": "yes",
+       "quote": "SynkedUP is built for small to medium-sized landscaping businesses that want real-time job costing, fast estimating with built-in overhead recovery, and a financial coach included.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0268478
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://synkedup.com/pricing/",
+       "page_sha256": "9c67034d5c2c0cb6fb7184bb56857720c5b88ec84152b9459607421fb749b8b1",
+       "page_chars": 12765,
+       "answer": "yes",
+       "quote": "Starter Price your estimates correctly and present professional proposals to your customers. $ 199 179 /month /month billed annually",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.024763800000000002
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "ArborNote",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.arbornote.com/pricing/",
+       "page_sha256": "084fd98715c39549f74eb5a57dabc8b22d74f86002328f306f020bf74ac6565e",
+       "page_chars": 10956,
+       "answer": "yes",
+       "quote": "Scale your tree care and landscaping business with industry-leading software.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0226078
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.arbornote.com/pricing/",
+       "page_sha256": "084fd98715c39549f74eb5a57dabc8b22d74f86002328f306f020bf74ac6565e",
+       "page_chars": 10956,
+       "answer": "yes",
+       "quote": "ArborNote Works costs $75 per month for each crew leader.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.021539799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "GorillaDesk",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://gorilladesk.com/industries/lawn-care-software/",
+       "page_sha256": "af64211402d5d4d6c26a40f5b1ce78ea2717c9d44edb2d98d4d8ea74c6321f60",
+       "page_chars": 10597,
+       "answer": "yes",
+       "quote": "We're here for you & your lawn care company—every step of the way.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0240278
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://gorilladesk.com/pricing/",
+       "page_sha256": "9ae699fd6693bc583f5a183ed36171bcd1d45e11bd4d035837abfa12c81688e8",
+       "page_chars": 22971,
+       "answer": "yes",
+       "quote": "Basic is $49 for the first route (routes 2–3 +$50/mo each; route 4+ +$30/mo each). Pro is $99 (+$50/mo per added route).",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0435498
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "VizTerra",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.structurestudios.com/vizterra-3d-landscape-design-software",
+       "page_sha256": "aab5cbef5a8ee703070cd0a64446d044af6dd2a1936d793a2162e64cf8950c78",
+       "page_chars": 14800,
+       "answer": "yes",
+       "quote": "VizTerra is built for landscape professionals who design, present, sell, and build.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0281758
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.structurestudios.com/vizterra-3d-landscape-design-software",
+       "page_sha256": "aab5cbef5a8ee703070cd0a64446d044af6dd2a1936d793a2162e64cf8950c78",
+       "page_chars": 14800,
+       "answer": "yes",
+       "quote": "VizTerra Landscape Design Software $ 97 84 user/month $ 97 user/month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0275898
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "FieldCentral",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.hindsitesoftware.com/",
+       "page_sha256": "20748af9f0d92575b492ba4f7dc61c765ffde090491c28e03a2160e658fe18aa",
+       "page_chars": 18944,
+       "answer": "yes",
+       "quote": "Our most recent platform, FieldCentral, is designed specifically for landscaping and irrigation businesses, with workflows that reflect how those companies actually operate",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.033123799999999995
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.hindsitesoftware.com/",
+       "page_sha256": "20748af9f0d92575b492ba4f7dc61c765ffde090491c28e03a2160e658fe18aa",
+       "page_chars": 18944,
+       "answer": "yes",
+       "quote": "HindSite’s FieldCentral software features 6 flexible pricing tiers, ranging from roughly $277 to over $1000 per month, to comfortably fit operations of 1 to over 20 people.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0316298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}

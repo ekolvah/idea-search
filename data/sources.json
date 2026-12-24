@@ -1,0 +1,18 @@
+{
+ "naics.xlsx": {
+  "url": "https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx",
+  "sha256": "217c9e0d4d74e7517bc288f5f308b73aa0de5ee787976a6dd222412be28ada22"
+ },
+ "solo_now.zip": {
+  "url": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2024/historical-datasets/nonemp24us.zip",
+  "sha256": "57bcd22f25677e9b00cd5ecd4c58f206eb21b0f5105138a799007ac3a425969f"
+ },
+ "solo_before.zip": {
+  "url": "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2022/historical-datasets/nonemp22us.zip",
+  "sha256": "a84ffd2de07af63971835349d09e3095305d4476bcb41eeb6363717ade35500f"
+ },
+ "employers.txt": {
+  "url": "https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_6digitnaics_2022.txt",
+  "sha256": "6f7b2f2b14cbad9dbfeb31d3bfc9f729368a0e971727de4eda88c9f83f77a513"
+ }
+}

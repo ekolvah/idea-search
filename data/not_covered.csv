@@ -1,0 +1,99 @@
+code,title
+111110,Soybean Farming
+111120,Oilseed (except Soybean) Farming
+111130,Dry Pea and Bean Farming
+111140,Wheat Farming
+111150,Corn Farming
+111160,Rice Farming
+111191,Oilseed and Grain Combination Farming
+111199,All Other Grain Farming
+111211,Potato Farming
+111219,Other Vegetable (except Potato) and Melon Farming
+111310,Orange Groves
+111320,Citrus (except Orange) Groves
+111331,Apple Orchards
+111332,Grape Vineyards
+111333,Strawberry Farming
+111334,Berry (except Strawberry) Farming
+111335,Tree Nut Farming
+111336,Fruit and Tree Nut Combination Farming
+111339,Other Noncitrus Fruit Farming
+111411,Mushroom Production
+111419,Other Food Crops Grown Under Cover
+111421,Nursery and Tree Production
+111422,Floriculture Production
+111910,Tobacco Farming
+111920,Cotton Farming
+111930,Sugarcane Farming
+111940,Hay Farming
+111991,Sugar Beet Farming
+111992,Peanut Farming
+111998,All Other Miscellaneous Crop Farming
+112111,Beef Cattle Ranching and Farming
+112112,Cattle Feedlots
+112120,Dairy Cattle and Milk Production
+112130,Dual-Purpose Cattle Ranching and Farming
+112210,Hog and Pig Farming
+112310,Chicken Egg Production
+112320,Broilers and Other Meat Type Chicken Production
+112330,Turkey Production
+112340,Poultry Hatcheries
+112390,Other Poultry Production
+112410,Sheep Farming
+112420,Goat Farming
+112511,Finfish Farming and Fish Hatcheries
+112512,Shellfish Farming
+112519,Other Aquaculture
+112910,Apiculture
+112920,Horses and Other Equine Production
+112930,Fur-Bearing Animal and Rabbit Production
+112990,All Other Animal Production
+441110,New Car Dealers
+445110,Supermarkets and Other Grocery Retailers (except Convenience Retailers)
+445131,Convenience Retailers
+482111,Line-Haul Railroads
+482112,Short Line Railroads
+491110,Postal Service
+521110,Monetary Authorities-Central Bank
+525110,Pension Funds
+525120,Health and Welfare Funds
+525190,Other Insurance Funds
+525910,Open-End Investment Funds
+525920,"Trusts, Estates, and Agency Accounts"
+525990,Other Financial Vehicles
+551111,Offices of Bank Holding Companies
+551112,Offices of Other Holding Companies
+551114,"Corporate, Subsidiary, and Regional Managing Offices"
+622110,General Medical and Surgical Hospitals
+622210,Psychiatric and Substance Abuse Hospitals
+622310,Specialty (except Psychiatric and Substance Abuse) Hospitals
+814110,Private Households
+921110,Executive Offices
+921120,Legislative Bodies
+921130,Public Finance Activities
+921140,"Executive and Legislative Offices, Combined"
+921150,American Indian and Alaska Native Tribal Governments
+921190,Other General Government Support
+922110,Courts
+922120,Police Protection
+922130,Legal Counsel and Prosecution
+922140,Correctional Institutions
+922150,Parole Offices and Probation Offices
+922160,Fire Protection
+922190,"Other Justice, Public Order, and Safety Activities"
+923110,Administration of Education Programs
+923120,Administration of Public Health Programs
+923130,"Administration of Human Resource Programs (except Education, Public Health, and Veterans' Affairs Programs)"
+923140,Administration of Veterans' Affairs
+924110,Administration of Air and Water Resource and Solid Waste Management Programs
+924120,Administration of Conservation Programs
+925110,Administration of Housing Programs
+925120,Administration of Urban Planning and Community and Rural Development
+926110,Administration of General Economic Programs
+926120,Regulation and Administration of Transportation Programs
+926130,"Regulation and Administration of Communications, Electric, Gas, and Other Utilities"
+926140,Regulation of Agricultural Marketing and Commodities
+926150,"Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors"
+927110,Space Research and Technology
+928110,National Security
+928120,International Affairs

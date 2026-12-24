@@ -1,0 +1,46 @@
+{
+ "code": "722511",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-23T18:10:56+00:00",
+ "version": "482c64a22df72886164b8b4a01a2c08e5fe4ff3a624c516633d159aa17678cdc",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.0950481,
+  "searches": [
+   {
+    "query": "restaurant POS software HIPAA does not apply to us restaurant point of sale vendor",
+    "ok": true
+   },
+   {
+    "query": "restaurant software privacy policy \"HIPAA\" point of sale \"not a covered entity\" OR \"business associate\" restaurant management platform",
+    "ok": true
+   },
+   {
+    "query": "restaurant software terms of service \"not designed to comply with HIPAA\" OR \"protected health information\" restaurant POS merchant agreement Toast TouchBistro SpotOn Lightspeed",
+    "ok": true
+   },
+   {
+    "query": "is Toast POS HIPAA compliant? restaurant software HIPAA does not apply 7shifts TouchBistro terms protected health information",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://squareup.com/us/en/legal/general/hipaa",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

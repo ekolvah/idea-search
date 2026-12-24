@@ -1,0 +1,87 @@
+{
+ "code": "56172",
+ "question": "vendor_needs_approval",
+ "at": "2026-12-23T18:07:01+00:00",
+ "version": "caa9460343c4a49d4d7c2f3669243abb8ce5e26a1228f8568b40a633e93c8cee",
+ "collected": {
+  "answer": "no",
+  "urls": [
+   "https://www.cleanguru.com/pricing",
+   "https://sourceforge.net/software/product/CleanGuru/",
+   "https://getjobber.com/industries/janitorial-software/"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.0679327,
+  "searches": [
+   {
+    "query": "janitorial services scheduling invoicing software pricing for cleaning companies",
+    "ok": true
+   },
+   {
+    "query": "SBA OR ISSA guide janitorial business choose scheduling invoicing software off-the-shelf cleaning companies",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://getjobber.com/industries/janitorial-software/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/CleanGuru/",
+    "code": 200
+   },
+   {
+    "url": "https://www.cleanguru.com/pricing",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [
+  {
+   "url": "https://www.cleanguru.com/pricing",
+   "page_sha256": "01488a41e87dbf726623f46f66b8015889cfc051e369c93a9e44348fa7b3c416",
+   "page_chars": 11491,
+   "answer": "unknown",
+   "quote": "",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0299858,
+   "problem": "страница не отвечает на вопрос"
+  },
+  {
+   "url": "https://sourceforge.net/software/product/CleanGuru/",
+   "page_sha256": "b6a2542a1045714c9091708a1f5fd679670283e5a0ba5aca2b85e0a21043f4de",
+   "page_chars": 14189,
+   "answer": "unknown",
+   "quote": "",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0305898,
+   "problem": "страница не отвечает на вопрос"
+  },
+  {
+   "url": "https://getjobber.com/industries/janitorial-software/",
+   "page_sha256": "59d24af740af1c21fe0f82146c4655674c7f0aa6f97b8888909eaab68d75dae4",
+   "page_chars": 24296,
+   "answer": "unknown",
+   "quote": "",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0404038,
+   "problem": "страница не отвечает на вопрос"
+  }
+ ],
+ "quote_found": false,
+ "verifier": null,
+ "answer": "unknown"
+}

@@ -1,0 +1,288 @@
+code,title,solo_low,solo_complete,employer_low,employer_complete,solo_now,solo_before
+113,Forestry and Logging,14817,True,7550,True,39707,43066
+11411,Fishing,16606,True,2589,True,55081,61999
+11421,Hunting and Trapping,3559,True,415,True,16999,16013
+11511,Support Activities for Crop Production,14126,True,4233,True,67500,67605
+11521,Support Activities for Animal Production,15476,True,4678,True,63211,62549
+11531,Support Activities for Forestry,4025,True,1673,True,12927,12516
+21112,Crude Petroleum Extraction,11842,True,3082,True,34848,41041
+21113,Natural Gas Extraction,2530,True,686,True,9228,12176
+21211,Coal Mining,139,True,190,True,567,634
+2122,Metal Ore Mining,311,True,185,True,1054,1205
+2123,Nonmetallic Mineral Mining and Quarrying,1516,True,2127,True,3194,3371
+21311,Support Activities for Mining,7947,True,7878,True,16989,18960
+221,Utilities,5651,True,5293,True,19685,17263
+2361,Residential Building Construction,309893,True,201496,True,897780,813440
+2362,Nonresidential Building Construction,40734,True,33435,True,115827,105622
+2371,Utility System Construction,4527,True,13933,True,12851,10817
+23721,Land Subdivision,4561,True,4264,True,8139,8789
+23731,"Highway, Street, and Bridge Construction",2166,True,5820,True,6706,6222
+23799,Other Heavy and Civil Engineering Construction,6078,True,3799,True,14852,14172
+2381,"Foundation, Structure, and Building Exterior Contractors",112265,True,93665,True,317990,299418
+23821,Electrical Contractors and Other Wiring Installation Contractors,49140,True,71436,True,171644,151620
+23822,"Plumbing, Heating, and Air-Conditioning Contractors",69670,True,96222,True,189085,172841
+23829,Other Building Equipment Contractors,8981,True,5564,True,24724,23002
+2383,Building Finishing Contractors,225208,True,117820,True,678091,679793
+2389,Other Specialty Trade Contractors,205406,True,71424,True,605015,589854
+31111,Animal Food Manufacturing,640,True,779,True,3067,2677
+3112,Grain and Oilseed Milling,141,True,330,True,499,575
+3113,Sugar and Confectionery Product Manufacturing,577,True,1225,True,3960,3141
+3114,Fruit and Vegetable Preserving and Specialty Food Manufacturing,1077,True,945,True,5091,4457
+3115,Dairy Product Manufacturing,455,True,707,True,1622,1395
+31161,Animal Slaughtering and Processing,920,True,2053,True,3255,2925
+31171,Seafood Product Preparation and Packaging,1159,True,251,True,2853,2666
+3118,Bakeries and Tortilla Manufacturing,4165,True,9932,True,37239,29353
+3119,Other Food Manufacturing,4418,True,2852,True,20109,17621
+312,Beverage and Tobacco Product Manufacturing,2478,True,9052,True,6636,6543
+313,Textile Mills,292,True,999,True,1840,1792
+314,Textile Product Mills,619,True,4183,True,4939,4434
+315,Apparel Manufacturing,4729,True,3955,True,27188,28374
+31611,Leather and Hide Tanning and Finishing,299,True,127,True,1358,1352
+31621,Footwear Manufacturing,191,True,148,True,797,762
+31699,Other Leather and Allied Product Manufacturing,719,True,568,True,3714,3587
+321,Wood Product Manufacturing,7545,True,8537,True,29163,29290
+322,Paper Manufacturing,317,True,969,True,1078,1026
+3231,Printing and Related Support Activities,8380,True,18181,True,35735,31833
+3241,Petroleum and Coal Products Manufacturing,928,True,438,True,2230,2289
+3251,Basic Chemical Manufacturing,284,True,550,True,870,846
+3252,"Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing",159,True,506,True,741,621
+3253,"Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing",481,True,482,True,1318,1151
+32541,Pharmaceutical and Medicine Manufacturing,913,True,1364,True,3048,2757
+3255,"Paint, Coating, and Adhesive Manufacturing",1068,True,852,True,3645,2846
+3256,"Soap, Cleaning Compound, and Toilet Preparation Manufacturing",893,True,1637,True,10987,8169
+3259,Other Chemical Product and Preparation Manufacturing,751,True,1108,True,2320,2347
+326,Plastics and Rubber Products Manufacturing,1511,True,4373,True,4394,4199
+3271,Clay Product and Refractory Manufacturing,378,True,620,True,3507,2980
+32721,Glass and Glass Product Manufacturing,678,True,974,True,2840,2733
+3273,Cement and Concrete Product Manufacturing,1065,True,2330,True,2538,2163
+3274,Lime and Gypsum Product Manufacturing,29,True,84,True,92,91
+3279,Other Nonmetallic Mineral Product Manufacturing,606,True,2019,True,1814,1779
+331,Primary Metal Manufacturing,1438,True,1193,True,3578,3996
+332,Fabricated Metal Product Manufacturing,14582,True,36413,True,42702,41206
+333,Machinery Manufacturing,5812,True,12301,True,17043,15714
+334,Computer and Electronic Product Manufacturing,2473,True,6215,True,8335,8286
+335,"Electrical Equipment, Appliance, and Component Manufacturing",2406,True,2882,True,7242,6683
+336,Transportation Equipment Manufacturing,5908,True,5455,True,16820,18250
+337,Furniture and Related Product Manufacturing,6102,True,11421,True,20465,21384
+33911,Medical Equipment and Supplies Manufacturing,3337,True,6637,True,8862,8248
+3399,Other Miscellaneous Manufacturing,15465,True,12216,True,66278,65256
+4231,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,8069,True,11438,True,17786,17048
+4232,Furniture and Home Furnishing Merchant Wholesalers,4993,True,8145,True,12435,12401
+4233,Lumber and Other Construction Materials Merchant Wholesalers,3964,True,8047,True,9229,7613
+4234,Professional and Commercial Equipment and Supplies Merchant Wholesalers,5716,True,18279,True,12393,11647
+4235,Metal and Mineral (except Petroleum) Merchant Wholesalers,1279,True,4972,True,2436,2521
+4236,Household Appliances and Electrical and Electronic Goods Merchant Wholesalers,4637,True,14003,True,10042,9560
+4237,"Hardware, and Plumbing and Heating Equipment and Supplies Merchant Wholesalers",2070,True,7345,True,4586,4093
+4238,"Machinery, Equipment, and Supplies Merchant Wholesalers",9874,True,30040,True,19804,17438
+42391,Sporting and Recreational Goods and Supplies Merchant Wholesalers,5458,True,4004,True,16419,15130
+42392,Toy and Hobby Goods and Supplies Merchant Wholesalers,3442,True,1634,True,15549,12284
+42393,Recyclable Material Merchant Wholesalers,2688,True,5094,True,8216,7683
+42394,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",8727,True,6441,True,25337,24120
+42399,Other Miscellaneous Durable Goods Merchant Wholesalers,26850,True,8088,True,77386,74661
+4241,Paper and Paper Product Merchant Wholesalers,1740,True,4903,True,4199,4245
+42421,Drugs and Druggists' Sundries Merchant Wholesalers,1019,True,5729,True,2497,2578
+4243,"Apparel, Piece Goods, and Notions Merchant Wholesalers",8316,True,11306,True,30430,30315
+4244,Grocery and Related Product Merchant Wholesalers,15224,True,22772,True,30559,28316
+4245,Farm Product Raw Material Merchant Wholesalers,2129,True,2639,True,6481,6722
+4246,Chemical and Allied Products Merchant Wholesalers,1532,True,5908,True,2993,3013
+4247,Petroleum and Petroleum Products Merchant Wholesalers,1043,True,2366,True,2426,2242
+4248,"Beer, Wine, and Distilled Alcoholic Beverage Merchant Wholesalers",3165,True,2575,True,7372,6878
+42491,Farm Supplies Merchant Wholesalers,1726,True,3956,True,4316,4244
+42492,"Book, Periodical, and Newspaper Merchant Wholesalers",1418,True,891,True,7586,7318
+42493,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",3067,True,2557,True,10960,9060
+42494,Tobacco Product and Electronic Cigarette Merchant Wholesalers,2250,True,1207,True,3985,3007
+42495,"Paint, Varnish, and Supplies Merchant Wholesalers",720,True,747,True,2398,2065
+42499,Other Miscellaneous Nondurable Goods Merchant Wholesalers,17597,True,9216,True,50992,51266
+42512,Wholesale Trade Agents and Brokers,24458,True,32073,True,73454,68451
+44112,Used Car Dealers,42181,True,22316,True,126322,126564
+44121,Recreational Vehicle Dealers,1627,True,1638,True,5682,5458
+441222,Boat Dealers,1809,True,3141,True,5326,5298
+441227,"Motorcycle, ATV, and All Other Motor Vehicle Dealers",2739,True,,False,9103,9867
+4413,"Automotive Parts, Accessories, and Tire Retailers",19934,True,24083,True,62982,63142
+44411,Home Centers,694,True,1237,True,3551,2935
+44412,Paint and Wallpaper Retailers,820,True,1243,True,2962,2485
+44414,Hardware Retailers,2070,True,,False,5510,4708
+44418,Other Building Material Dealers,6809,True,,False,17592,17359
+4442,Lawn and Garden Equipment and Supplies Retailers,4219,True,11495,True,24136,21557
+445132,Vending Machine Operators,3992,True,,False,24152,19677
+44523,Fruit and Vegetable Retailers,2795,True,3601,True,13130,12885
+44524,Meat Retailers,1433,True,,False,4820,4294
+44525,Fish and Seafood Retailers,1049,True,,False,3074,2653
+44529,Other Specialty Food Retailers,17888,True,8729,True,91605,91508
+44532,"Beer, Wine, and Liquor Retailers",5223,True,,False,12202,11457
+44911,Furniture Retailers,4699,True,,False,16346,16215
+44912,Home Furnishings Retailers,9397,True,,False,43515,45360
+44921,Electronics and Appliance Retailers,9892,True,,False,34009,34032
+455,General Merchandise Retailers,38204,True,,False,208118,200567
+45611,Pharmacies and Drug Retailers,2511,True,,False,9970,9106
+45612,"Cosmetics, Beauty Supplies, and Perfume Retailers",14877,True,,False,151864,185123
+45613,Optical Goods Retailers,925,True,,False,2417,2403
+45619,Other Health and Personal Care Retailers,19195,True,,False,127157,149411
+4571,Gasoline Stations,3943,True,,False,7520,6897
+45721,Fuel Dealers,960,True,,False,2947,2891
+45811,Clothing and Clothing Accessories Retailers,41380,True,,False,250712,266574
+45821,Shoe Retailers,2402,True,,False,10410,8974
+45831,Jewelry Retailers,12272,True,,False,57102,62040
+45832,Luggage and Leather Goods Retailers,575,True,,False,2568,2359
+45911,Sporting Goods Retailers,8438,True,,False,25513,22428
+45912,"Hobby, Toy, and Game Retailers",8426,True,,False,41335,32447
+45913,"Sewing, Needlework, and Piece Goods Retailers",3365,True,,False,32980,29370
+45914,Musical Instrument and Supplies Retailers,2431,True,,False,11919,10802
+45921,Book Retailers and News Dealers,2666,True,,False,13150,12357
+45931,Florists,7087,True,,False,30873,26365
+45941,Office Supplies and Stationery Retailers,1466,True,,False,5785,5186
+45942,"Gift, Novelty, and Souvenir Retailers",16059,True,,False,131106,118340
+45951,Used Merchandise Retailers,21155,True,,False,172806,132708
+45991,Pet and Pet Supplies Retailers,2744,True,,False,10552,9089
+45992,Art Dealers,3985,True,,False,19126,17173
+45993,Manufactured (Mobile) Home Dealers,592,True,,False,1797,1203
+45999,All Other Miscellaneous Retailers,61539,True,,False,290763,309342
+481,Air Transportation,9024,True,2053,True,29083,27740
+483,Water Transportation,3369,True,1155,True,9665,8500
+48411,"General Freight Trucking, Local",140851,True,40447,True,281288,277895
+48412,"General Freight Trucking, Long-Distance",327793,True,59474,True,549344,565284
+4842,Specialized Freight Trucking,25876,True,45915,True,70299,71642
+48511,Urban Transit Systems,682,True,279,True,2545,2370
+48521,Interurban and Rural Bus Transportation,744,True,189,True,3373,3027
+4853,Taxi and Limousine Service,312329,True,6753,True,1602297,1254689
+48541,School and Employee Bus Transportation,1695,True,1535,True,9130,7862
+48551,Charter Bus Industry,951,True,707,True,3722,4072
+48599,Other Transit and Ground Passenger Transportation,25973,True,4564,True,140480,111215
+486,Pipeline Transportation,679,True,132,True,2039,1614
+487,Scenic and Sightseeing Transportation,2061,True,2804,True,8833,7494
+488,Support Activities for Transportation,43502,True,32856,True,146252,142828
+492,Couriers and Messengers,89163,True,7356,True,1595662,1343160
+4931,Warehousing and Storage,5537,True,5146,True,30826,25328
+5121,Motion Picture and Video Industries,27968,True,21631,True,132060,128289
+5122,Sound Recording Industries,6801,True,4084,True,44240,41282
+513,Publishing Industries,11277,True,,False,53900,58328
+516,Broadcasting and Content Providers,7974,True,,False,51651,32594
+517,Telecommunications,9012,True,10343,True,28935,26954
+51821,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",11599,True,8911,True,65001,59510
+5192,"Web Search Portals, Libraries, Archives, and Other Information Services",9871,True,,False,49649,49303
+5221,Depository Credit Intermediation,1167,True,3562,True,5995,6016
+5222,Nondepository Credit Intermediation,9542,True,11874,True,25872,24277
+5223,Activities Related to Credit Intermediation,7777,True,14990,True,23490,20697
+52315,Investment Banking and Securities Intermediation,4928,True,,False,10723,13463
+52316,Commodity Contracts Intermediation,959,True,,False,5092,6689
+52321,Securities and Commodity Exchanges,2609,True,22,True,7758,4827
+5239,Other Financial Investment Activities,136340,True,57740,True,332745,293269
+5241,Insurance Carriers,566,True,4909,True,983,593
+52421,Insurance Agencies and Brokerages,102134,True,116819,True,314503,301501
+52429,Other Insurance Related Activities,33611,True,7757,True,112389,111286
+5311,Lessors of Real Estate,853786,True,96756,True,1380438,1314061
+53121,Offices of Real Estate Agents and Brokers,288747,True,149290,True,819954,868344
+53131,Real Estate Property Managers,99855,True,50433,True,283031,252918
+53132,Offices of Real Estate Appraisers,11569,True,12691,True,27517,30192
+53139,Other Activities Related to Real Estate,261351,True,20609,True,615920,565732
+5321,Automotive Equipment Rental and Leasing,9135,True,3883,True,46182,37891
+53221,Consumer Electronics and Appliances Rental,548,True,375,True,1958,1702
+532281,Formal Wear and Costume Rental,188,True,465,True,683,587
+532282,Video Tape and Disc Rental,161,True,409,True,688,689
+532283,Home Health Equipment Rental,156,True,335,True,826,570
+532284,Recreational Goods Rental,2259,True,2604,True,12770,8885
+532289,All Other Consumer Goods Rental,4189,True,3611,True,20624,15828
+53231,General Rental Centers,4184,True,1833,True,12144,9269
+5324,Commercial and Industrial Machinery and Equipment Rental and Leasing,17962,True,7078,True,37305,35689
+53311,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),1871,True,1947,True,3531,3010
+5411,Legal Services,109626,True,160064,True,275815,283944
+541211,Offices of Certified Public Accountants,12802,True,48511,True,34009,34454
+541213,Tax Preparation Services,19356,True,18975,True,106403,100897
+541214,Payroll Services,834,True,3252,True,6143,6011
+541219,Other Accounting Services,43057,True,43612,True,258557,252312
+54131,Architectural Services,16872,True,19643,True,45694,47398
+54132,Landscape Architectural Services,10344,True,4739,True,42924,39576
+54133,Engineering Services,30747,True,38870,True,89254,88089
+54134,Drafting Services,4474,True,2891,True,18402,19124
+54135,Building Inspection Services,6855,True,7440,True,24097,23696
+54136,Geophysical Surveying and Mapping Services,936,True,890,True,2711,2840
+54137,Surveying and Mapping (except Geophysical) Services,2859,True,6339,True,9932,10023
+54138,Testing Laboratories and Services,1248,True,4139,True,6352,5151
+5414,Specialized Design Services,61599,True,36038,True,284294,278464
+54151,Computer Systems Design and Related Services,97100,True,115692,True,334886,342033
+5416,"Management, Scientific, and Technical Consulting Services",312131,True,194796,True,1187781,1036353
+5417,Scientific Research and Development Services,9852,True,14158,True,59283,57004
+5418,"Advertising, Public Relations, and Related Services",57451,True,32053,True,221163,199163
+54191,Marketing Research and Public Opinion Polling,7817,True,3240,True,42897,39884
+54192,Photographic Services,40874,True,14334,True,243502,231865
+54193,Translation and Interpretation Services,8749,True,2536,True,56914,52354
+54194,Veterinary Services,8687,True,22298,True,29808,25529
+54199,"All Other Professional, Scientific, and Technical Services",248464,True,20704,True,853017,837045
+56111,Office Administrative Services,35011,True,27621,True,388296,347317
+56121,Facilities Support Services,5666,True,1268,True,33154,29506
+5613,Employment Services,9081,True,20578,True,45406,42957
+56141,Document Preparation Services,6864,True,2922,True,98949,97350
+56142,Telephone Call Centers,2399,True,2073,True,38204,36572
+56143,Business Service Centers,3164,True,6225,True,19447,17773
+56144,Collection Agencies,802,True,1940,True,3495,3412
+56145,Credit Bureaus,143,True,199,True,1052,880
+56149,Other Business Support Services,23811,True,6237,True,97439,94099
+5615,Travel Arrangement and Reservation Services,16146,True,11421,True,107043,76090
+5616,Investigation and Security Services,17580,True,17209,True,166583,157632
+56171,Exterminating and Pest Control Services,5876,True,12746,True,16996,15908
+56172,Janitorial Services,88489,True,56069,True,1173265,1045769
+56173,Landscaping Services,103355,True,108274,True,537970,523071
+56174,Carpet and Upholstery Cleaning Services,6087,True,6425,True,36726,31555
+56179,Other Services to Buildings and Dwellings,30468,True,16622,True,146860,141015
+5619,Other Support Services,23887,True,16238,True,142631,135051
+562,Waste Management and Remediation Services,9862,True,18007,True,28508,23605
+611,Educational Services,74430,True,82088,True,924679,859958
+621111,Offices of Physicians (except Mental Health Specialists),76994,True,117322,True,190427,184782
+621112,"Offices of Physicians, Mental Health Specialists",25471,True,11949,True,55560,50251
+62121,Offices of Dentists,19271,True,113495,True,57079,51359
+62131,Offices of Chiropractors,11142,True,38838,True,25668,25490
+62132,Offices of Optometrists,4193,True,17521,True,10346,10528
+62133,Offices of Mental Health Practitioners (except Physicians),97844,True,36695,True,249151,206610
+62134,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",32196,True,28291,True,116639,101425
+621391,Offices of Podiatrists,1567,True,6351,True,3348,3269
+621399,Offices of All Other Miscellaneous Health Practitioners,67693,True,29386,True,259850,241487
+6214,Outpatient Care Centers,6082,True,20958,True,19630,21300
+62151,Medical and Diagnostic Laboratories,5546,True,7240,True,20576,20840
+62161,Home Health Care Services,47840,True,18401,True,441716,398413
+6219,Other Ambulatory Health Care Services,10873,True,9090,True,55968,57807
+623,Nursing and Residential Care Facilities,20802,True,23704,True,125121,123654
+6241,Individual and Family Services,41006,True,53764,True,202887,190246
+6242,"Community Food and Housing, and Emergency and Other Relief Services",1085,True,8383,True,11151,9283
+62431,Vocational Rehabilitation Services,3000,True,1925,True,12794,11539
+62441,Child Care Services,51926,True,50451,True,537849,547758
+7111,Performing Arts Companies,11405,True,9049,True,103239,92984
+71121,Spectator Sports,22421,True,4187,True,269053,233365
+7113,"Promoters of Performing Arts, Sports, and Similar Events",17439,True,7437,True,95009,80003
+71141,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",9831,True,4564,True,44634,41119
+71151,"Independent Artists, Writers, and Performers",134870,True,37658,True,1115783,1067295
+7121,"Museums, Historical Sites, and Similar Institutions",725,True,6372,True,6822,5254
+7131,Amusement Parks and Arcades,1271,True,2695,True,4987,4218
+7132,Gambling Industries,6691,True,1642,True,18298,14350
+7139,Other Amusement and Recreation Industries,31118,True,56896,True,148543,140432
+7211,Traveler Accommodation,19991,True,38557,True,86202,67811
+72121,RV (Recreational Vehicle) Parks and Recreational Camps,3230,True,6583,True,9655,8091
+72131,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",2955,True,1368,True,22112,19231
+7223,Special Food Services,49590,True,24899,True,406608,371535
+72241,Drinking Places (Alcoholic Beverages),6698,True,33886,True,30184,27786
+722511,Full-Service Restaurants,17897,True,159252,True,69716,55099
+722513,Limited-Service Restaurants,16456,True,126759,True,59535,42561
+722514,"Cafeterias, Grill Buffets, and Buffets",2135,True,3346,True,15474,13464
+722515,Snack and Nonalcoholic Beverage Bars,5204,True,52182,True,22060,18452
+81111,Automotive Mechanical and Electrical Repair and Maintenance,66056,True,85725,True,225471,198257
+81112,"Automotive Body, Paint, Interior, and Glass Repair",26555,True,35027,True,70918,66046
+81119,Other Automotive Repair and Maintenance,23343,True,22399,True,105290,92860
+81121,Electronic and Precision Equipment Repair and Maintenance,7770,True,9470,True,30024,29016
+81131,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,14706,True,18703,True,37462,37297
+81141,Home and Garden Equipment and Appliance Repair and Maintenance,10375,True,6781,True,33287,30224
+81142,Reupholstery and Furniture Repair,4063,True,3203,True,16809,17193
+81143,Footwear and Leather Goods Repair,824,True,688,True,2766,2810
+81149,Other Personal and Household Goods Repair and Maintenance,29827,True,10371,True,110808,107344
+812111,Barber Shops,30286,True,6387,True,154456,137372
+812112,Beauty Salons,156493,True,69424,True,867242,823967
+812113,Nail Salons,53049,True,33151,True,318382,280875
+81219,Other Personal Care Services,36559,True,26252,True,199632,188618
+81221,Funeral Homes and Funeral Services,2805,True,9783,True,12813,13144
+81222,Cemeteries and Crematories,857,True,3381,True,2681,2504
+81231,Coin-Operated Laundries and Drycleaners,5691,True,9418,True,9224,9403
+81232,Drycleaning and Laundry Services (except Coin-Operated),4554,True,13388,True,16138,14080
+81233,Linen and Uniform Supply,223,True,452,True,1114,1055
+81291,Pet Care (except Veterinary) Services,20797,True,21989,True,162773,131327
+81292,Photofinishing,914,True,410,True,5365,5283
+81293,Parking Lots and Garages,1297,True,2235,True,5534,4848
+81299,All Other Personal Services,120165,True,21547,True,774283,753478
+813,"Religious, Grantmaking, Civic, Professional, and Similar Organizations",16570,True,273802,True,190004,185682

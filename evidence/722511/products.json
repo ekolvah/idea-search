@@ -1,0 +1,1301 @@
+{
+ "code": "722511",
+ "question": "products",
+ "at": "2026-12-23T17:36:42+00:00",
+ "version": "8979707dd501ff77d0178c81cd5a02e66524a7427ad043518120a226a197b600",
+ "collected": {
+  "products": [
+   {
+    "name": "Recipe Cost Calculator",
+    "customers": [
+     "https://recipecostcalculator.net/",
+     "https://recipecostcalculator.net/about"
+    ],
+    "price": [
+     "https://recipecostcalculator.net/pricing",
+     "https://recipecostcalculator.net/"
+    ],
+    "small_team": [
+     "https://getlatka.com/companies/recipecostcalculator.net",
+     "https://recipecostcalculator.net/about"
+    ],
+    "complaint": [
+     "https://sourceforge.net/software/product/Recipe-Cost-Calculator/"
+    ]
+   },
+   {
+    "name": "Chef's Helper",
+    "customers": [
+     "https://www.chefshelper.app/pricing",
+     "https://www.chefshelper.app/android-app"
+    ],
+    "price": [
+     "https://www.chefshelper.app/pricing"
+    ],
+    "small_team": [
+     "https://www.chefshelper.app/pricing",
+     "https://www.chefshelper.app/android-app"
+    ],
+    "complaint": []
+   },
+   {
+    "name": "Five Star Restaurant Reservations",
+    "customers": [
+     "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+     "https://wordpress.org/plugins/restaurant-reservations/"
+    ],
+    "price": [
+     "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://wordpress.org/support/topic/buy-premium-unlock-premium-get-premium/",
+     "https://wordpress.org/support/topic/new-bug-6/"
+    ]
+   },
+   {
+    "name": "7shifts",
+    "customers": [
+     "https://www.softwaresuggest.com/7shifts"
+    ],
+    "price": [
+     "https://www.softwaresuggest.com/7shifts"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://www.softwaresuggest.com/7shifts"
+    ]
+   },
+   {
+    "name": "TouchBistro",
+    "customers": [
+     "https://sourceforge.net/software/product/TouchBistro/"
+    ],
+    "price": [
+     "https://www.softwaresuggest.com/touchbistro",
+     "https://sourceforge.net/software/product/TouchBistro/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/TouchBistro/",
+     "https://www.softwaresuggest.com/touchbistro"
+    ]
+   },
+   {
+    "name": "Eat App",
+    "customers": [
+     "https://restaurant.eatapp.co/pricing"
+    ],
+    "price": [
+     "https://restaurant.eatapp.co/pricing",
+     "https://sourceforge.net/software/product/eat-app/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/eat-app/"
+    ]
+   },
+   {
+    "name": "MarketMan",
+    "customers": [
+     "https://marketman.com/pricing",
+     "https://sourceforge.net/software/product/MarketMan/"
+    ],
+    "price": [
+     "https://marketman.com/pricing",
+     "https://sourceforge.net/software/product/MarketMan/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "meez",
+    "customers": [
+     "https://getmeez.com/pricing"
+    ],
+    "price": [
+     "https://getmeez.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Menubly",
+    "customers": [
+     "https://www.menubly.com/",
+     "https://www.menubly.com/pricing/"
+    ],
+    "price": [
+     "https://www.menubly.com/pricing/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "DigitalKnife",
+    "customers": [
+     "https://digitalknife.io/blog/best-apps-for-chefs/",
+     "https://digitalknife.io/"
+    ],
+    "price": [
+     "https://digitalknife.io/blog/best-apps-for-chefs/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TableLink",
+    "customers": [
+     "https://tablelink.app/"
+    ],
+    "price": [
+     "https://tablelink.app/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Tippo",
+    "customers": [
+     "https://foodweb.network/blog/tippo-mobile-app-ios-android"
+    ],
+    "price": [
+     "https://foodweb.network/blog/tippo-mobile-app-ios-android"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TippedOut",
+    "customers": [
+     "https://tippedout.app/"
+    ],
+    "price": [
+     "https://tippedout.app/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "URESERV",
+    "customers": [
+     "https://sourceforge.net/software/product/URESERV/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/URESERV/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "reciProfity",
+    "customers": [
+     "https://sourceforge.net/software/product/reciProfity/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/reciProfity/"
+    ],
+    "small_team": [],
+    "complaint": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.6707597999999999,
+  "searches": [
+   {
+    "query": "restaurant software for small restaurants pricing per month indie founder bootstrapped",
+    "ok": true
+   },
+   {
+    "query": "indiehackers restaurant SaaS solo founder restaurant owners pay monthly",
+    "ok": true
+   },
+   {
+    "query": "recipe costing software for restaurants $ per month small team",
+    "ok": true
+   },
+   {
+    "query": "sourceforge restaurant management software reviews pricing per month MarketMan 7shifts meez",
+    "ok": true
+   },
+   {
+    "query": "\"Recipe Cost Calculator\" recipecostcalculator.net about us small team restaurants subscription",
+    "ok": true
+   },
+   {
+    "query": "bootstrapped solo founder software for restaurants \"I'm the founder\" restaurant inventory OR scheduling OR reservations $ per month Show HN",
+    "ok": true
+   },
+   {
+    "query": "restaurant reservation system bootstrapped two-person team flat monthly price for independent restaurants about us",
+    "ok": true
+   },
+   {
+    "query": "indiehackers product restaurant bootstrapped MRR QR menu OR food cost OR HACCP solo founder paying restaurants",
+    "ok": true
+   },
+   {
+    "query": "Fillet recipe costing app restaurants pricing per month about team",
+    "ok": true
+   },
+   {
+    "query": "Menubly OR \"digital menu\" for restaurants solo founder indiehackers bootstrapped $ per month",
+    "ok": true
+   },
+   {
+    "query": "wordpress.org plugin Five Star Restaurant Reservations premium per year reviews",
+    "ok": true
+   },
+   {
+    "query": "news.ycombinator.com Show HN I built software for my family restaurant now other restaurants pay monthly",
+    "ok": true
+   },
+   {
+    "query": "UReserv OR TablesReady OR Restaurantji reservations about founder small team pricing per month",
+    "ok": true
+   },
+   {
+    "query": "selecthub OR softwaresuggest 7shifts reviews cons restaurant scheduling price per month per location",
+    "ok": true
+   },
+   {
+    "query": "apps.shopify OR play.google restaurant tip pooling software solo founder monthly subscription",
+    "ok": true
+   },
+   {
+    "query": "Tippo tip out calculator app Jenna Oosterholt founder pricing",
+    "ok": true
+   },
+   {
+    "query": "indiehackers TableFlow Greek restaurants solo founder table management price per month",
+    "ok": true
+   },
+   {
+    "query": "softwaresuggest restaurant software reviews cons MarketMan OR meez OR TouchBistro OR \"Eat App\" price per month",
+    "ok": true
+   },
+   {
+    "query": "Eat App restaurant reservation pricing per month reviews cons sourceforge OR softwaresuggest",
+    "ok": true
+   },
+   {
+    "query": "\"solo founder\" OR \"one-person\" OR \"team of two\" software built by a chef for restaurants \"per month\" prep list OR food cost OR HACCP app about",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://recipecostcalculator.net/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://recipecostcalculator.net/about",
+    "code": 200
+   },
+   {
+    "url": "https://www.menubly.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.indiehackers.com/product/tableflow",
+    "code": 403
+   },
+   {
+    "url": "https://wordpress.org/plugins/restaurant-reservations/",
+    "code": 200
+   },
+   {
+    "url": "https://tablelink.app/",
+    "code": 200
+   },
+   {
+    "url": "https://getmeez.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/MarketMan/",
+    "code": 200
+   },
+   {
+    "url": "https://www.menubly.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.menubly.com/about/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/menubly",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Recipe-Cost-Calculator/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/reciProfity/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/meez/",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/plugin/restaurant-reservations/reviews/?filter=1",
+    "code": 200
+   },
+   {
+    "url": "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+    "code": 200
+   },
+   {
+    "url": "https://tippo.app/",
+    "code": 200
+   },
+   {
+    "url": "https://tippedout.app/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/7shifts/",
+    "code": 404
+   },
+   {
+    "url": "https://sourceforge.net/software/product/URESERV/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.tablesready.android",
+    "code": 404
+   },
+   {
+    "url": "https://www.tablesready.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.restaurantji.com/for-restaurants/pricing.php",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/topic/buy-premium-unlock-premium-get-premium/",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/topic/new-bug-6/",
+    "code": 200
+   },
+   {
+    "url": "https://www.fivestarplugins.com/about-us/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/marketman",
+    "code": 404
+   },
+   {
+    "url": "https://www.softwaresuggest.com/7shifts",
+    "code": 200
+   },
+   {
+    "url": "https://www.7shifts.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://foodweb.network/blog/tippo-mobile-app-ios-android",
+    "code": 200
+   },
+   {
+    "url": "https://getlatka.com/companies/recipecostcalculator.net",
+    "code": 200
+   },
+   {
+    "url": "https://www.selecthub.com/p/restaurant-inventory-management-software/marketman/",
+    "code": 404
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TouchBistro/",
+    "code": 200
+   },
+   {
+    "url": "https://www.selecthub.com/p/restaurant-reservations-software/eat-app/",
+    "code": 404
+   },
+   {
+    "url": "https://restaurant.eatapp.co/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://marketman.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TablesReady/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/touchbistro",
+    "code": 200
+   },
+   {
+    "url": "https://recipecostcalculator.net/",
+    "code": 200
+   },
+   {
+    "url": "https://www.softwaresuggest.com/meez",
+    "code": 200
+   },
+   {
+    "url": "https://www.selecthub.com/p/restaurant-management-software/marketman/",
+    "code": 404
+   },
+   {
+    "url": "https://sourceforge.net/software/product/eat-app/",
+    "code": 200
+   },
+   {
+    "url": "https://tablelink.app/about",
+    "code": 200
+   },
+   {
+    "url": "https://www.7shifts.com/",
+    "code": 200
+   },
+   {
+    "url": "https://digitalknife.io/blog/best-apps-for-chefs/",
+    "code": 200
+   },
+   {
+    "url": "https://digitalknife.io/",
+    "code": 200
+   },
+   {
+    "url": "https://www.chefshelper.app/android-app",
+    "code": 200
+   },
+   {
+    "url": "https://souschefdesk.com/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.erdees.foodcostcalc&hl=en",
+    "code": 200
+   },
+   {
+    "url": "https://www.tablelink.app/",
+    "code": 200
+   },
+   {
+    "url": "https://www.chefshelper.app/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.chefshelper.app/about",
+    "code": 200
+   },
+   {
+    "url": "https://digitalknife.io/about",
+    "code": 200
+   },
+   {
+    "url": "https://souschefdesk.com/plans",
+    "code": 200
+   },
+   {
+    "url": "https://tippedout.app/about",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "min_products": 5,
+ "products": [
+  {
+   "name": "Recipe Cost Calculator",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://recipecostcalculator.net/",
+       "page_sha256": "c55a6a9b96e0728b36d0aa242488542e2feea95eed70c97e1e156c18ae0d2d79",
+       "page_chars": 8865,
+       "answer": "yes",
+       "quote": "Built for your Restaurant. Recipe Cost Calculator gives restaurants, bakeries, caterers, and food producers the tools to cost recipes accurately, track ingredient prices, scale production, and make pricing decisions based on real numbers",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0243678
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://recipecostcalculator.net/pricing",
+       "page_sha256": "0f229047a15136d0c33b6d3c4b8a1b6fc14ca2bc87e9ddef0ca9efdf61c4c4ae",
+       "page_chars": 3457,
+       "answer": "yes",
+       "quote": "Core Great for restaurants , food trucks , and any food business ready to dial in their costs. $24.17 /month billed annually",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0118258
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [
+      {
+       "url": "https://getlatka.com/companies/recipecostcalculator.net",
+       "page_sha256": "308ad6e6055fc8d8e009ac61a7411fa23255ee5da3e7a108d16cea8fdb5ac272",
+       "page_chars": 4308,
+       "answer": "yes",
+       "quote": "Recipe Cost Calculator employees 2 persons list Recipe Cost Calculator as their employer on LinkedIn (September 2025).",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.014855799999999999
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Recipe-Cost-Calculator/",
+       "page_sha256": "9d2510d4048aa5bff8c680b4655520b350d26c97d71dd1fcbbb0d6a13c64d164",
+       "page_chars": 16033,
+       "answer": "yes",
+       "quote": "The only discouraging thing for me is that it is billed in US$ with at the moment, adds about 45% to my cost.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0288878
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Chef's Helper",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.chefshelper.app/pricing",
+       "page_sha256": "cc8d865fe0e36f6293a3d49e57ffa9ef5bf78f5636318877a1b558535dcedf3a",
+       "page_chars": 9404,
+       "answer": "yes",
+       "quote": "For independent bistros, pubs and cafe kitchens where section chefs log their own temps and prep",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0218918
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.chefshelper.app/pricing",
+       "page_sha256": "cc8d865fe0e36f6293a3d49e57ffa9ef5bf78f5636318877a1b558535dcedf3a",
+       "page_chars": 9404,
+       "answer": "yes",
+       "quote": "Solo Full kitchen controls for head chefs, single operators and consultants £9.99 /mo Billed monthly. Cancel anytime.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0197038
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [
+      {
+       "url": "https://www.chefshelper.app/pricing",
+       "page_sha256": "cc8d865fe0e36f6293a3d49e57ffa9ef5bf78f5636318877a1b558535dcedf3a",
+       "page_chars": 9404,
+       "answer": "yes",
+       "quote": "Operated by Robert Alan Hepburn, sole trader, United Kingdom. Built by a working head chef in Glasgow",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0210778
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Five Star Restaurant Reservations",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+       "page_sha256": "539128e24deaa3356f2373c664d08182f4467069248f8b1653d79655955fd156",
+       "page_chars": 5189,
+       "answer": "yes",
+       "quote": "Easily and quickly add a responsive, full-featured restaurant booking form to your site. Say bye to commissions and hello to more bookings.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0158838
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+       "page_sha256": "539128e24deaa3356f2373c664d08182f4467069248f8b1653d79655955fd156",
+       "page_chars": 5189,
+       "answer": "yes",
+       "quote": "Ultimate € 397/year € 297/year Everything included in the premium version plus everything below.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0138298
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://wordpress.org/support/topic/buy-premium-unlock-premium-get-premium/",
+       "page_sha256": "29ea24a493155410bbc45615b822e9d4b532381321f311ef9c15e5db7c8302f7",
+       "page_chars": 2853,
+       "answer": "yes",
+       "quote": "The thing that really annoys are all the Buy Premium! Unlock Premium! Get Premium! Messages which can’t be hidden.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.011065799999999999
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "7shifts",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/7shifts",
+       "page_sha256": "fd3d25b4204dd4f1dc9589af80e145dadba81631009830056261025ae4c4bc33",
+       "page_chars": 11544,
+       "answer": "yes",
+       "quote": "7shifts is a fully featured time-management software, specially designed for restaurants.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0246438
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/7shifts",
+       "page_sha256": "fd3d25b4204dd4f1dc9589af80e145dadba81631009830056261025ae4c4bc33",
+       "page_chars": 11544,
+       "answer": "yes",
+       "quote": "The starting price of 7shifts is $ 40/Location/Month. It has different pricing plans: ENTRÉE : $ 40/Location/Month THE WORKS : $ 70/Location/Month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0236978
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/7shifts",
+       "page_sha256": "fd3d25b4204dd4f1dc9589af80e145dadba81631009830056261025ae4c4bc33",
+       "page_chars": 11544,
+       "answer": "yes",
+       "quote": "The permissions have been my biggest complaint thus far. We can assign one Manager, and we cant alter all consents as the need might arise or as we would like.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0232198
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "TouchBistro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TouchBistro/",
+       "page_sha256": "16ee9b45dae94056da0c86f0ec474f8382cd242bcfbd3acaa540cf8b52ebf547",
+       "page_chars": 28199,
+       "answer": "yes",
+       "quote": "Built to meet the unique needs of the restaurant industry, TouchBistro is fast, reliable, and easy to use, and has all of the features restaurateurs need to increase sales",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0533178
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.softwaresuggest.com/touchbistro",
+       "page_sha256": "a0e8d2d0a30b989f28b9286516c2fa8e64c72de815bb7b7f4a5811b04ff26c0b",
+       "page_chars": 12115,
+       "answer": "yes",
+       "quote": "The starting price of TouchBistro is $ 69/User/Month/Billed Annually. It has different pricing plans: SOLO : $ 69/User/Month/Billed Annually",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0243918
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TouchBistro/",
+       "page_sha256": "c33def40adbae6ebb94451eb29d14d97030100c4c489896c01786a7854b766a8",
+       "page_chars": 28243,
+       "answer": "yes",
+       "quote": "Cons: The add ons are expensive. Sometimes even if we want to use them we back out because of the price.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0464158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Eat App",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://restaurant.eatapp.co/pricing",
+       "page_sha256": "c13a49bf3c95b7a482ac808b7633233f3dad2a0845d074f631ff1e37f1913183",
+       "page_chars": 11376,
+       "answer": "yes",
+       "quote": "Eat App for Restaurants Enterprise Hospitality Groups Cafes Hotels Bars & Breweries Nightlife",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.025331799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://restaurant.eatapp.co/pricing",
+       "page_sha256": "c13a49bf3c95b7a482ac808b7633233f3dad2a0845d074f631ff1e37f1913183",
+       "page_chars": 11376,
+       "answer": "yes",
+       "quote": "Lite Reservation management and the basics of every feature set. $99 /mo $99/mo $69 /mo Get started",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0223018
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/eat-app/",
+       "page_sha256": "ae2327012509d5629316f4343f3abd75834c18685a025088b1458d29dd6bc1ea",
+       "page_chars": 19037,
+       "answer": "yes",
+       "quote": "The pricing plan is not attractive. Prices escalate quickly because either the SMSes run out or the # of covers run out. And the jump to the next pricing tier is steep.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0327518
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "MarketMan",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://marketman.com/pricing",
+       "page_sha256": "454a3a5f286c5a18ddb6a90664d0b5c25c811792ec7e5c903678e10c35f1a7b9",
+       "page_chars": 10791,
+       "answer": "yes",
+       "quote": "MarketMan is the go-to solution for quick service restaurants, coffee shops, bars and full-service establishments looking to streamline operations.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0253638
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://marketman.com/pricing",
+       "page_sha256": "454a3a5f286c5a18ddb6a90664d0b5c25c811792ec7e5c903678e10c35f1a7b9",
+       "page_chars": 10791,
+       "answer": "yes",
+       "quote": "Compare plans Starter $249 /monthly For independent operators Book Demo",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0211358
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "meez",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://getmeez.com/pricing",
+       "page_sha256": "73fa3007a2e69a1704894782169e6107583d350a53accb00300abaf3d6af34e6",
+       "page_chars": 13821,
+       "answer": "yes",
+       "quote": "For restaurant and foodservice kitchens managing recipes, nutrition & allergen compliance, and menu engineering at scale",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0271378
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://getmeez.com/pricing",
+       "page_sha256": "73fa3007a2e69a1704894782169e6107583d350a53accb00300abaf3d6af34e6",
+       "page_chars": 13821,
+       "answer": "yes",
+       "quote": "meez plans start at $19/month for Starter. Pro is $89/month and Premium is $179/month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0257158
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Menubly",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.menubly.com/",
+       "page_sha256": "e28473c993d9049fbb0983c8ee2cd8f8c172535af7cdaee10b88b83a7a5c6d8f",
+       "page_chars": 14450,
+       "answer": "no",
+       "quote": "Menubly is perfect for any food business that wants to modernize its menu experience with an online menu that customers can access instantly and place orders through, such as: Restaurants (fast food, casual dining, fine dining, etc) Cafes and coffee shops",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.029557800000000002
+      }
+     ],
+     "quote_found": true,
+     "verifier": "no",
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "DigitalKnife",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://digitalknife.io/blog/best-apps-for-chefs/",
+       "page_sha256": "4f709aefc053efe45e1cf90db62af3d4ca02654e7e7718103708154ebde1c740",
+       "page_chars": 6887,
+       "answer": "yes",
+       "quote": "Built because none of the above fit the chef I was: one person running a kitchen, needing costing, yields, allergens, prep tracking and supplier orders",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0178498
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://digitalknife.io/blog/best-apps-for-chefs/",
+       "page_sha256": "4f709aefc053efe45e1cf90db62af3d4ca02654e7e7718103708154ebde1c740",
+       "page_chars": 6887,
+       "answer": "yes",
+       "quote": "in 7 languages, from €4.99/month for your first year (then €9.99/month), with a 14-day full trial.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0164518
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TableLink",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://tablelink.app/",
+       "page_sha256": "29f5fdb71f71f080e323b4c9c0d575b100b5616daa8511a585a7f86c60241c62",
+       "page_chars": 15126,
+       "answer": "yes",
+       "quote": "Purpose-built for restaurants. Not a repurposed calendar, not an afterthought.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.027763799999999998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://tablelink.app/",
+       "page_sha256": "29f5fdb71f71f080e323b4c9c0d575b100b5616daa8511a585a7f86c60241c62",
+       "page_chars": 15126,
+       "answer": "yes",
+       "quote": "Starting at $10/mo billed annually ($13 month-to-month). No commissions, no per-cover fees, no contracts.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0266998
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Tippo",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://foodweb.network/blog/tippo-mobile-app-ios-android",
+       "page_sha256": "b9f3f36042511be9bc9b088c264f43b0e61edd079148e96c8b863110f6f86413",
+       "page_chars": 13420,
+       "answer": "yes",
+       "quote": "Tippo is a tip pooling and tip-out platform for restaurants, bars, and hospitality teams.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0263958
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://foodweb.network/blog/tippo-mobile-app-ios-android",
+       "page_sha256": "b9f3f36042511be9bc9b088c264f43b0e61edd079148e96c8b863110f6f86413",
+       "page_chars": 13420,
+       "answer": "yes",
+       "quote": "Tippo itself is a subscription at $9.99 per month, and the first 99 restaurants keep that rate for life.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0253578
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TippedOut",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://tippedout.app/",
+       "problem": "страница пустая",
+       "detail": "знаков: 83"
+      }
+     ],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "URESERV",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/URESERV/",
+       "page_sha256": "97e95ed667091f706060e9eb6da82ad7917d67f9964f73ee7de4cfefa7259024",
+       "page_chars": 13818,
+       "answer": "yes",
+       "quote": "It was developed by a restaurant owner for restaurant owners to provide an affordable and robust solution to fulfill their online reservation and guest management needs.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.026279800000000002
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/URESERV/",
+       "page_sha256": "9d1be86aa059bf5fb06a4a9936f599be3b053bf0f398826b61130f9a389bf5e4",
+       "page_chars": 13967,
+       "answer": "yes",
+       "quote": "How much does URESERV cost? Pricing for URESERV starts at $60 per month .",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0247978
+      }
+     ],
+     "quote_found": true,
+     "verifier": "yes",
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "quote_found": false,
+     "verifier": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "reciProfity",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/reciProfity/",
+       "page_sha256": "3b2f14feb1e544fe8a187f81dfd42dfbebc83fbf5f60358d9581af898574e908",
+       "page_chars": 14876,
+       "answer": "no",
+       "quote": "Food Service Management Costing Supported For Cafeterias Supported For Healthcare Facilities Supported Inventory Management Supported Menu Planning Supported Nutritional Analysis Supported Recipe Management Supported Schools Supported",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0346498
+      }
+     ],
+     "quote_found": true,
+     "verifier": "no",
+     "answer": "disputed"
+    }
+   }
+  }
+ ]
+}
