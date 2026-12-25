@@ -9,115 +9,16 @@ import subprocess
 import sys
 import time
 import urllib.error
-import zipfile
-from pathlib import Path
 
-import openpyxl
 import pytest
+from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, product, trace
 
-HOME = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(HOME))
-import decide  # noqa: E402
-import run  # noqa: E402
-
-HEAD = "ST,NAICS,LFO,RCPTOT_SIZE,ESTAB_F,ESTAB,RCPTOT_N_F,RCPTOT_F,RCPTOT"
-
-
-def solo_zip(path, totals, hidden=()):
-    lines = [HEAD, "00,00,-,001,,999999,,,1"]
-    for code, count in totals.items():
-        lines += [f"00,{code},-,001,,{count},,,1", f"00,{code},S,001,,{count},,,1",
-                  f"00,{code},-,122,{'S' if code in hidden else ''},{0 if code in hidden else count // 2},,,1"]
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("nonemp.txt", "\n".join(lines) + "\n")
-
-
-@pytest.fixture
-def project(tmp_path, monkeypatch):
-    monkeypatch.setattr(run, "ROOT", tmp_path)
-    shutil.copytree(HOME / "rules", tmp_path / "rules")
-    for name in ("decide.py", "run.py"):
-        shutil.copy(HOME / name, tmp_path)
-    monkeypatch.setattr(run, "refresh", lambda: None)
-    monkeypatch.setattr(run, "in_main", lambda name: (tmp_path / "main" / name).read_bytes()
-                        if (tmp_path / "main" / name).exists() else None)
-    raw = tmp_path / "data/raw"
-    raw.mkdir(parents=True)
-    book = openpyxl.Workbook()
-    for line in [(None, "Code", "Title"), (None, 561, "ServicesT"), (None, 5617, "Building servicesT"),
-                 (None, 56172, "Cleaning"), (None, 56173, "Lawn"), (None, 611, "Teaching"), (None, 111, "Farms"),
-                 (None, 238, "Building trades"), (None, 711, "Arts")]:
-        book.active.append(line)
-    book.save(raw / "naics.xlsx")
-    now = {"561": 1, "5617": 1, "56172": 100000, "56173": 80000, "611": 30000, "238": 90000, "711": 60000}
-    solo_zip(raw / "solo_now.zip", now, hidden={"711"})
-    solo_zip(raw / "solo_before.zip", {**now, "238": 200000})
-    firms = {"56172": 1000, "56173": 500, "611": 100, "238": 5000}
-    (raw / "employers.txt").write_text("STATE,NAICS,ENTRSIZE,FIRM,ENTRSIZEDSCR\n" + "".join(
-        f'00,{c},33,{n},05: <20\n00,{c},37,{n + 9},08: <500\n' for c, n in firms.items()), "latin-1")
-    return tmp_path
-
-
-def merge(project):
-    """Человек нажал Merge: правила и программа из папки попали в main."""
-    shutil.copytree(project / "rules", project / "main/rules", dirs_exist_ok=True)
-    for name in ("decide.py", "run.py"):
-        shutil.copy(project / name, project / "main")
-
-
-@pytest.fixture
-def counted(project):
-    merge(project)
-    run.load()
-    run.stage2()
-    assert run.check() == []
-    return project
-
-
-def trace(searches=(True,), opened=()):
-    return {"models": ["model-1"], "cost_usd": 0.5,
-            "searches": [{"query": "software price", "ok": ok} for ok in searches],
-            "opened": [{"url": "https://example.com/a", "code": code} for code in opened]}
-
-
-QUOTE = "this product costs $10 every month"
-
-
-def fake_agent(answer="yes", verdict="yes", names=("Alpha",), **seen):
-    """Сборщик, у которого answer="unknown", ничего не нашёл: и карточка у него пустая."""
-    def agent(prompt, tools, schema, model):
-        if not tools:
-            return {"answer": verdict, "quote": QUOTE}, trace(searches=())
-        if "products" not in schema["properties"]:
-            return {"answer": answer, "urls": ["https://example.com/a"]}, trace(**seen)
-        facts = [f["id"] for f in run.rules("3")["products"]["facts"]]
-        found = [] if answer == "unknown" else names
-        return {"products": [{"name": n, **{f: ["https://example.com/a"] for f in facts}} for n in found]}, trace(**seen)
-    return agent
-
-
-@pytest.fixture
-def questions_first(monkeypatch):
-    """Первым в очереди вопрос, а не карточка: эти проверки — об одном ответе."""
-    monkeypatch.setattr(run, "tasks", lambda agreed: [*agreed["questions"], agreed["products"]])
+import decide
+import run
 
 
 def shortlisted():
     return [r["code"] for r in sum(run.chosen(), [])]
-
-
-@pytest.fixture
-def answered(counted, monkeypatch):
-    monkeypatch.setattr(run, "agent", fake_agent())
-    monkeypatch.setattr(run, "page_text", lambda url: f"Well, {QUOTE}. Bye. Alpha")
-    run.collect(1)
-    return counted
-
-
-def alter(path, old, new):
-    text = path.read_text("utf8")
-    assert old in text
-    path.write_text(text.replace(old, new, 1), "utf8", newline="\n")
 
 
 # ---------- правила ----------
@@ -530,14 +431,6 @@ def test_name_in_the_menu_is_not_a_page_about_the_product(monkeypatch):
 
 # ---------- карточка сервисов, порог и порядок ----------
 
-NAMES = ("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
-
-
-def product(name, site="example.com", **answers):
-    facts = {"customers": "yes", "price": "yes", "small_team": "unknown", "complaint": "unknown", **answers}
-    return {"name": name, "facts": {f: {"answer": a, "pages": [{"url": f"https://{site}/{f}"}]} for f, a in facts.items()}}
-
-
 def stage3(products, approval="unknown", threshold=5):
     """Итог по отраслям с такими карточками. Правила настоящие."""
     rows = [{"code": str(i), "title": "t", "capable_firms": i, "threshold": threshold, "named": 0, "unclear": 0}
@@ -712,18 +605,6 @@ def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsy
     assert len(run.cells()) == cells
 
 
-def finished(project, monkeypatch, names=NAMES, control=2, stop="null"):
-    """Собрано всё, что открыто правилами. Контрольных отраслей в выдуманном списке две."""
-    monkeypatch.setattr(run, "agent", fake_agent("yes", "yes", names))
-    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
-    alter(project / "rules/stage3.yaml", 'stop_on: "yes"', f"stop_on: {stop}")
-    alter(project / "rules/stage3.yaml", "control_pass:\n  value: 3", f"control_pass:\n  value: {control}")
-    merge(project)
-    run.collect(100)
-    run.stage3()
-    assert run.check() == []
-
-
 def test_facts_for_human_check(counted, monkeypatch):
     alter(counted / "rules/stage3.yaml", "human_check:\n  value: 40", "human_check:\n  value: 7")
     finished(counted, monkeypatch)
@@ -734,10 +615,6 @@ def test_facts_for_human_check(counted, monkeypatch):
     assert {(f["quote"], f["url"]) for f in facts} == {(QUOTE, "https://example.com/a")}
     alter(counted / "results/stage3_facts.csv", "сверить", "")
     assert any("stage3_facts.csv не совпадает" in p for p in run.check())
-
-
-def facts_file(project):
-    return list(run.csv.DictReader((project / "results/stage3_facts.csv").open(encoding="utf8")))
 
 
 def test_every_proven_stop_is_for_the_human(counted, monkeypatch):
