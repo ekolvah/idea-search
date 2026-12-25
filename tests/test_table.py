@@ -1,8 +1,12 @@
 """Таблица всех отраслей: ни одна не выпадает, пороги — столбцы, а ответ устаревает только по причине."""
+import hashlib
+import io
 import shutil
+import urllib.error
 
 import pytest
-from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, rows_of, trace
+import yaml
+from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, rows_of, solo_zip, trace
 
 import decide
 import run
@@ -270,6 +274,171 @@ def test_new_method_version_expires_answers(counted, monkeypatch):
     assert empty_cells() == set()
     monkeypatch.setattr(run, "METHOD_VERSION", run.METHOD_VERSION + 1)
     assert run.current_cells(run.rules()) == {}
+
+
+# ---------- источники страны ----------
+
+NEW = "https://example.com/new"
+FILES = ("naics.xlsx", "solo_now.zip", "solo_before.zip", "employers.txt")
+
+
+def edit(project, country, change=lambda rule: None, moved=None):
+    """Правка источников страны, попавшая в main. moved — файл списка, у которого сменился адрес."""
+    record = run.read_json(project / "data/us/sources.json")
+    path = project / f"rules/countries/{country}.yaml"
+    rule = yaml.safe_load(path.read_text("utf8"))
+    rule["list_files"] = [{"file": file, "what": "список", "page": "https://example.com/",
+                           "url": NEW if file == moved else record[file]["url"]} for file in FILES]
+    rule["search_sites"] = {"value": f"Pages of {country}.", "why": "проверено"}
+    change(rule)
+    path.write_text(yaml.safe_dump(rule, allow_unicode=True), "utf8", newline="\n")
+    merge(project)
+
+
+def network(monkeypatch, body):
+    """Сеть, где по любому адресу лежит body. Возвращает список запрошенных адресов."""
+    asked = []
+
+    def urlopen(request, timeout):
+        asked.append(request.full_url)
+        return io.BytesIO(body)
+    monkeypatch.setattr(run.urllib.request, "urlopen", urlopen)
+    return asked
+
+
+def test_changed_address_stops_until_load(counted, monkeypatch, capsys):
+    monkeypatch.setattr(run, "agent", lambda *a: pytest.fail("агент запущен по старому списку"))
+    edit(counted, "us", moved="employers.txt")
+    for command in ("table", "collect"):
+        assert run.main([command]) == 1
+        shown = capsys.readouterr().err
+        assert "страны us" in shown and "employers.txt" in shown and "python run.py load" in shown
+    shown = run.status()
+    assert "страны us" in shown and "employers.txt" in shown and "python run.py load" in shown
+    assert "python run.py table" not in shown
+
+
+def test_changed_address_is_downloaded_again(counted, monkeypatch):
+    edit(counted, "us", moved="employers.txt")
+    body = (counted / "data/raw/us/employers.txt").read_bytes().replace(b"1000", b"2000")
+    asked = network(monkeypatch, body)
+    assert run.main(["load"]) == 0
+    assert asked == [NEW]
+    assert run.read_json(counted / "data/us/sources.json")["employers.txt"] == {
+        "url": NEW, "sha256": hashlib.sha256(body).hexdigest()}
+    assert table(counted)["us", "56172"]["capable_firms"] == "52000"
+
+
+@pytest.mark.parametrize("lost", ["запись", "содержимое"], ids=["record", "content"])
+def test_file_without_matching_record_is_downloaded(counted, monkeypatch, lost):
+    record, raw = counted / "data/us/sources.json", counted / "data/raw/us/employers.txt"
+    known, body = run.read_json(record), raw.read_bytes()
+    if lost == "запись":
+        run.write_json(record, {file: entry for file, entry in known.items() if file != raw.name})
+    else:
+        raw.write_bytes(body.replace(b"1000", b"2000"))
+    asked = network(monkeypatch, body)
+    assert run.main(["load"]) == 0
+    assert asked == [known[raw.name]["url"]]
+    assert (run.read_json(record), raw.read_bytes()) == (known, body)
+
+
+@pytest.mark.parametrize("failure", ["сеть", "пустой список", "запись на диск"],
+                         ids=["network", "empty", "disk"])
+def test_failed_load_keeps_the_calculation_stopped(counted, monkeypatch, capsys, failure):
+    edit(counted, "us", moved="solo_now.zip")
+    record = (counted / "data/us/sources.json").read_bytes()
+    solo_zip(counted / "new.zip", {} if failure == "пустой список" else {"56172": 7})
+    network(monkeypatch, (counted / "new.zip").read_bytes())
+    real = run.write
+
+    def broken(path, text):
+        if path.name == "not_covered.csv":
+            raise OSError("диск полон")
+        real(path, text)
+
+    def refuse(request, timeout):
+        raise urllib.error.URLError("нет сети")
+    if failure == "пустой список":
+        assert run.main(["load"]) == 1
+        assert "страны us" in capsys.readouterr().err
+    else:
+        with monkeypatch.context() as patch, pytest.raises(OSError, match="нет сети" if failure == "сеть" else "диск"):
+            patch.setattr(run, "write", broken)
+            if failure == "сеть":
+                patch.setattr(run.urllib.request, "urlopen", refuse)
+            run.main(["load"])
+    assert (counted / "data/us/sources.json").read_bytes() == record
+    assert run.main(["table"]) == 1
+    shown = capsys.readouterr().err
+    assert "solo_now.zip" in shown and "python run.py load" in shown
+
+
+def two_countries(project, monkeypatch):
+    """Две загруженные страны, у каждой свои сайты поиска."""
+    second_country(project, monkeypatch)
+    for country in ("us", "ca"):
+        edit(project, country)
+    assert run.main(["load"]) == 0
+
+
+def test_changed_search_sites_expire_one_country(counted, monkeypatch):
+    two_countries(counted, monkeypatch)
+    finished(counted, monkeypatch)
+    assert empty_cells() == set()
+    edit(counted, "us", lambda rule: rule["search_sites"].update(value="Other pages."))
+    assert {country for country, *_ in empty_cells()} == {"us"}
+    assert {(c, r["products"] == EMPTY) for (c, _), r in table(counted).items()} == {("us", True), ("ca", False)}
+
+
+def test_agent_gets_the_sites_of_its_country(counted, monkeypatch):
+    two_countries(counted, monkeypatch)
+    good, prompts = fake_agent(), []
+
+    def agent(prompt, tools, schema, model):
+        prompts.extend([prompt] if tools else [])
+        return good(prompt, tools, schema, model)
+    monkeypatch.setattr(run, "agent", agent)
+    monkeypatch.setattr(run, "page_text", lambda url: f"{QUOTE} Alpha")
+    run.collect(100)
+    assert {(p.startswith("Canada"), "Pages of us." in p, "Pages of ca." in p) for p in prompts} == {
+        (False, True, False), (True, False, True)}
+
+
+@pytest.mark.parametrize("change, shown", [
+    (lambda rule: rule["list_files"][0].pop("page"), "page"),
+    (lambda rule: rule["list_files"].append(rule["list_files"][0]), "naics.xlsx уже занято"),
+    (lambda rule: rule["list_files"].append({**rule["list_files"][0], "file": "extra.txt"}), "extra.txt"),
+    (lambda rule: rule["list_files"].pop(), "employers.txt"),
+    (lambda rule: rule.pop("list_files"), "list_files"),
+    (lambda rule: rule.pop("search_sites"), "search_sites.value"),
+    (lambda rule: rule["search_sites"].pop("why"), "search_sites.why"),
+], ids=["no-field", "repeated", "unknown", "missing", "no-files", "no-sites", "no-why"])
+def test_country_sources_are_validated(counted, capsys, change, shown):
+    edit(counted, "us", change)
+    assert run.main(["table"]) == 1
+    error = capsys.readouterr().err
+    assert US in error and shown in error
+
+
+def test_new_code_meets_old_rules(counted, capsys):
+    alter(counted / "main/run.py", "at most {limit} searches", "at most {limit} web searches")
+    alter(counted / "main" / US, "label: US\n", "")
+    assert run.main(["check"]) == 0
+    shown = capsys.readouterr().out
+    assert "ещё не действует" in shown and f"{US}: нет поля label" in shown
+
+
+def test_origin_leads_to_the_country_sources(counted, monkeypatch):
+    two_countries(counted, monkeypatch)
+    table(counted)
+    sources = {(r["country"], r["column"]): r["source"] for r in rows_of(counted, "columns")}
+    for country in ("us", "ca"):
+        rule = f"rules/countries/{country}.yaml"
+        for column in ("code", "title", *decide.ORIGINS):
+            assert f"{rule}, list_files" in sources[country, column]
+        for column in (*decide.CARD_COLUMNS, "complaint", "vendor_needs_approval"):
+            assert f"{rule}, search_sites" in sources[country, column]
 
 
 # ---------- проверка правил ----------
