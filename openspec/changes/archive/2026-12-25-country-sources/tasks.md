@@ -32,12 +32,12 @@
 
 ## 5. Verify
 
-- [ ] 5.1 Запустить `/simplify` и закоммитить его правки; проверка: `git status --short` пуст
-- [ ] 5.2 Запустить `openspec validate --strict --all` и `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`, тесты входят во вторую команду, затем `python run.py check`; проверка: все три завершились с кодом 0
+- [x] 5.1 Запустить `/simplify` и закоммитить его правки; проверка: `git status --short` пуст
+- [x] 5.2 Запустить `openspec validate --strict --all` и `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`, тесты входят во вторую команду, затем `python run.py check`; проверка: все три завершились с кодом 0
 
 ## 6. Deliver
 
-- [ ] 6.1 `agent-process archive_change country-sources`, затем `gh pr create --title "feat: country-sources" --body-file <report>`; в отчёте — issue простой ссылкой, карта сценариев, что изменится в отборе (ничего) и что после слияния нужен PR с пересчитанным `results/columns.csv`; проверка: PR открыт
+- [x] 6.1 `agent-process archive_change country-sources`, затем `gh pr create --title "feat: country-sources" --body-file <report>`; в отчёте — issue простой ссылкой, карта сценариев, что изменится в отборе (ничего) и что после слияния нужен PR с пересчитанным `results/columns.csv`; проверка: PR открыт
 - [ ] 6.2 `gh pr merge <PR> --auto --squash`, затем `agent-process wait_for_pr <PR>`; проверка: проверки зелёные, открытых P0/P1 нет, PR ждёт Approve человека
 
 ## Scenario → test map
