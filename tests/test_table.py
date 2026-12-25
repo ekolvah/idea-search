@@ -1,9 +1,8 @@
 """Таблица всех отраслей: ни одна не выпадает, пороги — столбцы, а ответ устаревает только по причине."""
-import csv
 import shutil
 
 import pytest
-from conftest import HOME, NAMES, QUOTE, alter, fake_agent, finished, merge, trace
+from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, rows_of, trace
 
 import decide
 import run
@@ -14,8 +13,7 @@ EMPTY = "не собрано"
 
 def industries(project):
     """Строки записанной таблицы: (страна, код) -> строка."""
-    with (project / "results/industries.csv").open(encoding="utf8", newline="") as file:
-        return {(r["country"], r["code"]): r for r in csv.DictReader(file)}
+    return {(r["country"], r["code"]): r for r in rows_of(project, "industries")}
 
 
 def table(project):
@@ -30,7 +28,8 @@ def collected():
 
 
 def empty_cells():
-    return run.unfilled(run.rules())
+    agreed = run.rules()
+    return run.unfilled(agreed, run.current_cells(agreed))
 
 
 def open_only(project, number):
@@ -110,14 +109,14 @@ def test_unproven_shortage_is_unknown(answered):
     assert row["result"] != "no"
 
 
-@pytest.mark.parametrize("answer, verdict, shown, passed", [("yes", "yes", "yes", "no"), ("unknown", "yes", "unknown", "yes"),
-                                                            ("yes", "no", "disputed", "yes")])
-def test_only_proven_answer_drops(counted, monkeypatch, questions_first, answer, verdict, shown, passed):
-    monkeypatch.setattr(run, "agent", fake_agent(answer, verdict))
+@pytest.mark.parametrize("said, seen", [(("yes", "yes"), ("yes", "no")), (("unknown", "yes"), ("unknown", "yes")),
+                                        (("yes", "no"), ("disputed", "yes"))])
+def test_only_proven_answer_drops(counted, monkeypatch, questions_first, said, seen):
+    monkeypatch.setattr(run, "agent", fake_agent(*said))
     monkeypatch.setattr(run, "page_text", lambda url: QUOTE)
     run.collect(1)
     row = industries(counted)[collected()]
-    assert (row["vendor_needs_approval"], row["approval_not_needed"]) == (shown, passed)
+    assert (row["vendor_needs_approval"], row["approval_not_needed"]) == seen
 
 
 def test_uncollected_answer_leaves_filter_unknown(counted):
@@ -139,8 +138,7 @@ def test_column_without_origin_stops(counted, monkeypatch, capsys):
 
 
 def test_answer_carries_proof_and_date(answered):
-    with (answered / "results/answers.csv").open(encoding="utf8", newline="") as file:
-        fact = next(r for r in csv.DictReader(file) if r["fact"] == "price")
+    fact = next(r for r in facts_file(answered) if r["fact"] == "price")
     (cell,) = run.current_cells(run.rules()).values()
     assert (fact["country"], fact["code"], fact["answer"]) == ("us", cell["code"], "yes")
     assert (fact["why"], fact["quote"], fact["url"], fact["at"]) == ("доказано", QUOTE, "https://example.com/a", cell["at"])

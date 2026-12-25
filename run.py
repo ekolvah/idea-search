@@ -96,7 +96,11 @@ def refresh():
     except subprocess.TimeoutExpired:
         raise Stop("GitHub не ответил, действующие правила неизвестны") from None
     if done.returncode:
-        raise Stop(f"не удалось узнать правила в main на GitHub: {done.stderr.decode('utf8', 'replace').strip()[:200]}")
+        raise git_failed("не удалось узнать правила в main на GitHub", done)
+
+
+def git_failed(what, done):
+    return Stop(f"{what}: {done.stderr.decode('utf8', 'replace').strip()[:200]}")
 
 
 def in_main(name):
@@ -108,7 +112,7 @@ def main_names():
     """Файлы правил, которые есть в main."""
     done = git("ls-tree", "-r", "--name-only", "-z", "refs/remotes/origin/main", "rules/")
     if done.returncode:
-        raise Stop(f"не удалось узнать список правил в main: {done.stderr.decode('utf8', 'replace').strip()[:200]}")
+        raise git_failed("не удалось узнать список правил в main", done)
     return [name for name in done.stdout.decode("utf8").split("\0") if name]
 
 
@@ -148,8 +152,9 @@ def proposed():
 def ready():
     """Работа начинается, только если правила и программа здесь те же, что человек слил в main."""
     refresh()
-    if proposed():
-        raise Stop(waiting(proposed()))
+    names = proposed()
+    if names:
+        raise Stop(waiting(names))
 
 
 def waiting(names):
@@ -680,8 +685,9 @@ def cells():
 def current_cells(agreed):
     """Ответы только по действующим правилам: изменился вопрос, модель или указания агенту — ответ устарел."""
     rows, questions = {(r["country"], r["code"]): r for r in universe(agreed)}, {q["id"]: q for q in tasks(agreed)}
-    return {(*key, q): c for (*key, q), c in cells().items() if tuple(key) in rows and q in questions
-            and c.get("version") == version(rows[tuple(key)], questions[q], agreed)}
+    return {(country, code, q): c for (country, code, q), c in cells().items()
+            if (country, code) in rows and q in questions
+            and c.get("version") == version(rows[country, code], questions[q], agreed)}
 
 
 def failures():
@@ -710,8 +716,8 @@ def collect(count=1):
     ready()
     agreed = rules()
     # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
-    empty = unfilled(agreed)
-    queue = [(r, q) for q in tasks(agreed) for r in opened(agreed) if (r["country"], r["code"], q["id"]) in empty]
+    rows, done = opened(agreed), current_cells(agreed)
+    queue = [(r, q) for q in tasks(agreed) for r in rows if (r["country"], r["code"], q["id"]) not in done]
     # клетка со сбоем уходит в конец, иначе она не пустит остальные
     failed = collections.Counter((f["country"], f["code"], f["question"]) for f in failures())
     queue.sort(key=lambda item: failed[item[0]["country"], item[0]["code"], item[1]["id"]])
@@ -786,10 +792,10 @@ def reasons():
     refresh()
     agreed = rules()
     ours = current_cells(agreed)
-    cards = {tuple(key): c for (*key, q), c in ours.items() if q == "products"}
-    named = [p["facts"] for c in cards.values() for p in c["products"]]
+    cards = [c for (*_, q), c in ours.items() if q == "products"]
+    named = [p["facts"] for c in cards for p in c["products"]]
     print(f"карточек: {len(cards)}, сервисов в них: {len(named)}")
-    for why, number in collections.Counter(reason(c) for c in cards.values() if not c["products"]).most_common():
+    for why, number in collections.Counter(reason(c) for c in cards if not c["products"]).most_common():
         print(f"  {number:3} пустых — {why}")
     groups = [(f"products.{f['id']}", [p[f["id"]] for p in named if f["id"] in p]) for f in agreed["products"]["facts"]]
     groups += [(q["id"], [c for (*_, id), c in ours.items() if id == q["id"]]) for q in agreed["questions"]]
@@ -854,8 +860,7 @@ def unclear_number(products, agreed):
 
 def is_unclear(product, agreed):
     """Сервис не засчитан не потому, что не подходит: страница не открылась или на ней не нашлось цены."""
-    needed = [f["id"] for f in agreed["products"]["facts"] if f["required"]]
-    facts = [product["facts"][f] for f in needed if f in product["facts"]]
+    facts = [product["facts"][f] for f in decide.required(agreed) if f in product["facts"]]
     return facts[-1]["answer"] == decide.UNKNOWN and (len(facts) > 1 or reason(facts[-1]) in BARRIERS)
 
 
@@ -877,7 +882,7 @@ PROOF_COLUMNS = ["check", "country", "code", "industry", "product", "counted", "
 def proof_rows(agreed, ours):
     """Все собранные ответы с доказательствами. Отмеченные строки человек сверяет со страницей."""
     drops = {(f["column"], f["drop"]) for f in agreed["filters"] if "drop" in f}
-    needed = {f["id"] for f in agreed["products"]["facts"] if f["required"]}
+    needed = decide.required(agreed)
     out = []
     for r, task in ((r, t) for r in universe(agreed) for t in tasks(agreed)):
         cell = ours.get((r["country"], r["code"], task["id"]))
@@ -899,16 +904,21 @@ def proof_rows(agreed, ours):
     return out
 
 
-def unfilled(agreed):
+def unfilled(agreed, ours):
     """Пустые клетки отраслей, открытых правилами: (страна, код, вопрос)."""
     needed = {(r["country"], r["code"], t["id"]) for r in opened(agreed) for t in tasks(agreed)}
-    return needed - current_cells(agreed).keys()
+    return needed - ours.keys()
+
+
+def complete(key, agreed, ours):
+    """Есть ли у отрасли (страна, код) ответы на все вопросы."""
+    return all((*key, t["id"]) in ours for t in tasks(agreed))
 
 
 def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
-    ours, empty = current_cells(agreed), unfilled(agreed)
-    made = industries(agreed, ours)
+    ours = current_cells(agreed)
+    made, empty = industries(agreed, ours), unfilled(agreed, ours)
     return "\n".join(next_step(name, rule, agreed, [r for r in made if r["country"] == name], ours, empty)
                      for name, rule in agreed["countries"].items())
 
@@ -917,7 +927,7 @@ def next_step(name, rule, agreed, made, ours, empty):
     outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
     control = [r for r in made if r["control"]]
     number = min(rule["open"]["value"], len(made) - len(control))
-    full = [r for r in made if all((name, r["code"], t["id"]) in ours for t in tasks(agreed))]
+    full = [r for r in made if complete((name, r["code"]), agreed, ours)]
     found = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {number} и контрольных {len(control)}, "
              f"собрано {len(full)}. ")
     live, wanted = sum(enough(r, agreed) for r in control), agreed["control_pass"]["value"]
@@ -953,7 +963,7 @@ def control():
             verdict = decide.by_statistics(listed[key], agreed["filters"]) if key in listed else "нет в списке"
             lost += verdict in (decide.NO, "нет в списке")
             print(f"{verdict:8} {name} {item['code']} {item['name']}")
-            if key in listed and all((*key, t["id"]) in ours for t in tasks(agreed)):
+            if key in listed and complete(key, agreed, ours):
                 full.append((made[key], item))
         print("фильтры отсеяли живые примеры, их надо пересмотреть" if lost else "ни один живой пример не отсеян")
         rows = sum(r["control"] for key, r in made.items() if key[0] == name)
@@ -1039,9 +1049,7 @@ def same(name, expected):
 
 def status():
     try:
-        refresh()
-        if proposed():
-            raise Stop(waiting(proposed()))
+        ready()
         agreed = rules()
     except Stop as error:
         return f"Сбор и расчёт стоят: {error}"

@@ -100,7 +100,7 @@ def cell(collected, quote_found, verdict):
 
 def counted(products, rules):
     """Разные сервисы, у которых доказаны все обязательные факты."""
-    needed = [f["id"] for f in rules["products"]["facts"] if f["required"]]
+    needed = required(rules)
     return distinct([p for p in products if all(p["facts"].get(f, {}).get("answer") == YES for f in needed)])
 
 
@@ -148,11 +148,10 @@ CARD_COLUMNS = {  # столбцы карточки сервисов: вид и 
     "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
     "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
 OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
+VALUES = {**dict.fromkeys(("model", "order_seed", "sources"), TEXT),
+          **dict.fromkeys(("control_pass", "human_check", "searches_per_cell"), NUMBER)}
 SETTINGS = {
-    **{f"{name}.value": TEXT for name in ("model", "order_seed", "sources")},
-    **{f"{name}.value": NUMBER for name in ("control_pass", "human_check", "searches_per_cell")},
-    **{f"{name}.why": TEXT for name in ("model", "order_seed", "sources", "control_pass", "human_check",
-                                        "searches_per_cell")},
+    **{f"{name}.value": kinds for name, kinds in VALUES.items()}, **{f"{name}.why": TEXT for name in VALUES},
     "products.id": TEXT, "products.ask": TEXT, "products.max": NUMBER, "products.searches": NUMBER,
     "products.facts": (list,), "questions": (list,)}
 QUESTION = dict.fromkeys(("id", "ask", "yes", "no"), TEXT)
@@ -162,6 +161,11 @@ COUNTRY = {
     **dict.fromkeys(("label", "classification", "client", "employer_size_label.value", "employer_size_label.why",
                      "solo_receipt_classes.why", "open.why"), TEXT),
     **{f"origins.{column}.{part}": TEXT for column in ORIGINS for part in ("kind", "source")}}
+
+
+def required(agreed):
+    """Обязательные факты: без любого из них сервис не засчитан."""
+    return [f["id"] for f in agreed["products"]["facts"] if f["required"]]
 
 
 def extras(agreed):
@@ -183,11 +187,11 @@ def validated(found, countries):
     unique(RULES[0], "id", [*OWN_COLUMNS, *extra, *questions])
     need(RULES[1], filters, {"filters": (list,)})
     for item in filters["filters"]:
-        need(f"{RULES[1]}, filters", item, {"id": (str,), "column": (str,), "why": (str,)})
+        need(f"{RULES[1]}, filters", item, dict.fromkeys(("id", "column", "why"), TEXT))
         place = f"{RULES[1]}, {item['id']}"
         if ("at_least" in item) == ("drop" in item):
             raise ValueError(f"{place}: нужно ровно одно из полей at_least и drop")
-        need(place, item, {"at_least": (int, float)} if "at_least" in item else {"drop": (str,)})
+        need(place, item, {"at_least": (int, float)} if "at_least" in item else {"drop": TEXT})
         if item.get("drop", YES) not in (YES, NO):
             raise ValueError(f"{place}: в поле drop может быть только yes или no")
         fit = ("capable_firms", "change", "products", *extra) if "at_least" in item else questions
@@ -214,7 +218,7 @@ def country(name, agreed, countries):
         if agreed["origins"][column]["kind"] not in KINDS:
             raise ValueError(f"{name}: в поле origins.{column}.kind может быть только: {', '.join(KINDS)}")
     for item in agreed["control"]:
-        need(f"{name}, control", item, dict.fromkeys(("code", "name", "product", "source"), (str,)))
+        need(f"{name}, control", item, dict.fromkeys(("code", "name", "product", "source"), TEXT))
     unique(f"{name}, control", "code", [item["code"] for item in agreed["control"]])
     return agreed
 

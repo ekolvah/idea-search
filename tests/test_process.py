@@ -11,7 +11,7 @@ import time
 import urllib.error
 
 import pytest
-from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, product, trace
+from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, product, rows_of, trace
 
 import decide
 import run
@@ -636,7 +636,7 @@ def test_unreadable_sites_are_not_an_empty_market(counted, monkeypatch, fact, wh
         return good(url, row, question, model)
     monkeypatch.setattr(run, "verify", verify)
     finished(counted, monkeypatch, control=0)
-    rows = list(run.csv.DictReader((counted / "results/industries.csv").open(encoding="utf8")))
+    rows = rows_of(counted, "industries")
     assert {(r["products"], r["named"], r["unclear"]) for r in rows} == {("4", "5", unclear)}
 
 

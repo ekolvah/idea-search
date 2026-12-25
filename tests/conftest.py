@@ -1,4 +1,5 @@
 """Общие для тестов выдуманные данные: список отраслей, агент, который отвечает по сценарию, и человек, нажавший Merge."""
+import csv
 import shutil
 import sys
 import zipfile
@@ -130,5 +131,11 @@ def finished(project, monkeypatch, names=NAMES, control=2, drop="no"):
     assert run.check() == []
 
 
+def rows_of(project, name):
+    """Строки записанного файла итогов."""
+    with (project / f"results/{name}.csv").open(encoding="utf8", newline="") as file:
+        return list(csv.DictReader(file))
+
+
 def facts_file(project):
-    return list(run.csv.DictReader((project / "results/answers.csv").open(encoding="utf8")))
+    return rows_of(project, "answers")
