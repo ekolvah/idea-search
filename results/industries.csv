@@ -1,0 +1,288 @@
+country,code,title,control,capable_firms,complete,change,products,products_at_limit,named,unclear,small_team,complaint,vendor_needs_approval,vendor_handles_health_data,enough_firms,not_shrinking,enough_products,approval_not_needed,result
+us,5311,Lessors of Real Estate,False,950542,True,0.0505,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,2361,Residential Building Construction,False,511389,True,0.1037,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5416,"Management, Scientific, and Technical Consulting Services",False,506927,True,0.1461,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,48412,"General Freight Trucking, Long-Distance",False,387267,True,-0.0282,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,2383,Building Finishing Contractors,False,343028,True,-0.0025,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,4853,Taxi and Limousine Service,False,319082,True,0.277,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,813,"Religious, Grantmaking, Civic, Professional, and Similar Organizations",False,290372,True,0.0233,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,53139,Other Activities Related to Real Estate,False,281960,True,0.0887,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,2389,Other Specialty Trade Contractors,False,276830,True,0.0257,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5411,Legal Services,False,269690,True,-0.0286,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,54199,"All Other Professional, Scientific, and Technical Services",False,269168,True,0.0191,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,812112,Beauty Salons,False,225917,True,0.0525,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,52421,Insurance Agencies and Brokerages,False,218953,True,0.0431,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,54151,Computer Systems Design and Related Services,False,212792,True,-0.0209,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,56173,Landscaping Services,True,211629,True,0.0285,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,2381,"Foundation, Structure, and Building Exterior Contractors",False,205930,True,0.062,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,621111,Offices of Physicians (except Mental Health Specialists),False,194316,True,0.0305,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5239,Other Financial Investment Activities,False,194080,True,0.1346,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,48411,"General Freight Trucking, Local",False,181298,True,0.0122,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,722511,Full-Service Restaurants,False,177149,True,0.2653,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,71151,"Independent Artists, Writers, and Performers",False,172528,True,0.0454,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,23822,"Plumbing, Heating, and Air-Conditioning Contractors",False,165892,True,0.094,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,611,Educational Services,True,156518,True,0.0753,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81111,Automotive Mechanical and Electrical Repair and Maintenance,False,151781,True,0.1373,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,53131,Real Estate Property Managers,False,150288,True,0.1191,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,56172,Janitorial Services,True,144558,True,0.1219,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,722513,Limited-Service Restaurants,False,143215,True,0.3988,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81299,All Other Personal Services,False,141712,True,0.0276,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62133,Offices of Mental Health Practitioners (except Physicians),False,134539,True,0.2059,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62121,Offices of Dentists,False,132766,True,0.1114,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,23821,Electrical Contractors and Other Wiring Installation Contractors,False,120576,True,0.1321,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62441,Child Care Services,False,102377,True,-0.0181,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5414,Specialized Design Services,False,97637,True,0.0209,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,621399,Offices of All Other Miscellaneous Health Practitioners,False,97079,True,0.076,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,492,Couriers and Messengers,False,96519,True,0.188,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,6241,Individual and Family Services,False,94770,True,0.0664,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5418,"Advertising, Public Relations, and Related Services",False,89504,True,0.1105,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,7139,Other Amusement and Recreation Industries,False,88014,True,0.0578,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,541219,Other Accounting Services,False,86669,True,0.0248,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,812113,Nail Salons,False,86200,True,0.1335,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,488,Support Activities for Transportation,False,76358,True,0.024,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,7223,Special Food Services,False,74489,True,0.0944,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,2362,Nonresidential Building Construction,False,74169,True,0.0966,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,4842,Specialized Freight Trucking,False,71791,True,-0.0187,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,54133,Engineering Services,False,69617,True,0.0132,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62161,Home Health Care Services,False,66241,True,0.1087,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,44112,Used Car Dealers,False,64497,True,-0.0019,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81219,Other Personal Care Services,False,62811,True,0.0584,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,56111,Office Administrative Services,False,62632,True,0.118,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81112,"Automotive Body, Paint, Interior, and Glass Repair",False,61582,True,0.0738,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,541211,Offices of Certified Public Accountants,False,61313,True,-0.0129,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62134,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",False,60487,True,0.15,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,7211,Traveler Accommodation,False,58548,True,0.2712,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,722515,Snack and Nonalcoholic Beverage Bars,False,57386,True,0.1955,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,42512,Wholesale Trade Agents and Brokers,False,56531,True,0.0731,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,54192,Photographic Services,False,55208,True,0.0502,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,332,Fabricated Metal Product Manufacturing,False,50995,True,0.0363,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62131,Offices of Chiropractors,False,49980,True,0.007,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5121,Motion Picture and Video Industries,False,49599,True,0.0294,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,56179,Other Services to Buildings and Dwellings,True,47090,True,0.0414,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81119,Other Automotive Repair and Maintenance,False,45742,True,0.1339,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,623,Nursing and Residential Care Facilities,False,44506,True,0.0119,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,4413,"Automotive Parts, Accessories, and Tire Retailers",False,44017,True,-0.0025,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81291,Pet Care (except Veterinary) Services,False,42786,True,0.2394,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,52429,Other Insurance Related Activities,False,41368,True,0.0099,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,72241,Drinking Places (Alcoholic Beverages),False,40584,True,0.0863,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81149,Other Personal and Household Goods Repair and Maintenance,False,40198,True,0.0323,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5619,Other Support Services,False,40125,True,0.0561,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,4238,"Machinery, Equipment, and Supplies Merchant Wholesalers",False,39914,True,0.1357,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,541213,Tax Preparation Services,False,38331,True,0.0546,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,455,General Merchandise Retailers,False,38204,False,0.0376,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,4244,Grocery and Related Product Merchant Wholesalers,False,37996,True,0.0792,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,621112,"Offices of Physicians, Mental Health Specialists",False,37420,True,0.1056,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,812111,Barber Shops,False,36673,True,0.1244,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,54131,Architectural Services,False,36515,True,-0.036,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,42399,Other Miscellaneous Durable Goods Merchant Wholesalers,False,34938,True,0.0365,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5616,Investigation and Security Services,False,34789,True,0.0568,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,81131,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,False,33409,True,0.0044,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,54194,Veterinary Services,False,30985,True,0.1676,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,48599,Other Transit and Ground Passenger Transportation,False,30537,True,0.2631,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,56149,Other Business Support Services,False,30048,True,0.0355,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5613,Employment Services,False,29659,True,0.057,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,562,Waste Management and Remediation Services,False,27869,True,0.2077,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,3399,Other Miscellaneous Manufacturing,False,27681,True,0.0157,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5615,Travel Arrangement and Reservation Services,False,27567,True,0.4068,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,42499,Other Miscellaneous Nondurable Goods Merchant Wholesalers,False,26813,True,-0.0053,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,44529,Other Specialty Food Retailers,False,26617,True,0.0011,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,71121,Spectator Sports,False,26608,True,0.1529,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,3231,Printing and Related Support Activities,False,26561,True,0.1226,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5324,Commercial and Industrial Machinery and Equipment Rental and Leasing,False,25040,True,0.0453,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,7113,"Promoters of Performing Arts, Sports, and Similar Events",False,24876,True,0.1876,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5417,Scientific Research and Development Services,False,24010,True,0.04,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,4234,Professional and Commercial Equipment and Supplies Merchant Wholesalers,False,23995,True,0.0641,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5223,Activities Related to Credit Intermediation,False,22767,True,0.1349,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,62132,Offices of Optometrists,False,21714,True,-0.0173,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,5222,Nondepository Credit Intermediation,False,21416,True,0.0657,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,45951,Used Merchandise Retailers,False,21155,False,0.3022,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,51821,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",False,20510,True,0.0923,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,7111,Performing Arts Companies,False,20454,True,0.1103,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,11521,Support Activities for Animal Production,False,20154,True,0.0106,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,yes,unknown,unknown,unknown
+us,45942,"Gift, Novelty, and Souvenir Retailers",False,16059,False,0.1079,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44921,Electronics and Appliance Retailers,False,9892,False,-0.0007,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,5192,"Web Search Portals, Libraries, Archives, and Other Information Services",False,9871,False,0.007,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44912,Home Furnishings Retailers,False,9397,False,-0.0407,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45911,Sporting Goods Retailers,False,8438,False,0.1376,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45912,"Hobby, Toy, and Game Retailers",False,8426,False,0.2739,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,516,Broadcasting and Content Providers,False,7974,False,0.5847,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45931,Florists,False,7087,False,0.171,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44418,Other Building Material Dealers,False,6809,False,0.0134,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44532,"Beer, Wine, and Liquor Retailers",False,5223,False,0.065,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44911,Furniture Retailers,False,4699,False,0.0081,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,445132,Vending Machine Operators,False,3992,False,0.2274,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45992,Art Dealers,False,3985,False,0.1137,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,4571,Gasoline Stations,False,3943,False,0.0903,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45913,"Sewing, Needlework, and Piece Goods Retailers",False,3365,False,0.1229,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45991,Pet and Pet Supplies Retailers,False,2744,False,0.161,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45921,Book Retailers and News Dealers,False,2666,False,0.0642,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45611,Pharmacies and Drug Retailers,False,2511,False,0.0949,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45914,Musical Instrument and Supplies Retailers,False,2431,False,0.1034,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45821,Shoe Retailers,False,2402,False,0.16,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44414,Hardware Retailers,False,2070,False,0.1703,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45941,Office Supplies and Stationery Retailers,False,1466,False,0.1155,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44524,Meat Retailers,False,1433,False,0.1225,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,44525,Fish and Seafood Retailers,False,1049,False,0.1587,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45721,Fuel Dealers,False,960,False,0.0194,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45613,Optical Goods Retailers,False,925,False,0.0058,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45993,Manufactured (Mobile) Home Dealers,False,592,False,0.4938,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,45832,Luggage and Leather Goods Retailers,False,575,False,0.0886,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,yes,unknown,unknown,unknown
+us,53121,Offices of Real Estate Agents and Brokers,False,438037,True,-0.0557,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,no,unknown,unknown,no
+us,45999,All Other Miscellaneous Retailers,False,61539,False,-0.0601,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,no,unknown,unknown,no
+us,45811,Clothing and Clothing Accessories Retailers,False,41380,False,-0.0595,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,no,unknown,unknown,no
+us,6214,Outpatient Care Centers,False,27040,True,-0.0784,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,no,unknown,unknown,no
+us,53132,Offices of Real Estate Appraisers,False,24260,True,-0.0886,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,no,unknown,unknown,no
+us,113,Forestry and Logging,False,22367,True,-0.078,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,yes,no,unknown,unknown,no
+us,6219,Other Ambulatory Health Care Services,False,19963,True,-0.0318,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4243,"Apparel, Piece Goods, and Notions Merchant Wholesalers",False,19622,True,0.0038,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4231,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,False,19507,True,0.0433,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,517,Telecommunications,False,19355,True,0.0735,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,11411,Fishing,False,19195,True,-0.1116,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,45619,Other Health and Personal Care Retailers,False,19195,False,-0.1489,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,4236,Household Appliances and Electrical and Electronic Goods Merchant Wholesalers,False,18640,True,0.0504,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56171,Exterminating and Pest Control Services,False,18622,True,0.0684,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,2371,Utility System Construction,False,18460,True,0.188,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,11511,Support Activities for Crop Production,False,18359,True,-0.0016,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,333,Machinery Manufacturing,False,18113,True,0.0846,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81232,Drycleaning and Laundry Services (except Coin-Operated),False,17942,True,0.1462,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,337,Furniture and Related Product Manufacturing,False,17523,True,-0.043,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81121,Electronic and Precision Equipment Repair and Maintenance,False,17240,True,0.0347,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81141,Home and Garden Equipment and Appliance Repair and Maintenance,False,17156,True,0.1013,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,321,Wood Product Manufacturing,False,16082,True,-0.0043,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,21311,Support Activities for Mining,False,15825,True,-0.104,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,4442,Lawn and Garden Equipment and Supplies Retailers,False,15714,True,0.1196,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42394,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",False,15168,True,0.0505,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81231,Coin-Operated Laundries and Drycleaners,False,15109,True,-0.019,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54132,Landscape Architectural Services,False,15083,True,0.0846,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,21112,Crude Petroleum Extraction,False,14924,True,-0.1509,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,45612,"Cosmetics, Beauty Supplies, and Perfume Retailers",False,14877,False,-0.1797,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,23829,Other Building Equipment Contractors,False,14545,True,0.0749,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,71141,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",False,14395,True,0.0855,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54135,Building Inspection Services,False,14295,True,0.0169,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3118,Bakeries and Tortilla Manufacturing,False,14097,True,0.2687,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4232,Furniture and Home Furnishing Merchant Wholesalers,False,13138,True,0.0027,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,5321,Automotive Equipment Rental and Leasing,False,13018,True,0.2188,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,62151,Medical and Diagnostic Laboratories,False,12786,True,-0.0127,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81221,Funeral Homes and Funeral Services,False,12588,True,-0.0252,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56174,Carpet and Upholstery Cleaning Services,False,12512,True,0.1639,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,45831,Jewelry Retailers,False,12272,False,-0.0796,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,4233,Lumber and Other Construction Materials Merchant Wholesalers,False,12011,True,0.2123,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,312,Beverage and Tobacco Product Manufacturing,False,11530,True,0.0142,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,336,Transportation Equipment Manufacturing,False,11363,True,-0.0784,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,54193,Translation and Interpretation Services,False,11285,True,0.0871,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,513,Publishing Industries,False,11277,False,-0.0759,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,481,Air Transportation,False,11077,True,0.0484,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54191,Marketing Research and Public Opinion Polling,False,11057,True,0.0755,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,221,Utilities,False,10944,True,0.1403,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,5122,Sound Recording Industries,False,10885,True,0.0717,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4931,Warehousing and Storage,False,10683,True,0.2171,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,33911,Medical Equipment and Supplies Manufacturing,False,9974,True,0.0744,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,23799,Other Heavy and Civil Engineering Construction,False,9877,True,0.048,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,72121,RV (Recreational Vehicle) Parks and Recreational Camps,False,9813,True,0.1933,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56141,Document Preparation Services,False,9786,True,0.0164,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,6242,"Community Food and Housing, and Emergency and Other Relief Services",False,9468,True,0.2012,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42391,Sporting and Recreational Goods and Supplies Merchant Wholesalers,False,9462,True,0.0852,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4237,"Hardware, and Plumbing and Heating Equipment and Supplies Merchant Wholesalers",False,9415,True,0.1204,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56143,Business Service Centers,False,9389,True,0.0942,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54137,Surveying and Mapping (except Geophysical) Services,False,9198,True,-0.0091,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,23721,Land Subdivision,False,8825,True,-0.074,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,334,Computer and Electronic Product Manufacturing,False,8688,True,0.0059,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,315,Apparel Manufacturing,False,8684,True,-0.0418,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,7132,Gambling Industries,False,8333,True,0.2751,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,23731,"Highway, Street, and Bridge Construction",False,7986,True,0.0778,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,621391,Offices of Podiatrists,False,7918,True,0.0242,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,532289,All Other Consumer Goods Rental,False,7800,True,0.303,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42393,Recyclable Material Merchant Wholesalers,False,7782,True,0.0694,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4246,Chemical and Allied Products Merchant Wholesalers,False,7440,True,-0.0066,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54134,Drafting Services,False,7365,True,-0.0378,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3119,Other Food Manufacturing,False,7270,True,0.1412,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81142,Reupholstery and Furniture Repair,False,7266,True,-0.0223,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,7121,"Museums, Historical Sites, and Similar Institutions",False,7097,True,0.2984,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56121,Facilities Support Services,False,6934,True,0.1236,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42421,Drugs and Druggists' Sundries Merchant Wholesalers,False,6748,True,-0.0314,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4241,Paper and Paper Product Merchant Wholesalers,False,6643,True,-0.0108,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,44523,Fruit and Vegetable Retailers,False,6396,True,0.019,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4235,Metal and Mineral (except Petroleum) Merchant Wholesalers,False,6251,True,-0.0337,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,53231,General Rental Centers,False,6017,True,0.3102,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,326,Plastics and Rubber Products Manufacturing,False,5884,True,0.0464,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4248,"Beer, Wine, and Distilled Alcoholic Beverage Merchant Wholesalers",False,5740,True,0.0718,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,11531,Support Activities for Forestry,False,5698,True,0.0328,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42491,Farm Supplies Merchant Wholesalers,False,5682,True,0.017,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42493,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",False,5624,True,0.2097,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,722514,"Cafeterias, Grill Buffets, and Buffets",False,5481,True,0.1493,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,5241,Insurance Carriers,False,5475,True,0.6577,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54138,Testing Laboratories and Services,False,5387,True,0.2332,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,335,"Electrical Equipment, Appliance, and Component Manufacturing",False,5288,True,0.0836,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42392,Toy and Hobby Goods and Supplies Merchant Wholesalers,False,5076,True,0.2658,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,441222,Boat Dealers,False,4950,True,0.0053,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,52315,Investment Banking and Securities Intermediation,False,4928,False,-0.2035,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,62431,Vocational Rehabilitation Services,False,4925,True,0.1088,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,487,Scenic and Sightseeing Transportation,False,4865,True,0.1787,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,532284,Recreational Goods Rental,False,4863,True,0.4373,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,314,Textile Product Mills,False,4802,True,0.1139,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4245,Farm Product Raw Material Merchant Wholesalers,False,4768,True,-0.0359,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,5221,Depository Credit Intermediation,False,4729,True,-0.0035,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,483,Water Transportation,False,4524,True,0.1371,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56142,Telephone Call Centers,False,4472,True,0.0446,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,72131,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",False,4323,True,0.1498,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81222,Cemeteries and Crematories,False,4238,True,0.0707,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,541214,Payroll Services,False,4086,True,0.022,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,11421,Hunting and Trapping,False,3974,True,0.0616,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,7131,Amusement Parks and Arcades,False,3966,True,0.1823,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,53311,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),False,3818,True,0.1731,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,2123,Nonmetallic Mineral Mining and Quarrying,False,3643,True,-0.0525,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,81293,Parking Lots and Garages,False,3532,True,0.1415,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42494,Tobacco Product and Electronic Cigarette Merchant Wholesalers,False,3457,True,0.3252,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,4247,Petroleum and Petroleum Products Merchant Wholesalers,False,3409,True,0.0821,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3273,Cement and Concrete Product Manufacturing,False,3395,True,0.1734,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,44121,Recreational Vehicle Dealers,False,3265,True,0.041,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,48541,School and Employee Bus Transportation,False,3230,True,0.1613,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,21113,Natural Gas Extraction,False,3216,True,-0.2421,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,31161,Animal Slaughtering and Processing,False,2973,True,0.1128,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56144,Collection Agencies,False,2742,True,0.0243,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,441227,"Motorcycle, ATV, and All Other Motor Vehicle Dealers",False,2739,False,-0.0774,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,331,Primary Metal Manufacturing,False,2631,True,-0.1046,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,52321,Securities and Commodity Exchanges,False,2631,True,0.6072,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3279,Other Nonmetallic Mineral Product Manufacturing,False,2625,True,0.0197,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3256,"Soap, Cleaning Compound, and Toilet Preparation Manufacturing",False,2530,True,0.345,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42492,"Book, Periodical, and Newspaper Merchant Wholesalers",False,2309,True,0.0366,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,32541,Pharmaceutical and Medicine Manufacturing,False,2277,True,0.1055,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,44412,Paint and Wallpaper Retailers,False,2063,True,0.192,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3114,Fruit and Vegetable Preserving and Specialty Food Manufacturing,False,2022,True,0.1422,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,44411,Home Centers,False,1931,True,0.2099,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3255,"Paint, Coating, and Adhesive Manufacturing",False,1920,True,0.2807,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3259,Other Chemical Product and Preparation Manufacturing,False,1859,True,-0.0115,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,54136,Geophysical Surveying and Mapping Services,False,1826,True,-0.0454,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3113,Sugar and Confectionery Product Manufacturing,False,1802,True,0.2607,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,48551,Charter Bus Industry,False,1658,True,-0.086,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,32721,Glass and Glass Product Manufacturing,False,1652,True,0.0392,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81143,Footwear and Leather Goods Repair,False,1512,True,-0.0157,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,42495,"Paint, Varnish, and Supplies Merchant Wholesalers",False,1467,True,0.1613,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,31111,Animal Food Manufacturing,False,1419,True,0.1457,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,31171,Seafood Product Preparation and Packaging,False,1410,True,0.0701,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3241,Petroleum and Coal Products Manufacturing,False,1366,True,-0.0258,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81292,Photofinishing,False,1324,True,0.0155,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,313,Textile Mills,False,1291,True,0.0268,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,31699,Other Leather and Allied Product Manufacturing,False,1287,True,0.0354,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,322,Paper Manufacturing,False,1286,True,0.0507,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3115,Dairy Product Manufacturing,False,1162,True,0.1627,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3271,Clay Product and Refractory Manufacturing,False,998,True,0.1768,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3253,"Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing",False,963,True,0.1451,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,48511,Urban Transit Systems,False,961,True,0.0738,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,52316,Commodity Contracts Intermediation,False,959,False,-0.2388,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,unknown,no,unknown,unknown,no
+us,48521,Interurban and Rural Bus Transportation,False,933,True,0.1143,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,53221,Consumer Electronics and Appliances Rental,False,923,True,0.1504,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3251,Basic Chemical Manufacturing,False,834,True,0.0284,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,486,Pipeline Transportation,False,811,True,0.2633,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,81233,Linen and Uniform Supply,False,675,True,0.0559,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3252,"Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing",False,665,True,0.1932,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,532281,Formal Wear and Costume Rental,False,653,True,0.1635,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,532282,Video Tape and Disc Rental,False,570,True,-0.0015,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,2122,Metal Ore Mining,False,496,True,-0.1253,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,532283,Home Health Equipment Rental,False,491,True,0.4491,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,3112,Grain and Oilseed Milling,False,471,True,-0.1322,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,31611,Leather and Hide Tanning and Finishing,False,426,True,0.0044,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,56145,Credit Bureaus,False,342,True,0.1955,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,31621,Footwear Manufacturing,False,339,True,0.0459,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
+us,21211,Coal Mining,False,329,True,-0.1057,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,no,unknown,unknown,no
+us,3274,Lime and Gypsum Product Manufacturing,False,113,True,0.011,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,не собрано,no,yes,unknown,unknown,no
