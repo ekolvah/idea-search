@@ -244,8 +244,9 @@ def country(name, agreed, countries):
         need(f"{name}, list_files", item, dict.fromkeys(("file", "what", "page", "url"), TEXT))
     files, known = [item["file"] for item in agreed["list_files"]], countries[code_of(name)].files
     unique(f"{name}, list_files", "file", files)
-    if set(files) != set(known):
-        file = min({*files} ^ {*known})
+    odd = {*files} ^ {*known}
+    if odd:
+        file = min(odd)
         raise ValueError(f"{name}, list_files: {'нет файла' if file in known else 'программа не читает файл'} {file}")
     for column in ORIGINS:
         if agreed["origins"][column]["kind"] not in KINDS:

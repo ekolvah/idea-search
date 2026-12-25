@@ -180,7 +180,8 @@ def load_country(name, agreed):
             with urllib.request.urlopen(request, timeout=60) as response, part.open("wb") as out:
                 shutil.copyfileobj(response, out)
             part.replace(target)
-        manifest[file] = {"url": url, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+            record = {"url": url, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+        manifest[file] = record
     rows = loader.build(raw, agreed)
     if not rows:
         raise Stop(f"в файлах страны {name} не нашлось ни одной отрасли")
@@ -314,7 +315,7 @@ def universe(agreed):
             for key in ("solo_complete", "employer_complete"):
                 r[key] = r[key] == "True"
             rows.append({**r, "country": name, "label": rule["label"], "classification": rule["classification"],
-                         "control": r["code"] in control})
+                         "search_sites": rule["search_sites"]["value"], "control": r["code"] in control})
     return rows
 
 
@@ -511,7 +512,7 @@ def collect_one(row, task, agreed):
         prompt, schema = products_text(row, task) + LIST.format(limit=limit, most=task["max"]), products_schema(task)
     else:
         prompt, schema = question_text(row, task) + COLLECT.format(limit=limit), ANSWER
-    collected, trace = agent(prompt + agreed["countries"][row["country"]]["search_sites"]["value"], "WebSearch,WebFetch", schema, model)
+    collected, trace = agent(prompt + row["search_sites"], "WebSearch,WebFetch", schema, model)
     cell = {"country": row["country"], "code": row["code"], "question": task["id"], "at": now(), "version": version(row, task, agreed),
             "collected": collected, "trace": trace, "over_limit": len(trace["searches"]) > limit}
     spent = [trace]
@@ -586,7 +587,7 @@ def version(row, task, agreed):
         asked["facts"] = [agent_sees(fact) for fact in task["facts"]]
     job = [LIST, products_schema(task)] if card else [COLLECT, ANSWER, agreed["searches_per_cell"]["value"]]
     parts = [row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
-             agreed["countries"][row["country"]]["search_sites"]["value"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
+             row["search_sites"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
              ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD_VERSION]
     return sha(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode())
 
@@ -676,7 +677,7 @@ METHOD_STEPS = (
 # Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
 # Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
 METHOD_VERSION = 1
-METHOD_SOURCE = "40dd605c9340225e8e57cee9b8d2776a48b6033784e9076414fd1c453730c8c1"  # pragma: allowlist secret
+METHOD_SOURCE = "7d2a4fa58e59bc78f8e9b8d8b6d8f125d227d59d51ed1c1fbfd4156c6dfb1a67"  # pragma: allowlist secret
 
 
 def method_source():
@@ -967,24 +968,26 @@ def check():
     """Список нарушений. Пусто — записанное совпадает с правилами и исходными файлами."""
     problems = []
 
-    def attempt(label, action, found=problems):
+    def attempt(label, action):
         try:
             return action()
         except (Stop, ValueError, KeyError) as error:
-            found.append(f"{label}: {error}")
+            problems.append(f"{label}: {error}")
             return None
 
     attempt("правила в папке", lambda: rules(here=True))
     waits = proposed()
     if waits:
         print(f"ещё не действует: {', '.join(waits)}")
-    # пока в main нет новых правил, сверять записанное не с чем
-    unread = []
-    agreed = attempt("правила в main", rules, unread) if all(in_main(n) is not None for n in decide.RULES) else None
-    if unread and (differs("run.py") or differs("decide.py")):
-        print(f"ещё не действует: новый код не читает {unread[0]}")  # например, он требует поля, которого в main нет
-    else:
-        problems += unread
+    agreed = None
+    try:
+        # пока в main нет новых правил, сверять записанное не с чем
+        agreed = rules() if all(in_main(name) is not None for name in decide.RULES) else None
+    except (Stop, ValueError, KeyError) as error:
+        if {"run.py", "decide.py"} & {*waits}:  # например, новый код требует поля, которого в main ещё нет
+            print(f"ещё не действует: новый код не читает правила в main: {error}")
+        else:
+            problems.append(f"правила в main: {error}")
     if problems:
         return problems
     for path in sorted((ROOT / "data").glob("*/universe.csv")):

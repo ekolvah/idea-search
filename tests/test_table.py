@@ -284,17 +284,15 @@ def test_new_method_version_expires_answers(counted, monkeypatch):
 # ---------- источники страны ----------
 
 NEW = "https://example.com/new"
-FILES = ("naics.xlsx", "solo_now.zip", "solo_before.zip", "employers.txt")
 
 
 def edit(project, country, change=lambda rule: None, moved=None):
     """Правка источников страны, попавшая в main. moved — файл списка, у которого сменился адрес."""
-    record = run.read_json(project / "data/us/sources.json")
     path = project / f"rules/countries/{country}.yaml"
     rule = yaml.safe_load(path.read_text("utf8"))
-    rule["list_files"] = [{"file": file, "what": "список", "page": "https://example.com/",
-                           "url": NEW if file == moved else record[file]["url"]} for file in FILES]
-    rule["search_sites"] = {"value": f"Pages of {country}.", "why": "проверено"}
+    for item in rule["list_files"]:
+        if item["file"] == moved:
+            item["url"] = NEW
     change(rule)
     path.write_text(yaml.safe_dump(rule, allow_unicode=True), "utf8", newline="\n")
     merge(project)
@@ -390,30 +388,26 @@ def two_countries(project, monkeypatch):
     """Две загруженные страны, у каждой свои сайты поиска."""
     second_country(project, monkeypatch)
     for country in ("us", "ca"):
-        edit(project, country)
+        edit(project, country, lambda rule, name=country: rule["search_sites"].update(value=f"Pages of {name}."))
     assert run.main(["load"]) == 0
 
 
-def test_changed_search_sites_expire_one_country(counted, monkeypatch):
-    two_countries(counted, monkeypatch)
-    finished(counted, monkeypatch)
+def test_changed_search_sites_expire_one_country(project, monkeypatch):
+    two_countries(project, monkeypatch)
+    finished(project, monkeypatch)
     assert empty_cells() == set()
-    edit(counted, "us", lambda rule: rule["search_sites"].update(value="Other pages."))
+    edit(project, "us", lambda rule: rule["search_sites"].update(value="Other pages."))
     assert {country for country, *_ in empty_cells()} == {"us"}
-    assert {(c, r["products"] == EMPTY) for (c, _), r in table(counted).items()} == {("us", True), ("ca", False)}
+    assert {(c, r["products"] == EMPTY) for (c, _), r in table(project).items()} == {("us", True), ("ca", False)}
 
 
-def test_agent_gets_the_sites_of_its_country(counted, monkeypatch):
-    two_countries(counted, monkeypatch)
-    good, prompts = fake_agent(), []
-
-    def agent(prompt, tools, schema, model):
-        prompts.extend([prompt] if tools else [])
-        return good(prompt, tools, schema, model)
-    monkeypatch.setattr(run, "agent", agent)
+def test_agent_gets_the_sites_of_its_country(project, monkeypatch):
+    two_countries(project, monkeypatch)
+    seen, inner = [], fake_agent()
+    monkeypatch.setattr(run, "agent", lambda *a: seen.append(a) or inner(*a))
     monkeypatch.setattr(run, "page_text", lambda url: f"{QUOTE} Alpha")
     run.collect(100)
-    assert {(p.startswith("Canada"), "Pages of us." in p, "Pages of ca." in p) for p in prompts} == {
+    assert {(p.startswith("Canada"), "Pages of us." in p, "Pages of ca." in p) for p, tools, *_ in seen if tools} == {
         (False, True, False), (True, False, True)}
 
 
@@ -426,8 +420,8 @@ def test_agent_gets_the_sites_of_its_country(counted, monkeypatch):
     (lambda rule: rule.pop("search_sites"), "search_sites.value"),
     (lambda rule: rule["search_sites"].pop("why"), "search_sites.why"),
 ], ids=["no-field", "repeated", "unknown", "missing", "no-files", "no-sites", "no-why"])
-def test_country_sources_are_validated(counted, capsys, change, shown):
-    edit(counted, "us", change)
+def test_country_sources_are_validated(project, capsys, change, shown):
+    edit(project, "us", change)
     assert run.main(["table"]) == 1
     error = capsys.readouterr().err
     assert US in error and shown in error
@@ -447,10 +441,10 @@ def test_broken_rules_of_main_are_a_problem(counted, capsys):
     assert f"правила в main: {US}: нет поля label" in capsys.readouterr().out
 
 
-def test_origin_leads_to_the_country_sources(counted, monkeypatch):
-    two_countries(counted, monkeypatch)
-    table(counted)
-    sources = {(r["country"], r["column"]): r["source"] for r in rows_of(counted, "columns")}
+def test_origin_leads_to_the_country_sources(project, monkeypatch):
+    two_countries(project, monkeypatch)
+    table(project)
+    sources = {(r["country"], r["column"]): r["source"] for r in rows_of(project, "columns")}
     for country in ("us", "ca"):
         rule = f"rules/countries/{country}.yaml"
         for column in ("code", "title", *decide.ORIGINS):
