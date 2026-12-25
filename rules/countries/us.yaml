@@ -4,6 +4,26 @@ label: US
 classification: NAICS
 client: мелкие фирмы США и люди, работающие на себя
 
+# Из каких файлов собран список отраслей и числа о фирмах. file — имя, под которым файл знает программа, page — страница с
+# описанием. Сменился url — прежний список не действует, пока человек не запустит python run.py load.
+list_files:
+  - file: naics.xlsx
+    what: Классификатор отраслей, 2022 год — названия и проверка, что ничего не потеряно.
+    page: https://www.census.gov/naics/
+    url: https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx
+  - file: solo_now.zip
+    what: Фирмы без работников, 2024 год. По этой таблице составлен список — берём её самые подробные строки.
+    page: https://www.census.gov/programs-surveys/nonemployer-statistics.html
+    url: https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2024/historical-datasets/nonemp24us.zip
+  - file: solo_before.zip
+    what: Фирмы без работников, 2022 год — с ним сравниваем, растёт ли отрасль.
+    page: https://www.census.gov/programs-surveys/nonemployer-statistics.html
+    url: https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/2022/historical-datasets/nonemp22us.zip
+  - file: employers.txt
+    what: Фирмы с работниками, 2022 год. У части отраслей там другой код, число таких фирм у них неизвестно.
+    page: https://www.census.gov/programs-surveys/susb.html
+    url: https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_6digitnaics_2022.txt
+
 solo_receipt_classes:
   value: ["122", "123", "125", "131", "133", "141", "1411"]
   why: >-
@@ -18,14 +38,14 @@ origins:
   capable_firms:
     kind: расчёт с предположением
     source: >-
-      Census, Nonemployer Statistics 2024 и Statistics of U.S. Businesses 2022: люди, работающие на себя, и фирмы до
-      20 человек. Кто может платить, решают solo_receipt_classes и employer_size_label.
+      solo_now.zip и employers.txt: люди, работающие на себя, и фирмы до 20 человек. Кто может платить, решают
+      solo_receipt_classes и employer_size_label.
   complete:
     kind: официальная статистика
-    source: "Census: False — часть чисел скрыта, и capable_firms только нижняя граница."
+    source: "solo_now.zip и employers.txt: False — часть чисел скрыта, и capable_firms только нижняя граница."
   change:
     kind: официальная статистика
-    source: "Census, Nonemployer Statistics 2022 и 2024: как изменилось число людей, работающих на себя."
+    source: "solo_before.zip и solo_now.zip: как изменилось число людей, работающих на себя."
 
 open:
   value: 3

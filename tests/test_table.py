@@ -47,6 +47,8 @@ def second_country(project, monkeypatch):
     text = (project / US).read_text("utf8").replace("label: US", "label: Canada")
     (project / "rules/countries/ca.yaml").write_text(text, "utf8", newline="\n")
     shutil.copytree(project / "data/raw/us", project / "data/raw/ca")
+    (project / "data/ca").mkdir(parents=True)
+    shutil.copy(project / "data/us/sources.json", project / "data/ca")
 
 
 # ---------- строки ----------
@@ -200,6 +202,9 @@ def test_failing_industry_opens_last(counted):
 def test_first_open_industries_match_the_probe():
     agreed = run.rules(here=True)
     assert run.ROOT == HOME
+    loaded = run.read_json(HOME / "data/us/sources.json")
+    for item in agreed["countries"]["us"]["list_files"]:
+        item["url"] = loaded[item["file"]]["url"]  # тест о порядке отраслей, новый адрес в PR ему не помеха
     assert [r["code"] for r in run.opened(agreed) if not r["control"]][:3] == ["48411", "54194", "722511"]
 
 
@@ -318,6 +323,13 @@ def test_changed_address_stops_until_load(counted, monkeypatch, capsys):
     assert "python run.py table" not in shown
 
 
+def test_proposed_address_waits_for_main(counted, capsys):
+    url = run.read_json(counted / "data/us/sources.json")["employers.txt"]["url"]
+    alter(counted / US, url, NEW)
+    assert run.main(["check"]) == 0
+    assert f"ещё не действует: {US}" in capsys.readouterr().out
+
+
 def test_changed_address_is_downloaded_again(counted, monkeypatch):
     edit(counted, "us", moved="employers.txt")
     body = (counted / "data/raw/us/employers.txt").read_bytes().replace(b"1000", b"2000")
@@ -427,6 +439,12 @@ def test_new_code_meets_old_rules(counted, capsys):
     assert run.main(["check"]) == 0
     shown = capsys.readouterr().out
     assert "ещё не действует" in shown and f"{US}: нет поля label" in shown
+
+
+def test_broken_rules_of_main_are_a_problem(counted, capsys):
+    alter(counted / "main" / US, "label: US\n", "")
+    assert run.main(["check"]) == 1
+    assert f"правила в main: {US}: нет поля label" in capsys.readouterr().out
 
 
 def test_origin_leads_to_the_country_sources(counted, monkeypatch):

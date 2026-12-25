@@ -134,6 +134,32 @@ def sites(product):
             for f in product["facts"].values() for page in f.get("pages", [])}
 
 
+# ---------- что дальше ----------
+
+def next_step(name, agreed, made, full, empty, outside):
+    """Что собрано по стране и что дальше. full — строки, где собрано всё; outside — сколько отраслей вне списка."""
+    control = [r for r in made if r["control"]]
+    number = min(agreed["countries"][name]["open"]["value"], len(made) - len(control))
+    found = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {number} и контрольных {len(control)}, "
+             f"собрано {len(full)}. ")
+    live, wanted = sum(enough(r, agreed) for r in control), agreed["control_pass"]["value"]
+    if all(r in full for r in control) and live < wanted:
+        return found + (f"Контрольных отраслей с нужным числом сервисов {live}, а надо {wanted}: сбор не узнаёт живой "
+                        "рынок. Дальше: чиним способ, новые отрасли не открываем")
+    left = sum(country == name for country, *_ in empty)
+    if left:
+        return found + f"Пустых клеток: {left}. Дальше: python run.py collect"
+    if len(full) < len(made):
+        return found + ("Дальше: python run.py control, затем человек сверяет строки «сверить» в results/answers.csv. "
+                        f"Сошлось — открыть следующие: PR с новым числом open в {COUNTRIES}{name}.yaml")
+    return found + "Собрано всё. Отрасли для следующего шага выбирает человек: results/industries.csv"
+
+
+def enough(row, agreed):
+    """Прошла ли отрасль фильтр по числу сервисов: по нему судим о способе на контрольных отраслях."""
+    return all(row[f["id"]] == YES for f in agreed["filters"] if f["column"] == "products")
+
+
 # ---------- правила: что в них должно быть ----------
 
 RULES = ("rules/questions.yaml", "rules/filters.yaml")
@@ -157,7 +183,7 @@ SETTINGS = {
 QUESTION = dict.fromkeys(("id", "ask", "yes", "no"), TEXT)
 FACT = {**QUESTION, "required": (bool,)}
 COUNTRY = {
-    "solo_receipt_classes.value": (list,), "open.value": NUMBER, "control": (list,),
+    "list_files": (list,), "solo_receipt_classes.value": (list,), "open.value": NUMBER, "control": (list,),
     **dict.fromkeys(("label", "classification", "client", "employer_size_label.value", "employer_size_label.why",
                      "solo_receipt_classes.why", "open.why"), TEXT),
     **{f"origins.{column}.{part}": TEXT for column in ORIGINS for part in ("kind", "source")}}
@@ -214,6 +240,13 @@ def country(name, agreed, countries):
     if code_of(name) not in countries:
         raise ValueError(f"{name}: программа не умеет читать список отраслей страны {code_of(name)}")
     need(name, agreed, COUNTRY)
+    for item in agreed["list_files"]:
+        need(f"{name}, list_files", item, dict.fromkeys(("file", "what", "page", "url"), TEXT))
+    files, known = [item["file"] for item in agreed["list_files"]], countries[code_of(name)].files
+    unique(f"{name}, list_files", "file", files)
+    if set(files) != set(known):
+        file = min({*files} ^ {*known})
+        raise ValueError(f"{name}, list_files: {'нет файла' if file in known else 'программа не читает файл'} {file}")
     for column in ORIGINS:
         if agreed["origins"][column]["kind"] not in KINDS:
             raise ValueError(f"{name}: в поле origins.{column}.kind может быть только: {', '.join(KINDS)}")
