@@ -1,0 +1,55 @@
+# США. Откуда берём список отраслей, кого считаем клиентом, сколько отраслей открыто для сбора и на каких проверяем способ.
+# Менять можно в ветке. Действует только то, что человек слил в main на GitHub.
+label: US
+classification: NAICS
+client: мелкие фирмы США и люди, работающие на себя
+
+solo_receipt_classes:
+  value: ["122", "123", "125", "131", "133", "141", "1411"]
+  why: >-
+    Считаем только тех, у кого выручка от $50 000 в год: остальным трудно платить за сервис. Порог — предположение.
+
+employer_size_label:
+  value: "<\\s*20\\b"
+  why: К ним прибавляем фирмы с работниками, где меньше 20 человек. Крупные выбирают сервис долго и через отделы.
+
+# Откуда взяты столбцы статистики: вид и источник. Они попадают в results/columns.csv.
+origins:
+  capable_firms:
+    kind: расчёт с предположением
+    source: >-
+      Census, Nonemployer Statistics 2024 и Statistics of U.S. Businesses 2022: люди, работающие на себя, и фирмы до
+      20 человек. Кто может платить, решают solo_receipt_classes и employer_size_label.
+  complete:
+    kind: официальная статистика
+    source: "Census: False — часть чисел скрыта, и capable_firms только нижняя граница."
+  change:
+    kind: официальная статистика
+    source: "Census, Nonemployer Statistics 2022 и 2024: как изменилось число людей, работающих на себя."
+
+open:
+  value: 3
+  why: >-
+    Проба. После неё человек сверяет с цитатами отмеченные факты. Сошлось — новый PR увеличивает это число.
+    Если проба ничего не нашла, это не повод менять фильтр: трёх отраслей для вывода мало. Контрольные отрасли
+    собираем сверх этого числа.
+
+# Отрасли, где сервис для мелких фирм уже живёт на подписке. Если фильтры отсеют такую, фильтры плохие.
+# По ним проверяем сбор: набирают ли они фильтр по числу сервисов. В таблице они отмечены.
+control:
+  - code: "56172"
+    name: уборка
+    product: ZenMaid
+    source: https://www.indiehackers.com/post/suhsqkDZB1zIwRmXxrFm
+  - code: "611"
+    name: частные уроки музыки
+    product: My Music Staff
+    source: https://www.mymusicstaff.com/?p=40899
+  - code: "56179"
+    name: обслуживание бассейнов
+    product: Skimmer
+    source: https://getskimmer.com/pricing
+  - code: "56173"
+    name: уход за газонами
+    product: EarthaPro
+    source: https://lawnandlandscape.com/news/earthapro-landscape-software-designed-for-small-business

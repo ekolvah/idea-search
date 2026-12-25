@@ -1,11 +1,10 @@
-"""Диспетчер поиска идеи: ведёт порядок шагов, раздаёт вопросы агентам, пишет ответы и считает итог.
+"""Диспетчер поиска идеи: ведёт порядок шагов, раздаёт вопросы агентам, пишет ответы и считает таблицу.
 
   python run.py status          где мы и что дальше
   python run.py load            загрузить официальный список и цифры
-  python run.py stage2          отсеять по цифрам
-  python run.py collect [N]     выполнить следующие N заданий этапа 3
-  python run.py reasons         что стоит за ответами этапа 3: доказательство, его отсутствие или закрытый сайт
-  python run.py stage3          посчитать итог этапа 3
+  python run.py table           пересчитать таблицу отраслей в results/
+  python run.py collect [N]     собрать следующие N клеток и пересчитать таблицу
+  python run.py reasons         что стоит за ответами: доказательство, его отсутствие или закрытый сайт
   python run.py control         узнают ли правила отрасли, где одиночки уже зарабатывают
   python run.py check           сверить всё записанное с правилами и исходными файлами
 
@@ -40,7 +39,6 @@ import yaml
 import decide
 
 ROOT = Path(__file__).parent
-STAGES = ("2", "3")
 CENSUS = "https://www2.census.gov/programs-surveys/"
 SOURCES = {
     "naics.xlsx": "https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx",
@@ -76,9 +74,9 @@ def write_json(path, value):
     write(path, json.dumps(value, ensure_ascii=False, indent=1) + "\n")
 
 
-def table(rows):
+def as_csv(rows, columns=None):
     buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=list(rows[0]), lineterminator="\n")
+    writer = csv.DictWriter(buffer, fieldnames=columns or list(rows[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     return buffer.getvalue()
@@ -98,7 +96,11 @@ def refresh():
     except subprocess.TimeoutExpired:
         raise Stop("GitHub не ответил, действующие правила неизвестны") from None
     if done.returncode:
-        raise Stop(f"не удалось узнать правила в main на GitHub: {done.stderr.decode('utf8', 'replace').strip()[:200]}")
+        raise git_failed("не удалось узнать правила в main на GitHub", done)
+
+
+def git_failed(what, done):
+    return Stop(f"{what}: {done.stderr.decode('utf8', 'replace').strip()[:200]}")
 
 
 def in_main(name):
@@ -106,12 +108,34 @@ def in_main(name):
     return None if done.returncode else done.stdout
 
 
-def rules(stage):
-    """Действующие правила этапа: из main, а не из рабочей папки."""
-    text = in_main(f"rules/stage{stage}.yaml")
-    if text is None:
-        raise Stop(f"правил этапа {stage} нет в main")
-    return yaml.safe_load(text)
+def main_names():
+    """Файлы правил, которые есть в main."""
+    done = git("ls-tree", "-r", "--name-only", "-z", "refs/remotes/origin/main", "rules/")
+    if done.returncode:
+        raise git_failed("не удалось узнать список правил в main", done)
+    return [name for name in done.stdout.decode("utf8").split("\0") if name]
+
+
+def folder_names():
+    return [path.relative_to(ROOT).as_posix() for path in (ROOT / "rules").rglob("*") if path.is_file()]
+
+
+def rules(here=False):
+    """Действующие правила: из main, а не из рабочей папки. here — предложенные в этой папке, только для проверки."""
+    found = {}
+    for name in sorted({*decide.RULES, *(folder_names() if here else main_names())}):
+        path = ROOT / name
+        text = in_main(name) if not here else path.read_bytes() if path.exists() else None
+        if text is None:
+            raise Stop(f"файла правил {name} нет {'в папке' if here else 'в main'}")
+        try:
+            found[name] = yaml.safe_load(text)
+        except yaml.YAMLError as error:
+            raise Stop(f"{name}: не читается как YAML: {error}") from None
+    try:
+        return decide.validated(found, LOADERS)
+    except ValueError as error:
+        raise Stop(str(error)) from None
 
 
 def differs(name):
@@ -121,14 +145,16 @@ def differs(name):
 
 def proposed():
     """Правила и программа, которые в этой папке не такие, как в main."""
-    return [name for name in ("run.py", "decide.py", *(f"rules/stage{s}.yaml" for s in STAGES)) if differs(name)]
+    names = sorted({*decide.RULES, *main_names(), *folder_names()})
+    return [name for name in ("run.py", "decide.py", *names) if differs(name)]
 
 
 def ready():
     """Работа начинается, только если правила и программа здесь те же, что человек слил в main."""
     refresh()
-    if proposed():
-        raise Stop(waiting(proposed()))
+    names = proposed()
+    if names:
+        raise Stop(waiting(names))
 
 
 def waiting(names):
@@ -140,15 +166,20 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
-# ---------- этап 1: полный список и цифры ----------
+# ---------- полный список и цифры ----------
 
 def load():
     ready()
-    raw = ROOT / "data/raw"
+    for name, agreed in rules()["countries"].items():
+        load_country(name, agreed)
+
+
+def load_country(name, agreed):
+    raw, loader = ROOT / "data/raw" / name, LOADERS[name]
     raw.mkdir(parents=True, exist_ok=True)
     manifest = {}
-    for name, url in SOURCES.items():
-        target = raw / name
+    for file, url in loader.files.items():
+        target = raw / file
         if not target.exists():
             print("загружаю", url)
             request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (research reader)"})
@@ -156,14 +187,14 @@ def load():
             with urllib.request.urlopen(request, timeout=60) as response, part.open("wb") as out:
                 shutil.copyfileobj(response, out)
             part.replace(target)
-        manifest[name] = {"url": url, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
-    rows = build_universe(raw, rules("2"))
-    write_json(ROOT / "data/sources.json", manifest)
-    write(ROOT / "data/universe.csv", table(rows))
-    gaps = not_covered(raw, rows)
-    if gaps:
-        write(ROOT / "data/not_covered.csv", table(gaps))
-    print(f"в списке {len(rows)} отраслей; вне таблицы и не проверяются {len(gaps)}: data/not_covered.csv")
+        manifest[file] = {"url": url, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+    rows = loader.build(raw, agreed)
+    gaps = loader.gaps(raw, rows)
+    write_json(ROOT / f"data/{name}/sources.json", manifest)
+    write(ROOT / f"data/{name}/universe.csv", as_csv(rows))
+    write(ROOT / f"data/{name}/not_covered.csv", as_csv(gaps, ["code", "title"]))
+    print(f"{name}: в списке {len(rows)} отраслей; вне списка и не проверяются {len(gaps)}: "
+          f"data/{name}/not_covered.csv")
 
 
 def official_codes(path):
@@ -260,31 +291,28 @@ def not_covered(raw, rows):
             if not any(c[:n] in ours for n in range(3, len(c) + 1))]
 
 
-def universe():
-    path = ROOT / "data/universe.csv"
-    if not path.exists():
-        raise Stop("полный список ещё не загружен")
+Loader = collections.namedtuple("Loader", "files build gaps")
+LOADERS = {"us": Loader(SOURCES, build_universe, not_covered)}  # страна -> её файлы и как их читать
+
+
+def universe(agreed):
+    """Отрасли всех стран из правил."""
     rows = []
-    for r in csv.DictReader(path.read_text("utf8").splitlines()):
-        for key in ("solo_low", "employer_low", "solo_now", "solo_before"):
-            r[key] = int(r[key]) if r[key] else None
-        for key in ("solo_complete", "employer_complete"):
-            r[key] = r[key] == "True"
-        rows.append(r)
+    for name, rule in agreed["countries"].items():
+        path, control = ROOT / f"data/{name}/universe.csv", {item["code"] for item in rule["control"]}
+        if not path.exists():
+            raise Stop(f"список отраслей страны {name} ещё не загружен: python run.py load")
+        for r in csv.DictReader(path.read_text("utf8").splitlines()):
+            for key in ("solo_low", "employer_low", "solo_now", "solo_before"):
+                r[key] = int(r[key]) if r[key] else None
+            for key in ("solo_complete", "employer_complete"):
+                r[key] = r[key] == "True"
+            rows.append({**r, "country": name, "label": rule["label"], "classification": rule["classification"],
+                         "control": r["code"] in control})
     return rows
 
 
-# ---------- этап 2 ----------
-
-def stage2():
-    ready()
-    results = decide.stage2(universe(), rules("2"))
-    write(ROOT / "results/stage2.csv", table(results))
-    count = {v: sum(r["result"] == v for r in results) for v in (decide.YES, decide.NO, decide.UNKNOWN)}
-    print(f"всего {len(results)}: прошли {count['yes']}, отпали {count['no']}, не хватает данных {count['unknown']}")
-
-
-# ---------- этап 3 ----------
+# ---------- сбор ответов ----------
 
 CHOICE = {"type": "string", "enum": ["yes", "no", "unknown"]}
 ANSWER = {"type": "object", "additionalProperties": False, "required": ["answer", "urls"], "properties": {
@@ -444,8 +472,12 @@ def products_schema(task):
         "products": {"type": "array", "items": product, "maxItems": task["max"]}}}
 
 
+def industry(row):
+    return f"{row['label']} industry: {row['title']} ({row['classification']} {row['code']}).\n"
+
+
 def question_text(row, question):
-    return (f"US industry: {row['title']} (NAICS {row['code']}).\nQuestion: {question['ask']}\n"
+    return (f"{industry(row)}Question: {question['ask']}\n"
             f"Counts as yes: {question['yes']}\nCounts as no: {question['no']}\n")
 
 
@@ -457,7 +489,7 @@ def about(fact, name):
 def products_text(row, task):
     facts = "".join(f"- {f['id']}{' (required)' if f['required'] else ''}: {about(f, 'the product')['yes']}\n"
                     for f in task["facts"])
-    return f"US industry: {row['title']} (NAICS {row['code']}).\nQuestion: {task['ask']}\nFacts:\n{facts}"
+    return f"{industry(row)}Question: {task['ask']}\nFacts:\n{facts}"
 
 
 def tasks(agreed):
@@ -474,12 +506,12 @@ def collect_one(row, task, agreed):
     else:
         prompt, schema = question_text(row, task) + COLLECT.format(limit=limit), ANSWER
     collected, trace = agent(prompt + agreed["sources"]["value"], "WebSearch,WebFetch", schema, model)
-    cell = {"code": row["code"], "question": task["id"], "at": now(), "version": version(row, task, agreed),
+    cell = {"country": row["country"], "code": row["code"], "question": task["id"], "at": now(), "version": version(row, task, agreed),
             "collected": collected, "trace": trace, "over_limit": len(trace["searches"]) > limit}
     spent = [trace]
     if not card:
         return {**cell, **prove(collected["answer"], collected["urls"], row, task, model, spent)}
-    return {**cell, "min_products": agreed["min_products"]["value"], "products": [
+    return {**cell, "products": [
         {"name": p["name"], "facts": prove_product(p, row, task, model, spent)} for p in collected["products"]]}
 
 
@@ -541,12 +573,21 @@ def verify(url, row, question, model):
     return note, reply["answer"]
 
 
-def version(row, question, agreed):
+def version(row, task, agreed):
     """Метка всего, от чего зависит ответ. Изменилось хоть что-то — ответ устарел, его собирают заново."""
-    parts = [question, row["code"], row["title"], agreed["model"]["value"], agreed["searches_per_cell"]["value"],
-             agreed["sources"]["value"], COLLECT, LIST, VERIFY, ANSWER, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS,
-             MENU, SHORT_PAGE, ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD]
+    asked, card = agent_sees(task), "facts" in task
+    if card:
+        asked["facts"] = [agent_sees(fact) for fact in task["facts"]]
+    job = [LIST, products_schema(task)] if card else [COLLECT, ANSWER, agreed["searches_per_cell"]["value"]]
+    parts = [row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
+             agreed["sources"]["value"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
+             ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD_VERSION]
     return sha(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode())
+
+
+def agent_sees(rule):
+    """Правило без пояснений для человека: на ответ они не влияют."""
+    return {key: value for key, value in rule.items() if key not in ("criteria", "meaning", "why")}
 
 
 def page_text(url):
@@ -622,26 +663,31 @@ def has_quote(page, quote):
     return len(quote.split()) >= QUOTE_WORDS and squash(quote) in squash(page)
 
 
-# Код, от которого зависит ответ: изменился хоть один из этих шагов — прежние ответы устарели.
-METHOD = "".join(inspect.getsource(step) for step in (
-    agent, read_trace, fits, products_schema, question_text, about, products_text, collect_one, prove_product, prove, verify,
-    page_text, readable, script_links, plain, squash, is_named, has_quote))
+# Код, от которого зависит ответ.
+METHOD_STEPS = (
+    agent, read_trace, fits, products_schema, industry, question_text, about, products_text, collect_one, prove_product,
+    prove, verify, page_text, readable, script_links, plain, squash, is_named, has_quote)
+# Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
+# Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
+METHOD_VERSION = 1
+METHOD_SOURCE = "4152e96712db808536b995b23513b54a65fe7af06a54db9c997b5f6f77a9f3c3"  # pragma: allowlist secret
+
+
+def method_source():
+    return sha("".join(inspect.getsource(step) for step in METHOD_STEPS).encode())
 
 
 def cells():
-    return {(c["code"], c["question"]): c for c in
-            (read_json(p) for p in sorted((ROOT / "evidence").glob("*/*.json")))}
-
-
-def current_answers(agreed):
-    """Ответы только по действующим правилам: изменился вопрос, модель или указания агенту — ответ устарел."""
-    return {key: c["products"] if "products" in c else c["answer"] for key, c in current_cells(agreed).items()}
+    return {(c["country"], c["code"], c["question"]): c for c in
+            (read_json(p) for p in sorted((ROOT / "evidence").glob("*/*/*.json")))}
 
 
 def current_cells(agreed):
-    rows, questions = {r["code"]: r for r in universe()}, {q["id"]: q for q in tasks(agreed)}
-    return {(code, q): c for (code, q), c in cells().items() if code in rows and q in questions
-            and c.get("version") == version(rows[code], questions[q], agreed)}
+    """Ответы только по действующим правилам: изменился вопрос, модель или указания агенту — ответ устарел."""
+    rows, questions = {(r["country"], r["code"]): r for r in universe(agreed)}, {q["id"]: q for q in tasks(agreed)}
+    return {(country, code, q): c for (country, code, q), c in cells().items()
+            if (country, code) in rows and q in questions
+            and c.get("version") == version(rows[country, code], questions[q], agreed)}
 
 
 def failures():
@@ -656,44 +702,65 @@ def append(name, line):
         out.write(line + "\n")
 
 
-def chosen():
-    """Отрасли этапа 3, открытые правилами, и контрольные. Контрольные в итог не входят."""
-    results, known = recompute_stage2(), {item["code"] for item in rules("2")["control"]}
-    return (decide.shortlist(results, rules("3"), known),
-            [r for r in results if r["code"] in known and r["result"] != decide.NO])
+def opened(agreed):
+    """Отрасли, по которым правила разрешают сбор: контрольные и сверх них первые open из очереди каждой страны."""
+    everyone, out = universe(agreed), []
+    for name, rule in agreed["countries"].items():
+        ours = [r for r in everyone if r["country"] == name]
+        waiting = decide.queue([r for r in ours if not r["control"]], agreed["filters"], agreed["order_seed"]["value"])
+        out += [r for r in ours if r["control"]] + waiting[: rule["open"]["value"]]
+    return out
 
 
 def collect(count=1):
     ready()
-    agreed, rows = rules("3"), sum(chosen(), [])
-    done = current_answers(agreed)
+    agreed = rules()
     # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
-    queue = [(r, q) for q in tasks(agreed) for r in rows if (r["code"], q["id"]) not in done]
+    rows, done = opened(agreed), current_cells(agreed)
+    queue = [(r, q) for q in tasks(agreed) for r in rows if (r["country"], r["code"], q["id"]) not in done]
     # клетка со сбоем уходит в конец, иначе она не пустит остальные
-    failed = collections.Counter((f["code"], f["question"]) for f in failures())
-    queue.sort(key=lambda item: failed[item[0]["code"], item[1]["id"]])
-    filled = in_a_row = 0
-    last = None
-    for row, question in queue[:count]:
+    failed = collections.Counter((f["country"], f["code"], f["question"]) for f in failures())
+    queue.sort(key=lambda item: failed[item[0]["country"], item[0]["code"], item[1]["id"]])
+    written = []
+    try:
+        fill(queue[:count], agreed, written)
+    except BaseException:  # и Ctrl+C: таблица не должна отставать от записанных ответов
+        if written:
+            try:
+                write_table(agreed)
+            except Exception as error:  # причина остановки важнее: её и увидит человек
+                print(f"таблица не пересчитана: {error}. Дальше: python run.py table", file=sys.stderr)
+        raise
+    if written:
+        write_table(agreed)
+    print(f"осталось клеток: {len(queue) - len(written)}")
+
+
+def fill(queue, agreed, written):
+    """Собрать клетки по очереди. written пополняется сразу: по нему видно, что успели до сбоя."""
+    in_a_row, last = 0, None
+    for row, question in queue:
+        key = f"{row['country']}/{row['code']}/{question['id']}"
         try:
             result = collect_one(row, question, agreed)
         except AgentFailed as error:
-            append("evidence/failures.jsonl", json.dumps({"code": row["code"], "question": question["id"], "at": now(),
+            append("evidence/failures.jsonl", json.dumps({"country": row["country"], "code": row["code"],
+                                                          "question": question["id"], "at": now(),
                                                           "problem": str(error), "spent": error.spent},
                                                          ensure_ascii=False))
-            print(row["code"], question["id"], "сбой, клетка осталась пустой:", error)
+            print(key, "сбой, клетка осталась пустой:", error)
             in_a_row, last = in_a_row + 1, error
             if in_a_row == FAILURES_IN_A_ROW:
                 raise Stop(f"сбоев подряд: {in_a_row}, последний: {error}") from None
             continue
-        path = ROOT / f"evidence/{row['code']}/{question['id']}.json"
+        path = ROOT / f"evidence/{key}.json"
         write_json(path, result)
-        append("evidence/ledger.txt", f"{sha(path.read_bytes())} {row['code']}/{question['id']}")
-        print(row["code"], question["id"], said(result, agreed))
-        filled, in_a_row = filled + 1, 0
-    if last and not filled:  # иначе по одной клетке можно гонять сбой без конца
+        append("evidence/ledger.txt", f"{sha(path.read_bytes())} {key}")
+        written.append(key)
+        print(key, said(result, agreed))
+        in_a_row = 0
+    if last and not written:  # иначе по одной клетке можно гонять сбой без конца
         raise Stop(f"ни одна клетка не заполнена, последний сбой: {last}")
-    print(f"осталось клеток: {len(queue) - filled}")
 
 
 def said(cell, agreed):
@@ -723,15 +790,15 @@ def reason(cell):
 def reasons():
     """Что стоит за ответами: доказательство, его отсутствие или закрытый сайт. На отбор не влияет."""
     refresh()
-    agreed = rules("3")
+    agreed = rules()
     ours = current_cells(agreed)
-    cards = {code: c for (code, q), c in ours.items() if q == "products"}
-    named = [p["facts"] for c in cards.values() for p in c["products"]]
+    cards = [c for (*_, q), c in ours.items() if q == "products"]
+    named = [p["facts"] for c in cards for p in c["products"]]
     print(f"карточек: {len(cards)}, сервисов в них: {len(named)}")
-    for why, number in collections.Counter(reason(c) for c in cards.values() if not c["products"]).most_common():
+    for why, number in collections.Counter(reason(c) for c in cards if not c["products"]).most_common():
         print(f"  {number:3} пустых — {why}")
     groups = [(f"products.{f['id']}", [p[f["id"]] for p in named if f["id"] in p]) for f in agreed["products"]["facts"]]
-    groups += [(q["id"], [c for (_, id), c in ours.items() if id == q["id"]]) for q in agreed["questions"]]
+    groups += [(q["id"], [c for (*_, id), c in ours.items() if id == q["id"]]) for q in agreed["questions"]]
     for title, answers in groups:
         found = collections.Counter((c["answer"], reason(c)) for c in answers)
         print(f"{title}: {len(answers)}")
@@ -754,24 +821,36 @@ def cost(traces):
     return sum(t.get("cost_usd") or 0 for t in traces)
 
 
-def stage3():
+def table():
     ready()
-    for name, text in stage3_files().items():
+    agreed = rules()
+    write_table(agreed)
+    print(next_steps(agreed))
+
+
+def write_table(agreed):
+    for name, text in table_files(agreed).items():
         write(ROOT / name, text)
-    print(next_step(recompute_stage3()))
 
 
-def recompute_stage3():
-    return ranked(chosen()[0])
+def industries(agreed, ours):
+    """Строки таблицы. ours — действующие клетки: чего в них нет, то «не собрано»."""
+    rows = universe(agreed)
+    return decide.table(rows, {(r["country"], r["code"]): answers(r, ours, agreed) for r in rows},
+                        agreed["filters"], decide.extras(agreed))
 
 
-def ranked(rows):
-    agreed = rules("3")
-    ours = current_cells(agreed)
-    cards = {r["code"]: ours.get((r["code"], "products"), {"products": [], "min_products": None}) for r in rows}
-    return decide.stage3([{**r, "threshold": cards[r["code"]]["min_products"], "named": len(cards[r["code"]]["products"]),
-                           "unclear": unclear_number(cards[r["code"]]["products"], agreed)} for r in rows],
-                         current_answers(agreed), agreed)
+def answers(row, ours, agreed):
+    """Собранное об отрасли по столбцам; None — клетки нет."""
+    key, extra = (row["country"], row["code"]), decide.extras(agreed)
+    out = dict.fromkeys((*decide.CARD_COLUMNS, *extra))
+    if (*key, "products") in ours:
+        card = ours[(*key, "products")]["products"]
+        paid = decide.counted(card, agreed)
+        out = {"products": len(paid), "products_at_limit": len(card) >= agreed["products"]["max"], "named": len(card),
+               "unclear": unclear_number(card, agreed),
+               **{f: sum(p["facts"][f]["answer"] == decide.YES for p in paid) for f in extra}}
+    return {**out, **{q["id"]: ours.get((*key, q["id"]), {}).get("answer") for q in agreed["questions"]}}
 
 
 def unclear_number(products, agreed):
@@ -781,96 +860,121 @@ def unclear_number(products, agreed):
 
 def is_unclear(product, agreed):
     """Сервис не засчитан не потому, что не подходит: страница не открылась или на ней не нашлось цены."""
-    needed = [f["id"] for f in agreed["products"]["facts"] if f["required"]]
-    facts = [product["facts"][f] for f in needed if f in product["facts"]]
+    facts = [product["facts"][f] for f in decide.required(agreed) if f in product["facts"]]
     return facts[-1]["answer"] == decide.UNKNOWN and (len(facts) > 1 or reason(facts[-1]) in BARRIERS)
 
 
-def stage3_files():
-    """Итог по отраслям и все ответы с цитатами. По второму файлу человек сверяет отмеченные строки."""
-    agreed = rules("3")
-    ours, everyone = current_cells(agreed), sum(chosen(), [])
-    results, stops = recompute_stage3(), {q["id"]: q["stop_on"] for q in agreed["questions"]}
-    needed = {f["id"] for f in agreed["products"]["facts"] if f["required"]}
-    ranked(everyone)  # без контрольных отраслей сверять нечего: пустая клетка — ошибка
-    facts = []
-    for r in everyone:
-        card = ours[r["code"], "products"]["products"]
-        paid = decide.counted(card, agreed)
-        found = [(p["name"], p in paid, name, fact) for p in card for name, fact in p["facts"].items()]
-        for product, is_paid, name, fact in found + [("", "", q, ours[r["code"], q]) for q in stops]:
+def table_files(agreed):
+    """Таблица отраслей, ответы с цитатами и откуда взят каждый столбец."""
+    ours, origins = current_cells(agreed), decide.columns(agreed)
+    made = industries(agreed, ours)
+    unknown = sorted(set(made[0]) - {c["column"] for c in origins})
+    if unknown:
+        raise Stop(f"не записано, откуда взяты столбцы таблицы: {', '.join(unknown)}")
+    return {"results/industries.csv": as_csv(made), "results/columns.csv": as_csv(origins),
+            "results/answers.csv": as_csv(proof_rows(agreed, ours), PROOF_COLUMNS)}
+
+
+PROOF_COLUMNS = ["check", "country", "code", "industry", "product", "counted", "fact", "answer", "why", "quote", "url",
+                 "at"]
+
+
+def proof_rows(agreed, ours):
+    """Все собранные ответы с доказательствами. Отмеченные строки человек сверяет со страницей."""
+    drops = {(f["column"], f["drop"]) for f in agreed["filters"] if "drop" in f}
+    needed = decide.required(agreed)
+    out = []
+    for r, task in ((r, t) for r in universe(agreed) for t in tasks(agreed)):
+        cell = ours.get((r["country"], r["code"], task["id"]))
+        if cell is None:
+            continue
+        paid = decide.counted(cell.get("products", []), agreed)
+        found = [(p["name"], p in paid, name, fact) for p in cell["products"] for name, fact in p["facts"].items()
+                 ] if "products" in cell else [("", "", task["id"], cell)]
+        for product, is_paid, name, fact in found:
             page = fact["pages"][-1] if fact["pages"] else {}
-            stopping = stops.get(name) is not None and fact["answer"] == stops[name]
-            facts.append({"check": "сверить" if stopping else "", "code": r["code"], "industry": r["title"],
-                          "product": product, "counted": is_paid, "fact": name, "answer": fact["answer"],
-                          "why": reason(fact), "quote": page.get("quote", ""), "url": page.get("url", "")})
-    proven = [f for f in facts if f["counted"] is True and f["fact"] in needed]
+            out.append({"check": "сверить" if (name, fact["answer"]) in drops else "", "country": r["country"],
+                        "code": r["code"], "industry": r["title"], "product": product, "counted": is_paid, "fact": name,
+                        "answer": fact["answer"], "why": reason(fact), "quote": page.get("quote", ""),
+                        "url": page.get("url", ""), "at": cell["at"]})
+    proven = [f for f in out if f["counted"] is True and f["fact"] in needed]
     for f in decide.shuffled(proven, lambda f: f"{f['code']}/{f['product']}/{f['fact']}",
                              agreed["order_seed"]["value"])[: agreed["human_check"]["value"]]:
         f["check"] = "сверить"
-    return {"results/stage3.csv": table(results), "results/stage3_facts.csv": table(facts)}
+    return out
 
 
-def unfilled():
-    """(пустые клетки, сколько всего нужно): отрасли, открытые правилами, и контрольные."""
-    needed = {(r["code"], t["id"]) for r in sum(chosen(), []) for t in tasks(rules("3"))}
-    return needed - current_answers(rules("3")).keys(), len(needed)
+def unfilled(agreed, ours):
+    """Пустые клетки отраслей, открытых правилами: (страна, код, вопрос)."""
+    needed = {(r["country"], r["code"], t["id"]) for r in opened(agreed) for t in tasks(agreed)}
+    return needed - ours.keys()
 
 
-def next_step(results):
-    agreed = rules("3")
-    passed, limit = sum(r["result"] == decide.YES for r in results), agreed["stop_after"]["value"]
-    found = f"Этап 3: прошли {passed} из {len(results)}. "
-    lost = sorted({code for code, _ in current_cells(agreed)} - {r["code"] for r in sum(chosen(), [])})
-    if lost:
-        found += f"Собраны, но выпали из отбора после смены правил: {', '.join(lost)}. "
-    live = sum(r["result"] == decide.YES for r in ranked(chosen()[1]))
-    if live < agreed["control_pass"]["value"]:
-        return found + (f"Контрольных отраслей прошло {live}, нужно {agreed['control_pass']['value']}: сбор не узнаёт "
-                        "живой рынок. Чиним способ, следующие отрасли не открываем")
-    if agreed["industries"]["value"] < limit:
-        return found + ("Это проба. Дальше: python run.py control, затем человек сверяет строки «сверить» в "
-                        "results/stage3_facts.csv. Сошлось — PR с новым числом industries")
-    if passed >= agreed["too_many"]["value"]:
-        return found + "Прошли почти все: порог ничего не отбирает, его надо менять"
-    if passed:
-        return found + "Дальше из прошедших выбирает человек"
-    dim = sum(map(decide.unclear, results))
-    if dim > agreed["max_unclear"]["value"]:
-        return found + f"Неясных отраслей {dim}: точка остановки не действует, сначала чиним чтение страниц"
-    return found + "Точка остановки: сбор прекращаем, меняем подход, а не порог"
+def complete(key, agreed, ours):
+    """Есть ли у отрасли (страна, код) ответы на все вопросы."""
+    return all((*key, t["id"]) in ours for t in tasks(agreed))
+
+
+def next_steps(agreed):
+    """По строке на страну: что собрано и что дальше."""
+    ours = current_cells(agreed)
+    made, empty = industries(agreed, ours), unfilled(agreed, ours)
+    return "\n".join(next_step(name, rule, agreed, [r for r in made if r["country"] == name], ours, empty)
+                     for name, rule in agreed["countries"].items())
+
+
+def next_step(name, rule, agreed, made, ours, empty):
+    outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
+    control = [r for r in made if r["control"]]
+    number = min(rule["open"]["value"], len(made) - len(control))
+    full = [r for r in made if complete((name, r["code"]), agreed, ours)]
+    found = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {number} и контрольных {len(control)}, "
+             f"собрано {len(full)}. ")
+    live, wanted = sum(enough(r, agreed) for r in control), agreed["control_pass"]["value"]
+    if all(r in full for r in control) and live < wanted:
+        return found + (f"Контрольных отраслей с нужным числом сервисов {live}, а надо {wanted}: сбор не узнаёт живой "
+                        "рынок. Дальше: чиним способ, новые отрасли не открываем")
+    left = sum(country == name for country, *_ in empty)
+    if left:
+        return found + f"Пустых клеток: {left}. Дальше: python run.py collect"
+    if len(full) < len(made):
+        return found + ("Дальше: python run.py control, затем человек сверяет строки «сверить» в results/answers.csv. "
+                        f"Сошлось — открыть следующие: PR с новым числом open в {decide.COUNTRIES}{name}.yaml")
+    return found + "Собрано всё. Отрасли для следующего шага выбирает человек: results/industries.csv"
+
+
+def enough(row, agreed):
+    """Прошла ли отрасль фильтр по числу сервисов: по нему судим о способе на контрольных отраслях."""
+    return all(row[f["id"]] == decide.YES for f in agreed["filters"] if f["column"] == "products")
 
 
 # ---------- проверки ----------
 
-def recompute_stage2():
-    return decide.stage2(universe(), rules("2"))
-
-
 def control():
     """Правила плохие, если отсеяли отрасль, где одиночка уже зарабатывает."""
     ready()
-    results = {r["code"]: r for r in recompute_stage2()}
-    lost = 0
-    for item in rules("2")["control"]:
-        verdict = results[item["code"]]["result"] if item["code"] in results else "нет в списке"
-        lost += verdict in (decide.NO, "нет в списке")
-        print(f"{verdict:8} {item['code']} {item['name']}")
-    print("правила отсеяли живые примеры, их надо пересмотреть" if lost else "ни один живой пример не отсеян")
-    agreed = rules("3")
-    answers = current_answers(agreed)
-    known = {item["code"]: item["product"] for item in rules("2")["control"]}
-    rows = [r for r in sum(chosen(), []) if r["code"] in known]
-    full = [r for r in rows if all((r["code"], t["id"]) in answers for t in tasks(agreed))]
-    print(f"этап 3: собрано контрольных отраслей {len(full)} из {len(rows)}")
-    results = ranked(full)
-    for r in results:
-        paid = decide.counted(answers[r["code"], "products"], agreed)
-        found = "найден" if any(is_named(p["name"], known[r["code"]]) for p in paid) else "НЕ найден"
-        print(f"{r['result']:8} {r['code']} сервисов {r['products']} при пороге {r['threshold']}, "
-              f"{known[r['code']]} {found}")
-    if len(full) == len(rows):
-        print(f"прошли {sum(r['result'] == decide.YES for r in results)}, нужно {agreed['control_pass']['value']}")
+    agreed = rules()
+    ours, listed = current_cells(agreed), {(r["country"], r["code"]): r for r in universe(agreed)}
+    made = {(r["country"], r["code"]): r for r in industries(agreed, ours)}
+    for name, rule in agreed["countries"].items():
+        lost, full = 0, []
+        for item in rule["control"]:
+            key = name, item["code"]
+            verdict = decide.by_statistics(listed[key], agreed["filters"]) if key in listed else "нет в списке"
+            lost += verdict in (decide.NO, "нет в списке")
+            print(f"{verdict:8} {name} {item['code']} {item['name']}")
+            if key in listed and complete(key, agreed, ours):
+                full.append((made[key], item))
+        print("фильтры отсеяли живые примеры, их надо пересмотреть" if lost else "ни один живой пример не отсеян")
+        rows = sum(r["control"] for key, r in made.items() if key[0] == name)
+        print(f"{name}: собрано контрольных отраслей {len(full)} из {rows}")
+        for r, item in full:
+            paid = decide.counted(ours[name, r["code"], "products"]["products"], agreed)
+            found = "найден" if any(is_named(p["name"], item["product"]) for p in paid) else "НЕ найден"
+            print(f"{r['result']:8} {r['code']} сервисов {r['products']}, {item['product']} {found}")
+        if len(full) == rows:
+            print(f"с нужным числом сервисов {sum(enough(r, agreed) for r, _ in full)}, "
+                  f"надо {agreed['control_pass']['value']}")
 
 
 def check():
@@ -879,68 +983,85 @@ def check():
 
     def attempt(label, action):
         try:
-            action()
+            return action()
         except (Stop, ValueError, KeyError) as error:
             problems.append(f"{label}: {error}")
+            return None
 
-    for stage in STAGES:
-        attempt(f"этап {stage}", lambda s=stage: rules(s))
+    attempt("правила в папке", lambda: rules(here=True))
+    waits = proposed()
+    if waits:
+        print(f"ещё не действует: {', '.join(waits)}")
+    # пока в main нет новых правил, сверять записанное не с чем
+    agreed = attempt("правила в main", rules) if all(in_main(name) is not None for name in decide.RULES) else None
     if problems:
         return problems
-    same_answers = not differs("run.py")  # с новыми указаниями агентам прежние ответы считаются устаревшими
+    for path in sorted((ROOT / "data").glob("*/universe.csv")):
+        problems += check_sources(path.parent.name)
+        if agreed and not problems:
+            attempt("список отраслей", lambda name=path.parent.name: check_universe(name, agreed))
     same_math = not differs("decide.py")  # новый расчёт из PR ещё не действует, прежние итоги им не проверить
-    raw, manifest = ROOT / "data/raw", read_json(ROOT / "data/sources.json", {})
-    if (ROOT / "data/universe.csv").exists():
-        if not manifest:
-            problems.append("список есть, а сведений об источниках нет")
-        local = [n for n in manifest if (raw / n).exists()]
-        for name in local:
-            if hashlib.sha256((raw / name).read_bytes()).hexdigest() != manifest[name]["sha256"]:
-                problems.append(f"исходный файл {name} изменён")
-        if not problems and len(local) == len(SOURCES):
-            attempt("полный список", lambda: same("data/universe.csv", table(build_universe(raw, rules("2")))))
-    if same_math and (ROOT / "results/stage2.csv").exists():
-        attempt("итог этапа 2", lambda: same("results/stage2.csv", table(recompute_stage2())))
-    ledger = ROOT / "evidence/ledger.txt"
+    problems += check_evidence(same_math)
+    # с новым кодом сбора прежние ответы могут считаться устаревшими
+    if agreed and same_math and not differs("run.py") and any((ROOT / "results").glob("*.csv")):
+        attempt("таблица", lambda: [same(name, text) for name, text in table_files(agreed).items()])
+    return problems
+
+
+def check_sources(name):
+    manifest = read_json(ROOT / f"data/{name}/sources.json", {})
+    if not manifest:
+        return [f"{name}: список есть, а сведений об источниках нет"]
+    local = [(file, ROOT / "data/raw" / name / file) for file in manifest]
+    return [f"{name}: исходный файл {file} изменён" for file, path in local
+            if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() != manifest[file]["sha256"]]
+
+
+def check_universe(name, agreed):
+    """Пересчитать список по исходным файлам. Их нет в репозитории, поэтому сверка идёт там, где их загрузили."""
+    raw = ROOT / "data/raw" / name
+    if name in agreed["countries"] and all((raw / file).exists() for file in LOADERS[name].files):
+        same(f"data/{name}/universe.csv", as_csv(LOADERS[name].build(raw, agreed["countries"][name])))
+
+
+def check_evidence(same_math):
+    """Каждый ответ записан программой и следует из своих доказательств."""
+    folder = ROOT / "evidence"
+    ledger = folder / "ledger.txt"
     latest = {key: digest for digest, key in (line.split(" ", 1) for line in
               (ledger.read_text("utf8").splitlines() if ledger.exists() else []))}
-    problems += [f"ответ {key} удалён" for key in latest if not (ROOT / f"evidence/{key}.json").exists()]
-    for path in sorted((ROOT / "evidence").glob("*/*.json")):
-        key, c = f"{path.parent.name}/{path.stem}", read_json(path)
+    problems = [f"ответ {key} удалён" for key in latest if not (folder / f"{key}.json").exists()]
+    for path in sorted(folder.glob("*/*/*.json")):
+        key, c = path.relative_to(folder).with_suffix("").as_posix(), read_json(path)
         if latest.get(key) != sha(path.read_bytes()):
             problems.append(f"ответ {key} записан не программой")
         elif same_math and any(f["answer"] != decide.cell(c["collected"] if f is c else {"answer": decide.YES},
                                                           f["quote_found"], f["verifier"]) for f in proofs(c)):
             problems.append(f"ответ {key} не следует из доказательств")
-    # пока клетки заполняются, прежний итог сверить не с чем: он посчитан по меньшему числу отраслей
-    if same_math and same_answers and (ROOT / "results/stage3.csv").exists() and not unfilled()[0]:
-        attempt("итог этапа 3", lambda: [same(name, text) for name, text in stage3_files().items()])
     return problems
 
 
 def same(name, expected):
-    if (ROOT / name).read_text("utf8") != expected:
+    path = ROOT / name
+    if not path.exists() or path.read_text("utf8") != expected:
         raise Stop(f"{name} не совпадает с расчётом программы")
 
 
 def status():
     try:
-        refresh()
+        ready()
+        agreed = rules()
     except Stop as error:
         return f"Сбор и расчёт стоят: {error}"
-    if proposed():
-        return f"Сбор и расчёт стоят: {waiting(proposed())}"
-    if not (ROOT / "data/universe.csv").exists():
-        return "Этап 1. Дальше: python run.py load"
-    if not (ROOT / "results/stage2.csv").exists():
-        return "Этап 2. Дальше: python run.py stage2, затем python run.py control"
-    empty, needed = unfilled()
-    if empty:
-        return f"Этап 3. Выполнено заданий: {needed - len(empty)} из {needed}. Дальше: python run.py collect"
-    made = ROOT / "results/stage3.csv"
-    if not made.exists() or made.read_text("utf8") != stage3_files()["results/stage3.csv"]:
-        return "Этап 3. Все задания выполнены. Дальше: python run.py stage3"
-    return next_step(recompute_stage3())
+    absent = [name for name in agreed["countries"] if not (ROOT / f"data/{name}/universe.csv").exists()]
+    if absent:
+        return f"Нет списка отраслей: {', '.join(absent)}. Дальше: python run.py load"
+    try:
+        for name, text in table_files(agreed).items():
+            same(name, text)
+    except Stop as error:
+        return f"{error}. Дальше: python run.py table"
+    return next_steps(agreed)
 
 
 def main(argv):
@@ -956,7 +1077,7 @@ def main(argv):
             return bool(problems)
         elif command == "collect":
             collect(int(args[0]) if args else 1)
-        elif command in ("load", "stage2", "reasons", "stage3", "control"):
+        elif command in ("load", "table", "reasons", "control"):
             globals()[command]()
         else:
             print(__doc__)
