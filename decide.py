@@ -2,11 +2,14 @@
 
 Действует расчёт из main на GitHub: если этот файл здесь другой, сбор и расчёт стоят, пока человек не слил PR.
 """
+import collections
 import hashlib
 import re
 import urllib.parse
 
 YES, NO, UNKNOWN, DISPUTED = "yes", "no", "unknown", "disputed"
+ORDER = (YES, UNKNOWN, NO)
+ABSENT = "не собрано"  # клетку не собирали или ответ устарел; «unknown» — собирали, но не доказали
 
 
 def at_least(low, high, threshold):
@@ -32,20 +35,49 @@ def change(row):
     return row["solo_now"] / row["solo_before"] - 1
 
 
-def stage2(rows, rules):
-    """Одни и те же проверки для каждой строки. Отсеивает только доказанное «нет»."""
-    t = rules["thresholds"]
+def statistics(row):
+    """Границы чисел из официальной статистики: столбец -> (не меньше, не больше). None — граница неизвестна."""
+    delta = change(row)
+    return {"capable_firms": capable_firms(row), "change": (delta, delta)}
+
+
+def verdict(rule, value):
+    """Ответ фильтра. value — границы числа, число доказанного (граница только снизу) или ответ; None — не собрано."""
+    if "at_least" in rule:
+        return at_least(*(value if isinstance(value, tuple) else (value, None)), rule["at_least"])
+    if value is None:
+        return UNKNOWN
+    return NO if value == rule["drop"] else YES
+
+
+def by_statistics(row, filters):
+    """Что говорят об отрасли фильтры по статистике, без собранных ответов."""
+    numbers = statistics(row)
+    return overall({f["id"]: verdict(f, numbers[f["column"]]) for f in filters if f["column"] in numbers})
+
+
+def queue(rows, filters, seed):
+    """Очередь на сбор: прошедшие фильтры по статистике, затем неясные, затем не прошедшие; внутри порядок случайный."""
+    return sorted(shuffled(rows, lambda r: r["code"], seed), key=lambda r: ORDER.index(by_statistics(r, filters)))
+
+
+def table(rows, answers, filters, first=()):
+    """Все отрасли, ни одна не выпадает. answers[(страна, код)] -> {столбец: ответ или число, None — не собрано}.
+
+    first — столбцы, по которым отрасли с равным итогом стоят раньше.
+    """
     out = []
     for row in rows:
-        low, high = capable_firms(row)
-        delta = change(row)
-        checks = {
-            "enough_firms": at_least(low, high, t["min_capable_firms"]["value"]),
-            "not_shrinking": UNKNOWN if delta is None else at_least(delta, delta, t["min_change"]["value"]),
-        }
-        out.append({"code": row["code"], "title": row["title"], "capable_firms": low, "complete": high is not None,
-                    "change": None if delta is None else round(delta, 4), **checks, "result": overall(checks)})
-    return sorted(out, key=lambda r: (-r["capable_firms"], r["code"]))
+        got, numbers = answers[row["country"], row["code"]], statistics(row)
+        checks = {f["id"]: verdict(f, {**got, **numbers}[f["column"]]) for f in filters}
+        (low, high), (delta, _) = numbers["capable_firms"], numbers["change"]
+        out.append({"country": row["country"], "code": row["code"], "title": row["title"], "control": row["control"],
+                    "capable_firms": low, "complete": high is not None,
+                    "change": None if delta is None else round(delta, 4),
+                    **{column: ABSENT if value is None else value for column, value in got.items()},
+                    **checks, "result": overall(checks)})
+    return sorted(out, key=lambda r: (ORDER.index(r["result"]), *(0 if r[f] == ABSENT else -r[f] for f in first),
+                                      -r["capable_firms"], r["code"], r["country"]))
 
 
 def overall(checks):
@@ -57,14 +89,6 @@ def overall(checks):
 def shuffled(items, key, seed):
     """Случайный порядок, который нельзя подобрать под ответ: он следует из записанного в правилах слова."""
     return sorted(items, key=lambda item: hashlib.sha256(f"{seed}/{key(item)}".encode()).hexdigest())
-
-
-def shortlist(results, rules, known=()):
-    """Отрасли для этапа 3: прошедшие в случайном порядке, за ними те, где не хватило данных. known — контрольные."""
-    waiting = shuffled([r for r in results if r["result"] != NO and r["code"] not in known],
-                       lambda r: r["code"], rules["order_seed"]["value"])
-    waiting.sort(key=lambda r: r["result"] != YES)
-    return waiting[: min(rules["industries"]["value"], rules["stop_after"]["value"])]
 
 
 def cell(collected, quote_found, verdict):
@@ -110,30 +134,123 @@ def sites(product):
             for f in product["facts"].values() for page in f.get("pages", [])}
 
 
-def unclear(row):
-    """До порога не хватило сервисов, о которых страницы ничего не сказали: рынок мог быть, но его не видно."""
-    return row["result"] == UNKNOWN and row["products"] + row["unclear"] >= row["threshold"]
+# ---------- правила: что в них должно быть ----------
+
+RULES = ("rules/questions.yaml", "rules/filters.yaml")
+COUNTRIES = "rules/countries/"  # по файлу на страну, имя файла — её код
+STATISTICS, ESTIMATE, PAGE, GUESS = KINDS = (
+    "официальная статистика", "расчёт с предположением", "страница с цитатой", "порог-предположение")
+TEXT, NUMBER = (str,), (int,)
+ORIGINS = ("capable_firms", "complete", "change")
+CARD_COLUMNS = {  # столбцы карточки сервисов: вид и что это за число
+    "products": (PAGE, "разные сервисы, у которых доказаны все обязательные факты; их может быть больше"),
+    "products_at_limit": (ESTIMATE, "True — агент назвал разрешённый max: список мог быть длиннее"),
+    "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
+    "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
+OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
+SETTINGS = {
+    **{f"{name}.value": TEXT for name in ("model", "order_seed", "sources")},
+    **{f"{name}.value": NUMBER for name in ("control_pass", "human_check", "searches_per_cell")},
+    **{f"{name}.why": TEXT for name in ("model", "order_seed", "sources", "control_pass", "human_check",
+                                        "searches_per_cell")},
+    "products.id": TEXT, "products.ask": TEXT, "products.max": NUMBER, "products.searches": NUMBER,
+    "products.facts": (list,), "questions": (list,)}
+QUESTION = dict.fromkeys(("id", "ask", "yes", "no"), TEXT)
+FACT = {**QUESTION, "required": (bool,)}
+COUNTRY = {
+    "solo_receipt_classes.value": (list,), "open.value": NUMBER, "control": (list,),
+    **dict.fromkeys(("label", "classification", "client", "employer_size_label.value", "employer_size_label.why",
+                     "solo_receipt_classes.why", "open.why"), TEXT),
+    **{f"origins.{column}.{part}": TEXT for column in ORIGINS for part in ("kind", "source")}}
 
 
-def stage3(rows, answers, rules):
-    """answers[(код, задание)] -> ответ или список сервисов. Не хватает хоть одной клетки — итога нет ни для кого.
+def extras(agreed):
+    """Необязательные факты о сервисе: у каждого свой столбец с числом сервисов, где он доказан."""
+    return [f["id"] for f in agreed["products"]["facts"] if not f["required"]]
 
-    Порог у каждой отрасли свой: тот, что действовал, когда её собирали.
-    """
-    questions, extra = rules["questions"], [f["id"] for f in rules["products"]["facts"] if not f["required"]]
-    missing = [(r["code"], q) for r in rows for q in ("products", *(q["id"] for q in questions))
-               if (r["code"], q) not in answers]
-    if missing:
-        raise ValueError(f"этап не закрыт, пустых клеток: {len(missing)}, первая: {missing[0]}")
+
+def validated(found, countries):
+    """Правила одним словарём. Ошибка в них останавливает программу с названием файла и поля."""
+    asked, filters = (found.pop(name) for name in RULES)
+    need(RULES[0], asked, SETTINGS)
+    card = asked["products"]
+    for place, items, fields in ((f"{RULES[0]}, products.facts", card["facts"], FACT),
+                                 (f"{RULES[0]}, questions", asked["questions"], QUESTION)):
+        for item in items:
+            need(place, item, fields)
+    extra, questions = extras(asked), [q["id"] for q in asked["questions"]]
+    unique(f"{RULES[0]}, products.facts", "id", [f["id"] for f in card["facts"]])
+    unique(RULES[0], "id", [*OWN_COLUMNS, *extra, *questions])
+    need(RULES[1], filters, {"filters": (list,)})
+    for item in filters["filters"]:
+        need(f"{RULES[1]}, filters", item, {"id": (str,), "column": (str,), "why": (str,)})
+        place = f"{RULES[1]}, {item['id']}"
+        if ("at_least" in item) == ("drop" in item):
+            raise ValueError(f"{place}: нужно ровно одно из полей at_least и drop")
+        need(place, item, {"at_least": (int, float)} if "at_least" in item else {"drop": (str,)})
+        if item.get("drop", YES) not in (YES, NO):
+            raise ValueError(f"{place}: в поле drop может быть только yes или no")
+        fit = ("capable_firms", "change", "products", *extra) if "at_least" in item else questions
+        if item["column"] not in fit:
+            raise ValueError(f"{place}: в поле column столбец {item['column']}, а подходят только {', '.join(fit)}")
+    unique(RULES[1], "id", [*OWN_COLUMNS, *extra, *questions, *(f["id"] for f in filters["filters"])])
+    if not any(f["column"] == "products" for f in filters["filters"]):
+        raise ValueError(f"{RULES[1]}: нет фильтра по столбцу products, а по нему проверяем контрольные отрасли")
+    return {**asked, **filters, "countries": {code_of(name): country(name, value, countries)
+                                              for name, value in found.items()}}
+
+
+def code_of(name):
+    return name.removeprefix(COUNTRIES).removesuffix(".yaml")
+
+
+def country(name, agreed, countries):
+    if not re.fullmatch(COUNTRIES + r"[a-z]+\.yaml", name):
+        raise ValueError(f"{name}: программа не знает такого файла правил")
+    if code_of(name) not in countries:
+        raise ValueError(f"{name}: программа не умеет читать список отраслей страны {code_of(name)}")
+    need(name, agreed, COUNTRY)
+    for column in ORIGINS:
+        if agreed["origins"][column]["kind"] not in KINDS:
+            raise ValueError(f"{name}: в поле origins.{column}.kind может быть только: {', '.join(KINDS)}")
+    for item in agreed["control"]:
+        need(f"{name}, control", item, dict.fromkeys(("code", "name", "product", "source"), (str,)))
+    unique(f"{name}, control", "code", [item["code"] for item in agreed["control"]])
+    return agreed
+
+
+def need(place, item, fields):
+    """Обязательные поля и их вид. Пустое поле — то же, что пропущенное; yes и no без кавычек YAML читает как bool."""
+    for field, kinds in fields.items():
+        value = item
+        for part in field.split("."):
+            value = value.get(part) if isinstance(value, dict) else None
+        named = f" у {item['id']}" if isinstance(item, dict) and item.get("id") else ""
+        if value is None:
+            raise ValueError(f"{place}: нет поля {field}{named}")
+        if type(value) not in kinds:
+            raise ValueError(f"{place}: в поле {field}{named} значение не того вида: {value!r}")
+
+
+def unique(place, field, names):
+    for name, number in collections.Counter(names).items():
+        if number > 1:
+            raise ValueError(f"{place}: {field} {name} уже занято")
+
+
+def columns(agreed):
+    """Происхождение каждого столбца таблицы: вид и источник."""
     out = []
-    for r in rows:
-        paid = counted(answers[r["code"], "products"], rules)
-        got = {q["id"]: answers[r["code"], q["id"]] for q in questions}
-        stopped = [q["id"] for q in questions if q["stop_on"] is not None and got[q["id"]] == q["stop_on"]]
-        enough = YES if len(paid) >= r["threshold"] else UNKNOWN
-        out.append({"code": r["code"], "title": r["title"], "capable_firms": r["capable_firms"],
-                    "threshold": r["threshold"], "products": len(paid), "named": r["named"], "unclear": r["unclear"],
-                    **{f: sum(p["facts"][f]["answer"] == YES for p in paid) for f in extra}, **got,
-                    "stopped_by": " ".join(stopped), "result": NO if stopped else enough})
-    return sorted(out, key=lambda r: ((YES, UNKNOWN, NO).index(r["result"]), *(-r[f] for f in extra),
-                                      -r["capable_firms"], r["code"]))
+    for name, rule in agreed["countries"].items():
+        listed, own = f"{rule['classification']}, файлы: data/{name}/sources.json", f"{COUNTRIES}{name}.yaml"
+        found = {"country": (GUESS, own), "code": (STATISTICS, listed), "title": (STATISTICS, listed),
+                 "control": (GUESS, f"{own}, control"),
+                 **{column: (origin["kind"], origin["source"]) for column, origin in rule["origins"].items()},
+                 **{column: (kind, f"{RULES[0]}, products: {what}") for column, (kind, what) in CARD_COLUMNS.items()},
+                 **{f: (PAGE, f"{RULES[0]}, products.{f}: у скольких сервисов доказан") for f in extras(agreed)},
+                 **{q["id"]: (PAGE, f"{RULES[0]}, {q['id']}") for q in agreed["questions"]},
+                 **{f["id"]: (GUESS, f"{RULES[1]}, {f['id']}") for f in agreed["filters"]},
+                 "result": (GUESS, f"{RULES[1]}: все фильтры вместе")}
+        out += [{"country": name, "column": column, "kind": kind, "source": " ".join(source.split())}
+                for column, (kind, source) in found.items()]
+    return out

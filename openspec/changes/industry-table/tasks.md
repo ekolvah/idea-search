@@ -10,26 +10,26 @@
 
 ## 2. Правила и страна
 
-- [ ] 2.1 Разложить `rules/stage2.yaml` и `rules/stage3.yaml` по `rules/questions.yaml`, `rules/filters.yaml`, `rules/countries/us.yaml` (решения 2–4), числа и пояснения дословно, без `stop_after`, `too_many`, `max_unclear`; проверка: разбор новых файлов и `git show origin/main:rules/stage{2,3}.yaml` через `yaml.safe_load` даёт равные числа и равные тексты вопросов, указаний и форм ответа
-- [ ] 2.2 Читать и проверять правила при загрузке, список файлов брать из main и папки (решение 8); проверка: `test_filter_on_unknown_column_stops`, `test_country_without_loader_stops`, `test_proposed_country_file_stops_work`, `test_first_rules_in_a_pr_are_validated`, `test_broken_edit_of_existing_rules`, `test_incomplete_or_repeated_rule_stops`
-- [ ] 2.3 Ввести страну в ключ, пути, журнал и слова для агента, `data/*` перенести через `git mv` в `data/us/`, исходные файлы читать из `data/raw/us/`; проверка: `test_same_code_in_two_countries`, `test_new_country_keeps_old_answers`
-- [ ] 2.4 Коммит с отметками группы 2
+- [x] 2.1 Разложить `rules/stage2.yaml` и `rules/stage3.yaml` по `rules/questions.yaml`, `rules/filters.yaml`, `rules/countries/us.yaml` (решения 2–4), числа и пояснения дословно, без `stop_after`, `too_many`, `max_unclear`; проверка: разбор новых файлов и `git show origin/main:rules/stage{2,3}.yaml` через `yaml.safe_load` даёт равные числа и равные тексты вопросов, указаний и форм ответа
+- [x] 2.2 Читать и проверять правила при загрузке, список файлов брать из main и папки (решение 8); проверка: `test_filter_on_unknown_column_stops`, `test_country_without_loader_stops`, `test_proposed_country_file_stops_work`, `test_first_rules_in_a_pr_are_validated`, `test_broken_edit_of_existing_rules`, `test_incomplete_or_repeated_rule_stops`
+- [x] 2.3 Ввести страну в ключ, пути, журнал и слова для агента, `data/*` перенести через `git mv` в `data/us/`, исходные файлы читать из `data/raw/us/`; проверка: `test_same_code_in_two_countries`, `test_new_country_keeps_old_answers`
+- [x] 2.4 Коммит с отметками группы 2
 
 ## 3. Метка ответа и способ
 
-- [ ] 3.1 Собрать метку из перечисленных причин (решение 6); проверка: `test_changed_wording_expires_only_its_question`, `test_changed_explanation_keeps_answers`, `test_new_question_adds_only_its_cells`
-- [ ] 3.2 Ввести `METHOD_VERSION` и `METHOD_SOURCE`; хеш похож на ключ, поэтому строка несёт `# pragma: allowlist secret`; проверка: `pre-commit run detect-secrets --hook-stage manual --files run.py`, `test_method_source_is_declared`, `test_undeclared_method_edit_is_named`, `test_new_method_version_expires_answers`
-- [ ] 3.3 Коммит с отметками группы 3
+- [x] 3.1 Собрать метку из перечисленных причин (решение 6); проверка: `test_changed_wording_expires_only_its_question`, `test_changed_explanation_keeps_answers`, `test_new_question_adds_only_its_cells`
+- [x] 3.2 Ввести `METHOD_VERSION` и `METHOD_SOURCE`; хеш похож на ключ, поэтому строка несёт `# pragma: allowlist secret`; проверка: `pre-commit run detect-secrets --hook-stage manual --files run.py`, `test_method_source_is_declared`, `test_undeclared_method_edit_is_named`, `test_new_method_version_expires_answers`
+- [x] 3.3 Коммит с отметками группы 3
 
 ## 4. Таблица и очередь
 
-- [ ] 4.1 Заменить `decide.stage2` и `decide.stage3` таблицей с фильтрами (решения 4, 5); проверка: тесты карты для `Every industry has a row`, `Missing answer is visible`, `Thresholds are filters`
-- [ ] 4.2 Писать `industries.csv`, `answers.csv`, `columns.csv` командой `table` и при любом выходе из `collect` (решение 5), функцию записи CSV переименовать; проверка: `test_interrupted_collection_updates_table`, `test_column_without_origin_stops`, `test_answer_carries_proof_and_date`, `test_table_edited_by_hand`
-- [ ] 4.3 Очередь по `open` вместо `shortlist` и точек остановки (решение 7); проверка: `test_closed_industries_are_not_collected`, `test_failing_industry_opens_last`, `test_first_open_industries_match_the_probe`, `test_collected_industry_outlives_new_order`
-- [ ] 4.4 `status` и `control` по странам; проверка: `test_status_counts_by_country`, `test_failed_control_asks_to_fix_method`, `test_collected_open_industries_ask_for_human_check`, `test_complete_table_leaves_choice_to_human`
-- [ ] 4.5 Удалить три файла `results/`, `evidence/ledger.txt` и 21 старый ответ (решение 9); проверка: `git ls-files results evidence` пуст, `python run.py check` завершается с кодом 0 и печатает «ещё не действует»
-- [ ] 4.6 Поправить в `tests/test_process.py` тесты под новые имена, убрать тесты точек остановки и порога в карточке, но проверку числа `unclear` из `test_unreadable_sites_are_not_an_empty_market` оставить; проверка: `python -m pytest -q` проходит, каждый удалённый тест назван в описании PR с причиной
-- [ ] 4.7 Коммит с отметками группы 4
+- [x] 4.1 Заменить `decide.stage2` и `decide.stage3` таблицей с фильтрами (решения 4, 5); проверка: тесты карты для `Every industry has a row`, `Missing answer is visible`, `Thresholds are filters`
+- [x] 4.2 Писать `industries.csv`, `answers.csv`, `columns.csv` командой `table` и при любом выходе из `collect` (решение 5), функцию записи CSV переименовать; проверка: `test_interrupted_collection_updates_table`, `test_column_without_origin_stops`, `test_answer_carries_proof_and_date`, `test_table_edited_by_hand`
+- [x] 4.3 Очередь по `open` вместо `shortlist` и точек остановки (решение 7); проверка: `test_closed_industries_are_not_collected`, `test_failing_industry_opens_last`, `test_first_open_industries_match_the_probe`, `test_collected_industry_outlives_new_order`
+- [x] 4.4 `status` и `control` по странам; проверка: `test_status_counts_by_country`, `test_failed_control_asks_to_fix_method`, `test_collected_open_industries_ask_for_human_check`, `test_complete_table_leaves_choice_to_human`
+- [x] 4.5 Удалить три файла `results/`, `evidence/ledger.txt` и 21 старый ответ (решение 9); проверка: `git ls-files results evidence` пуст, `python run.py check` завершается с кодом 0 и печатает «ещё не действует»
+- [x] 4.6 Поправить в `tests/test_process.py` тесты под новые имена, убрать тесты точек остановки и порога в карточке, но проверку числа `unclear` из `test_unreadable_sites_are_not_an_empty_market` оставить; проверка: `python -m pytest -q` проходит, каждый удалённый тест назван в описании PR с причиной
+- [x] 4.7 Коммит с отметками группы 4
 
 ## 5. Документы
 

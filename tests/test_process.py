@@ -18,7 +18,7 @@ import run
 
 
 def shortlisted():
-    return [r["code"] for r in sum(run.chosen(), [])]
+    return [r["code"] for r in run.opened(run.rules())]
 
 
 # ---------- правила ----------
@@ -29,14 +29,14 @@ def test_rules_not_in_main_no_download(project, monkeypatch):
         run.load()
 
 
-@pytest.mark.parametrize("name, old, new", [("rules/stage2.yaml", "20000", "500"),
-                                            ("rules/stage3.yaml", "already pay for on a recurring", "already pay for on any"),
-                                            ("decide.py", "def stage2", "def  stage2"),
+@pytest.mark.parametrize("name, old, new", [("rules/filters.yaml", "20000", "500"),
+                                            ("rules/questions.yaml", "already pay for on a recurring", "already pay for on any"),
+                                            ("decide.py", "def table", "def  table"),
                                             ("run.py", "at most {limit} searches", "at most 50 searches")])
 def test_change_before_merge_stops_work(counted, monkeypatch, name, old, new):
     monkeypatch.setattr(run, "agent", lambda *a: pytest.fail("агент запущен без согласия"))
     alter(counted / name, old, new)
-    for work in (run.load, run.stage2, run.collect, run.stage3, run.control):
+    for work in (run.load, run.table, run.collect, run.control):
         with pytest.raises(run.Stop, match=name):
             work()
     assert name in run.status()
@@ -44,16 +44,16 @@ def test_change_before_merge_stops_work(counted, monkeypatch, name, old, new):
 
 
 def test_results_are_checked_by_rules_from_main(counted):
-    alter(counted / "rules/stage2.yaml", "20000", "500")
-    alter(counted / "results/stage2.csv", "no", "yes")
-    assert any("stage2.csv не совпадает" in p for p in run.check())
+    alter(counted / "rules/filters.yaml", "20000", "500")
+    alter(counted / "results/industries.csv", ",no,", ",yes,")
+    assert any("industries.csv не совпадает" in p for p in run.check())
 
 
 def test_merged_threshold_makes_result_stale(counted):
-    alter(counted / "rules/stage2.yaml", "20000", "500")
+    alter(counted / "rules/filters.yaml", "20000", "500")
     merge(counted)
-    assert any("stage2.csv не совпадает" in p for p in run.check())
-    run.stage2()
+    assert any("industries.csv не совпадает" in p for p in run.check())
+    run.table()
     assert run.check() == []
 
 
@@ -75,10 +75,10 @@ def test_only_main_on_github_counts(tmp_path, monkeypatch):
     git("push", "-q", "origin", "main")
     run.ready()
     git("checkout", "-q", "-b", "proposal")
-    alter(work / "rules/stage2.yaml", "20000", "500")
+    alter(work / "rules/filters.yaml", "20000", "500")
     git("commit", "-q", "-a", "-m", "другой порог")
     git("update-ref", "refs/remotes/origin/main", "HEAD")
-    with pytest.raises(run.Stop, match="rules/stage2.yaml не как в main"):
+    with pytest.raises(run.Stop, match="rules/filters.yaml не как в main"):
         run.ready()
     git("push", "-q", "origin", "proposal:main")
     run.ready()
@@ -90,31 +90,32 @@ def test_only_main_on_github_counts(tmp_path, monkeypatch):
 # ---------- полный список и отсев ----------
 
 def test_universe_is_every_most_detailed_row(counted):
-    assert [r["code"] for r in run.universe()] == ["238", "56172", "56173", "611", "711"]
-    assert "111,Farms" in (counted / "data/not_covered.csv").read_text("utf8")
+    assert [r["code"] for r in run.universe(run.rules())] == ["238", "56172", "56173", "611", "711"]
+    assert "111,Farms" in (counted / "data/us/not_covered.csv").read_text("utf8")
 
 
 def test_only_proven_no_drops(counted):
-    results = {r["code"]: r["result"] for r in run.recompute_stage2()}
+    agreed = run.rules()
+    results = {r["code"]: decide.by_statistics(r, agreed["filters"]) for r in run.universe(agreed)}
     assert results == {"238": "no", "56172": "yes", "56173": "yes", "611": "no", "711": "unknown"}
 
 
 def test_missing_row(counted):
-    path = counted / "data/universe.csv"
+    path = counted / "data/us/universe.csv"
     path.write_text("\n".join(row for row in path.read_text("utf8").split("\n") if not row.startswith("238,")), "utf8",
                     newline="\n")
     assert any("universe.csv" in p for p in run.check())
 
 
 def test_raw_file_changed(counted):
-    with (counted / "data/raw/employers.txt").open("a") as out:
+    with (counted / "data/raw/us/employers.txt").open("a") as out:
         out.write("00,711,33,90000,05: <20\n")
     assert any("employers.txt изменён" in p for p in run.check())
 
 
 def test_result_edited_by_hand(counted):
-    alter(counted / "results/stage2.csv", "no", "yes")
-    assert any("stage2.csv не совпадает" in p for p in run.check())
+    alter(counted / "results/industries.csv", ",no,", ",yes,")
+    assert any("industries.csv не совпадает" in p for p in run.check())
 
 
 # ---------- ответы агентов ----------
@@ -159,47 +160,49 @@ def test_disagreement_is_disputed_and_does_not_drop(counted, questions_first, mo
 
 
 def test_answer_edited_by_hand(answered):
-    path = next((answered / "evidence").glob("*/*.json"))
+    path = next((answered / "evidence").glob("*/*/*.json"))
     alter(path, '"answer": "yes"', '"answer": "no"')
     assert any("записан не программой" in p for p in run.check())
 
 
 def test_unwelcome_answer_deleted_to_ask_again(answered):
-    next((answered / "evidence").glob("*/*.json")).unlink()
+    next((answered / "evidence").glob("*/*/*.json")).unlink()
     assert any("удалён" in p for p in run.check())
 
 
-def test_gaps_keep_stage_open(answered):
-    with pytest.raises(ValueError, match="пустых клеток"):
-        run.stage3()
-
-
 def test_changed_question_makes_answers_stale(answered):
-    assert len(run.current_answers(run.rules("3"))) == 1
-    alter(answered / "rules/stage3.yaml", "already pay for on a recurring", "already pay for on any")
+    assert len(run.current_cells(run.rules())) == 1
+    alter(answered / "rules/questions.yaml", "already pay for on a recurring", "already pay for on any")
     merge(answered)
-    assert run.current_answers(run.rules("3")) == {}
+    assert run.current_cells(run.rules()) == {}
 
 
 @pytest.mark.parametrize("old, new", [("value: claude-sonnet-5-6", "value: opus"), ("searches: 20", "searches: 9"),
                                       ("sourceforge.net/software", "example.com")])
 def test_changed_model_or_limit_makes_answers_stale(answered, old, new):
-    alter(answered / "rules/stage3.yaml", old, new)
+    alter(answered / "rules/questions.yaml", old, new)
     merge(answered)
-    assert run.current_answers(run.rules("3")) == {}
+    assert run.current_cells(run.rules()) == {}
 
 
-@pytest.mark.parametrize("name", ["COLLECT", "LIST", "VERIFY", "METHOD", "PAGE_CHARS", "MENU_CHARS", "PAGE_BYTES",
-                                  "SHORT_PAGE", "QUOTE_WORDS", "ANSWER", "VERDICT"])
+@pytest.mark.parametrize("name", ["LIST", "VERIFY", "METHOD_VERSION", "PAGE_CHARS", "MENU_CHARS", "PAGE_BYTES",
+                                  "SHORT_PAGE", "QUOTE_WORDS", "VERDICT"])
 def test_changed_instructions_make_answers_stale(answered, monkeypatch, name):
     old = getattr(run, name)
     monkeypatch.setattr(run, name, {**old, "title": "new"} if isinstance(old, dict) else old * 2)
-    assert run.current_answers(run.rules("3")) == {}
+    assert run.current_cells(run.rules()) == {}
+
+
+@pytest.mark.parametrize("name", ["COLLECT", "ANSWER"])
+def test_instructions_for_questions_do_not_touch_cards(answered, monkeypatch, name):
+    run.collect(100)
+    monkeypatch.setattr(run, name, {"title": "new"} if name == "ANSWER" else "new")
+    assert {question for *_, question in run.current_cells(run.rules())} == {"products"}
 
 
 def test_changed_industry_name_makes_answers_stale(answered):
-    alter(answered / "data/universe.csv", "Arts", "Arts and crafts")
-    assert run.current_answers(run.rules("3")) == {}
+    alter(answered / "data/us/universe.csv", "Cleaning", "Cleaning and laundry")
+    assert run.current_cells(run.rules()) == {}
 
 
 @pytest.mark.parametrize("old, new", [
@@ -207,18 +210,17 @@ def test_changed_industry_name_makes_answers_stale(answered):
     ('get("structured_output")', 'get("structured_output", {})'),
     ("page[:PAGE_CHARS]", "page"), ("urlopen(request, timeout=30)", "urlopen(request, timeout=31)")])
 def test_changed_step_changes_method(tmp_path, old, new):
-    """Способ чтения и сверки входит в метку сам: число вручную увеличивать не надо."""
+    """Правку способа чтения и сверки видно: без решения о версии в том же PR тесты не пройдут."""
     shutil.copy(HOME / "run.py", tmp_path / "changed.py")
     alter(tmp_path / "changed.py", old, new)
     spec = importlib.util.spec_from_file_location("changed", tmp_path / "changed.py")
     changed = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(changed)
-    assert changed.METHOD != run.METHOD
+    assert changed.method_source() != run.method_source()
 
 
 def test_new_instructions_in_pr_are_not_a_violation(answered, monkeypatch):
     run.collect(100)
-    run.stage3()
     alter(answered / "run.py", "at most {limit} searches", "at most {limit} web searches")
     monkeypatch.setattr(run, "COLLECT", "другие указания")
     assert run.check() == []
@@ -234,9 +236,8 @@ def test_checked_program_is_the_running_one(monkeypatch, tmp_path):
 
 def test_full_run_is_recomputed(answered):
     run.collect(100)
-    run.stage3()
     assert run.check() == []
-    alter(answered / "results/stage3.csv", "vendor_needs_approval", "nothing")
+    alter(answered / "results/industries.csv", "vendor_needs_approval", "nothing")
     assert run.check()
 
 
@@ -301,12 +302,12 @@ def test_reasons_counts_only_current_answers(counted, questions_first, monkeypat
     assert run.failures()[0]["spent"] == [trace()]
     capsys.readouterr()
     run.reasons()
-    first, *others = [q["id"] for q in run.rules("3")["questions"]]
+    first, *others = [q["id"] for q in run.rules()["questions"]]
     assert capsys.readouterr().out.splitlines() == [
-        "карточек: 0, сервисов в них: 0", *(f"products.{f['id']}: 0" for f in run.rules("3")["products"]["facts"]),
+        "карточек: 0, сервисов в них: 0", *(f"products.{f['id']}: 0" for f in run.rules()["products"]["facts"]),
         f"{first}: 2", "    2 disputed — ответы разошлись", *(f"{q}: 0" for q in others),
         "цена: $2.00 и ещё $0.50 на сбои; поисков больше предела в клетках: 0; сбоев за всё время: 1"]
-    monkeypatch.setattr(run, "METHOD", "другой способ")
+    monkeypatch.setattr(run, "METHOD_VERSION", run.METHOD_VERSION + 1)
     run.reasons()
     assert f"{first}: 0" in capsys.readouterr().out
 
@@ -322,7 +323,7 @@ def test_verifier_sees_only_the_start_of_a_long_page(counted, questions_first, m
     monkeypatch.setattr(run, "page_text", lambda url: "a" * run.PAGE_CHARS + "КОНЕЦ")
     run.collect(1)
     assert "КОНЕЦ" not in prompts[1]
-    question = run.rules("3")["questions"][0]
+    question = run.rules()["questions"][0]
     assert all(question[key] in prompt for key in ("ask", "yes", "no") for prompt in prompts)
 
 
@@ -417,8 +418,9 @@ def test_menu_proves_only_no(project, monkeypatch, answer, proved):
     monkeypatch.setattr(run, "page_text", lambda url: "Alpha for lawn care" + run.MENU + links)
     monkeypatch.setattr(run, "agent", lambda prompt, *a: prompts.append(prompt) or (
         {"answer": answer, "quote": links.replace("\n", " ")}, trace()))
-    question = run.about(run.rules("3")["products"]["facts"][0], "Alpha")
-    page, verdict = run.verify("https://example.com/a", {"code": "1", "title": "Lawn"}, question, "m")
+    question = run.about(run.rules()["products"]["facts"][0], "Alpha")
+    page, verdict = run.verify("https://example.com/a",
+                                {"label": "US", "classification": "NAICS", "code": "1", "title": "Lawn"}, question, "m")
     assert links in prompts[0]
     assert (verdict, page.get("problem")) == ((answer, None) if proved else (None, run.NO_QUOTE))
 
@@ -429,16 +431,12 @@ def test_name_in_the_menu_is_not_a_page_about_the_product(monkeypatch):
     assert (page["problem"], verdict) == (run.NOT_NAMED, None)
 
 
-# ---------- карточка сервисов, порог и порядок ----------
+# ---------- карточка сервисов, фильтры и порядок ----------
 
-def stage3(products, approval="unknown", threshold=5):
-    """Итог по отраслям с такими карточками. Правила настоящие."""
-    rows = [{"code": str(i), "title": "t", "capable_firms": i, "threshold": threshold, "named": 0, "unclear": 0}
-            for i in range(len(products))]
-    answers = {(str(i), "products"): p for i, p in enumerate(products)}
-    answers |= {(str(i), q): approval if q == "vendor_needs_approval" else "yes" for i in range(len(products))
-                for q in ("vendor_needs_approval", "vendor_handles_health_data")}
-    return decide.stage3(rows, answers, run.yaml.safe_load((HOME / "rules/stage3.yaml").read_text("utf8")))
+def passed(name, value):
+    """Ответ настоящего фильтра с таким именем."""
+    rule, = (f for f in run.rules(here=True)["filters"] if f["id"] == name)
+    return decide.verdict(rule, value)
 
 
 @pytest.mark.parametrize("products, result", [
@@ -451,7 +449,7 @@ def stage3(products, approval="unknown", threshold=5):
     ([], "unknown"),
 ])
 def test_threshold_counts_proven_products(products, result):
-    assert stage3([products])[0]["result"] == result
+    assert passed("enough_products", len(decide.counted(products, run.rules(here=True)))) == result
 
 
 @pytest.mark.parametrize("one, two, number", [
@@ -459,60 +457,62 @@ def test_threshold_counts_proven_products(products, result):
     ("Jobber Core", "Jobber Grow", 1), ("Pool Office", "Pool Brain", 2), ("Rent", "Rentman", 2)])
 def test_one_product_under_two_names(one, two, number):
     """Общий сайт склеивает тарифы, только если он сайт самого продавца, а не каталог."""
-    agreed = run.yaml.safe_load((HOME / "rules/stage3.yaml").read_text("utf8"))
+    agreed = run.rules(here=True)
     site = "getjobber.com" if "Jobber" in one else "sourceforge.net"
     assert len(decide.counted([product(one, site), product(two, site)], agreed)) == number
 
 
 def test_www_is_the_same_site():
-    agreed = run.yaml.safe_load((HOME / "rules/stage3.yaml").read_text("utf8"))
+    agreed = run.rules(here=True)
     assert len(decide.counted([product("Jobber Core", "www.getjobber.com"), product("Jobber Grow", "getjobber.com")],
                               agreed)) == 1
 
 
 def test_plans_named_before_the_product_itself_are_one_product():
-    agreed = run.yaml.safe_load((HOME / "rules/stage3.yaml").read_text("utf8"))
+    agreed = run.rules(here=True)
     names = ("Alpha Core", "Alpha Grow", "Alpha")
     assert len(decide.counted([product(n, f"{n[-4:].strip().lower()}.com") for n in names], agreed)) == 1
 
 
 def test_plans_do_not_make_an_industry_unclear():
     """Без цены остались два тарифа Beta и тариф засчитанного Alpha Pro: неясный сервис один."""
-    agreed = run.yaml.safe_load((HOME / "rules/stage3.yaml").read_text("utf8"))
+    agreed = run.rules(here=True)
     dim = [product(n, price="unknown") for n in ("Beta", "Beta Plus", "Alpha")]
     assert run.unclear_number([product("Alpha Pro"), *dim], agreed) == 1
 
 
-def test_threshold_is_the_one_the_industry_was_collected_with():
-    assert [stage3([[product(n) for n in NAMES[:4]]], threshold=t)[0]["result"] for t in (4, 5)] == ["yes", "unknown"]
-
-
 @pytest.mark.parametrize("approval, result", [("yes", "no"), ("no", "yes"), ("unknown", "yes"), ("disputed", "yes")])
 def test_only_proven_approval_stops(approval, result):
-    """Данные о здоровье у этих отраслей доказаны, но не отсеивают: медицину рассматриваем."""
-    assert stage3([[product(n) for n in NAMES]], approval)[0]["result"] == result
+    """Данные о здоровье не отсеивают: медицину рассматриваем."""
+    assert passed("approval_not_needed", approval) == result
+    assert "vendor_handles_health_data" not in {f["column"] for f in run.rules(here=True)["filters"]}
+
+
+def listed(code, firms=30000, complete=True):
+    """Строка списка отраслей, где с 2022 года ничего не менялось."""
+    return {"country": "us", "code": str(code), "title": "t", "control": False, "solo_now": 1, "solo_before": 1,
+            "solo_low": firms, "solo_complete": complete, "employer_low": 0, "employer_complete": True}
 
 
 def test_small_teams_come_first_and_uncounted_products_do_not_help():
+    agreed = run.rules(here=True)
     plain, small = [product(n) for n in NAMES], [product(n, small_team="yes") for n in NAMES]
     fake = [*plain, product("Zeta", price="unknown", small_team="yes")]
     angry = [product(n, complaint="yes") for n in NAMES]
-    assert [r["code"] for r in stage3([small, plain, fake, angry])] == ["0", "3", "2", "1"]
+    rows = [listed(i, 30000 + i) for i in range(4)]
+    ours = {("us", str(i), "products"): {"products": card} for i, card in enumerate((small, plain, fake, angry))}
+    answers = {("us", r["code"]): {**run.answers(r, ours, agreed), "vendor_needs_approval": "no"} for r in rows}
+    made = decide.table(rows, answers, agreed["filters"], decide.extras(agreed))
+    assert [(r["code"], r["result"]) for r in made] == [("0", "yes"), ("3", "yes"), ("2", "yes"), ("1", "yes")]
 
 
 def test_order_is_random_but_repeatable():
-    rules = {"order_seed": {"value": "a"}, "industries": {"value": 50}, "stop_after": {"value": 60}}
-    rows = [{"code": str(i), "result": ["yes", "yes", "unknown", "no"][i % 4]} for i in range(60)]
-    order = decide.shortlist(rows, rules)
-    assert order == decide.shortlist(rows[::-1], rules)
-    assert [r["result"] for r in order] == ["yes"] * 30 + ["unknown"] * 15
+    filters = run.rules(here=True)["filters"]
+    rows = [listed(i, *[(30000, True), (30000, True), (0, False), (0, True)][i % 4]) for i in range(60)]
+    order = decide.queue(rows, filters, "a")
+    assert order == decide.queue(rows[::-1], filters, "a") != decide.queue(rows, filters, "b")
+    assert [decide.by_statistics(r, filters) for r in order] == ["yes"] * 30 + ["unknown"] * 15 + ["no"] * 15
     assert [int(r["code"]) for r in order[:30]] != sorted(int(r["code"]) for r in order[:30])
-    assert order != decide.shortlist(rows, {**rules, "order_seed": {"value": "b"}})
-    three = decide.shortlist(rows, {**rules, "industries": {"value": 3}})
-    assert three == order[:3]  # проба — начало той же очереди
-    assert decide.shortlist(rows, {**rules, "stop_after": {"value": 7}}) == order[:7]
-    known = {order[0]["code"], order[2]["code"]}  # контрольных в очереди нет, их места заняли следующие
-    assert decide.shortlist(rows, {**rules, "industries": {"value": 3}}, known) == [order[1], *order[3:5]]
 
 
 def card(monkeypatch, page, quote=QUOTE, names=("Alpha",)):
@@ -526,7 +526,7 @@ def card(monkeypatch, page, quote=QUOTE, names=("Alpha",)):
 def test_every_fact_has_its_own_proof(counted, monkeypatch):
     facts = card(monkeypatch, QUOTE + " Alpha")
     assert {f: (p["answer"], p["pages"][0]["quote"]) for f, p in facts.items()} == {
-        f["id"]: ("yes", QUOTE) for f in run.rules("3")["products"]["facts"]}
+        f["id"]: ("yes", QUOTE) for f in run.rules()["products"]["facts"]}
 
 
 @pytest.mark.parametrize("name", ["Beta", "", " - "])
@@ -606,77 +606,28 @@ def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsy
 
 
 def test_facts_for_human_check(counted, monkeypatch):
-    alter(counted / "rules/stage3.yaml", "human_check:\n  value: 40", "human_check:\n  value: 7")
+    alter(counted / "rules/questions.yaml", "human_check:\n  value: 40", "human_check:\n  value: 7")
     finished(counted, monkeypatch)
     facts = facts_file(counted)
     marked = [f for f in facts if f["check"] == "сверить"]
-    assert len(facts) == 3 * (5 * 4 + 2) and len(marked) == 7 and len({f["code"] for f in facts}) == 3
+    assert len(facts) == 5 * (5 * 4 + 2) and len(marked) == 7 and len({f["code"] for f in facts}) == 5
     assert {f["fact"] for f in marked} <= {"customers", "price"}  # остальное на порог не влияет
     assert {(f["quote"], f["url"]) for f in facts} == {(QUOTE, "https://example.com/a")}
-    alter(counted / "results/stage3_facts.csv", "сверить", "")
-    assert any("stage3_facts.csv не совпадает" in p for p in run.check())
+    alter(counted / "results/answers.csv", "сверить", "")
+    assert any("answers.csv не совпадает" in p for p in run.check())
 
 
 def test_every_proven_stop_is_for_the_human(counted, monkeypatch):
-    alter(counted / "rules/stage3.yaml", "human_check:\n  value: 40", "human_check:\n  value: 0")
-    finished(counted, monkeypatch, stop='"yes"')
+    alter(counted / "rules/questions.yaml", "human_check:\n  value: 40", "human_check:\n  value: 0")
+    finished(counted, monkeypatch, drop="yes")
     marked = [(f["fact"], f["quote"]) for f in facts_file(counted) if f["check"] == "сверить"]
-    assert marked == [("vendor_needs_approval", QUOTE)] * 3
-    assert "Контрольных отраслей прошло 0, нужно 2" in run.status()
+    assert marked == [("vendor_needs_approval", QUOTE)] * 5
 
 
-def test_new_threshold_does_not_touch_collected_industries(counted, monkeypatch):
-    finished(counted, monkeypatch, NAMES[:4], control=0)
-    alter(counted / "rules/stage3.yaml", "min_products:\n  value: 5", "min_products:\n  value: 4")
-    merge(counted)
-    run.stage3()
-    assert "прошли 0 из 1" in run.status()
-
-
-def test_collected_industry_does_not_vanish_silently(counted, monkeypatch):
-    two_ordinary(counted)
-    finished(counted, monkeypatch, control=1)
-    alter(counted / "rules/stage3.yaml", "industries:\n  value: 3", "industries:\n  value: 1")
-    merge(counted)
-    run.stage3()
-    assert "выпали из отбора после смены правил: 711." in run.status()
-
-
-def two_ordinary(project):
-    """56172 больше не контрольная: в очереди теперь она и 711."""
-    alter(project / "rules/stage2.yaml", '"56172"', '"99999"')
-    merge(project)
-    run.stage2()
-
-
-def test_after_the_probe_human_opens_the_rest(counted, monkeypatch):
-    two_ordinary(counted)
-    alter(counted / "rules/stage3.yaml", "too_many:\n  value: 16", "too_many:\n  value: 2")
-    alter(counted / "rules/stage3.yaml", "industries:\n  value: 3", "industries:\n  value: 1")
-    finished(counted, monkeypatch, control=1)
-    assert "прошли 1 из 1. Это проба" in run.status()
-    alter(counted / "rules/stage3.yaml", "industries:\n  value: 1", "industries:\n  value: 20")
-    merge(counted)
-    assert run.check() == []  # прежний итог не нарушение: его ждёт пересчёт
-    run.collect(100)
-    assert "python run.py stage3" in run.status()
-    run.stage3()
-    assert run.check() == [] and "прошли 2 из 2. Прошли почти все" in run.status()
-
-
-def test_stop_point(counted, monkeypatch):
-    alter(counted / "rules/stage3.yaml", "industries:\n  value: 3", "industries:\n  value: 20")
-    finished(counted, monkeypatch, NAMES[:4], control=0)
-    assert "прошли 0 из 1. Точка остановки" in run.status()
-
-
-@pytest.mark.parametrize("fact, why, allowed, dim", [
-    ("price", None, 0, True), ("price", None, 1, False), ("customers", run.CLOSED, 0, True),
-    ("customers", None, 0, False)])
-def test_unreadable_sites_are_not_an_empty_market(counted, monkeypatch, fact, why, allowed, dim):
-    """Пятый сервис назван, но цены не видно или сайт закрыт: сбор не прекращаем, если таких отраслей много."""
-    alter(counted / "rules/stage3.yaml", "industries:\n  value: 3", "industries:\n  value: 20")
-    alter(counted / "rules/stage3.yaml", "max_unclear:\n  value: 5", f"max_unclear:\n  value: {allowed}")
+@pytest.mark.parametrize("fact, why, unclear", [("price", None, "1"), ("customers", run.CLOSED, "1"),
+                                                ("customers", None, "0")])
+def test_unreadable_sites_are_not_an_empty_market(counted, monkeypatch, fact, why, unclear):
+    """Пятый сервис назван, но цены не видно или сайт закрыт: в таблице он неясный, а не отсутствующий."""
     good = run.verify
 
     def verify(url, row, question, model):
@@ -685,31 +636,19 @@ def test_unreadable_sites_are_not_an_empty_market(counted, monkeypatch, fact, wh
         return good(url, row, question, model)
     monkeypatch.setattr(run, "verify", verify)
     finished(counted, monkeypatch, control=0)
-    row = next(run.csv.DictReader((counted / "results/stage3.csv").open(encoding="utf8")))
-    assert (row["products"], row["named"], row["unclear"]) == ("4", "5", str(int(fact == "price" or bool(why))))
-    assert ("Неясных отраслей 1" if dim else "Точка остановки") in run.status()
+    rows = list(run.csv.DictReader((counted / "results/industries.csv").open(encoding="utf8")))
+    assert {(r["products"], r["named"], r["unclear"]) for r in rows} == {("4", "5", unclear)}
 
 
-def test_missed_live_market_stops_the_probe(counted, monkeypatch, capsys):
-    finished(counted, monkeypatch, NAMES[:4], control=1)
-    assert "Контрольных отраслей прошло 0, нужно 1" in run.status()
-    run.control()
-    assert "прошли 0, нужно 1" in capsys.readouterr().out
-
-
-def test_control_industries_are_collected_but_not_ranked(counted, monkeypatch, capsys):
-    """Контрольные отрасли показывают, что сбор узнаёт живой рынок. Кандидатами они от этого не становятся."""
-    alter(counted / "rules/stage3.yaml", "industries:\n  value: 3", "industries:\n  value: 1")
-    alter(counted / "rules/stage2.yaml", "product: EarthaPro", "product: Alpha")
+def test_control_shows_whether_known_products_were_found(counted, monkeypatch, capsys):
+    """Контрольные отрасли показывают, что сбор узнаёт живой рынок."""
+    alter(counted / "rules/countries/us.yaml", "product: EarthaPro", "product: Alpha")
     finished(counted, monkeypatch)
-    ours, extra = run.chosen()
-    assert len(ours) == 1 and {r["code"] for r in ours + extra} >= {"56172", "56173"}
-    assert (counted / "results/stage3.csv").read_text("utf8").count("\n") == 2
     capsys.readouterr()
     run.control()
     out = capsys.readouterr().out
-    assert "собрано контрольных отраслей 2 из 2" in out
-    assert "56173 сервисов 5 при пороге 5, Alpha найден" in out and "ZenMaid НЕ найден" in out
+    assert "собрано контрольных отраслей 3 из 3" in out and "с нужным числом сервисов 3, надо 2" in out
+    assert "56173 сервисов 5, Alpha найден" in out and "ZenMaid НЕ найден" in out
 
 
 @pytest.mark.parametrize("reply, good", [
@@ -718,7 +657,7 @@ def test_control_industries_are_collected_but_not_ranked(counted, monkeypatch, c
     ({"products": [{"name": "A", "customers": ["u"], "price": [], "small_team": [], "complaint": []}]}, True),
     ({"products": [{"name": "A", "customers": [], "price": [], "small_team": [], "complaint": []}] * 16}, False)])
 def test_card_form(reply, good):
-    task = run.yaml.safe_load((HOME / "rules/stage3.yaml").read_text("utf8"))["products"]
+    task = run.rules(here=True)["products"]
     assert run.fits(reply, run.products_schema(task)) is good
 
 
@@ -860,13 +799,13 @@ def test_failure_leaves_cell_empty_and_goes_on(counted, monkeypatch):
     monkeypatch.setattr(run, "agent", agent)
     run.collect(2)
     first, second = shortlisted()[:2]
-    assert [code for code, _ in run.cells()] == [second]
+    assert [code for _, code, _ in run.cells()] == [second]
     assert [(f["code"], f["problem"]) for f in run.failures()] == [(first, "завис")]
     assert run.check() == []
     run.collect(1)
-    assert first not in [code for code, _ in run.cells()]  # сбойная клетка ждёт в конце очереди
+    assert first not in [code for _, code, _ in run.cells()]  # сбойная клетка ждёт в конце очереди
     run.collect(100)
-    assert len(run.current_answers(run.rules("3"))) == 3 * len(run.tasks(run.rules("3")))
+    assert len(run.current_cells(run.rules())) == len(shortlisted()) * len(run.tasks(run.rules()))
 
 
 def test_failures_one_cell_at_a_time_stop_too(counted, monkeypatch):
@@ -887,7 +826,7 @@ def test_success_resets_the_row_of_failures(counted, monkeypatch, capsys):
             raise run.AgentFailed("сеть")
         return good(*args)
     monkeypatch.setattr(run, "agent", agent)
-    total = 3 * len(run.tasks(run.rules("3")))
+    total = len(shortlisted()) * len(run.tasks(run.rules()))
     run.collect(6)
     assert (len(run.failures()), len(run.cells())) == (4, 2)
     assert f"осталось клеток: {total - 2}" in capsys.readouterr().out
@@ -895,11 +834,11 @@ def test_success_resets_the_row_of_failures(counted, monkeypatch, capsys):
 
 def test_failed_cell_does_not_push_back_the_whole_industry(counted, monkeypatch):
     first = shortlisted()[0]
-    questions = [q["id"] for q in run.tasks(run.rules("3"))]
-    run.append("evidence/failures.jsonl", json.dumps({"code": first, "question": questions[0]}))
+    questions = [q["id"] for q in run.tasks(run.rules())]
+    run.append("evidence/failures.jsonl", json.dumps({"country": "us", "code": first, "question": questions[0]}))
     monkeypatch.setattr(run, "agent", fake_agent("unknown"))
-    run.collect(3)
-    assert (first, questions[1]) in run.cells() and (first, questions[0]) not in run.cells()
+    run.collect(5)  # четыре другие карточки и первый вопрос этой же отрасли
+    assert ("us", first, questions[1]) in run.cells() and ("us", first, questions[0]) not in run.cells()
 
 
 def test_failures_in_a_row_stop_the_run(counted, monkeypatch):

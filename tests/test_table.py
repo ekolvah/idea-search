@@ -30,7 +30,7 @@ def collected():
 
 
 def empty_cells():
-    return run.unfilled()[0]
+    return run.unfilled(run.rules())
 
 
 def open_only(project, number):
@@ -66,9 +66,10 @@ def test_same_code_in_two_countries(answered, monkeypatch):
     assert run.main(["load"]) == 0
     rows = table(answered)
     assert (rows["us", code]["products"], rows["ca", code]["products"]) == ("1", EMPTY)
-    (ours, theirs) = [r for r in run.universe(run.rules()) if r["code"] == code]
+    canada, us = [r for r in run.universe(run.rules()) if r["code"] == code]
     card = run.rules()["products"]
-    assert run.products_text(theirs, card).startswith("US industry") and "Canada industry" in run.products_text(ours, card)
+    assert run.products_text(us, card).startswith("US industry")
+    assert run.products_text(canada, card).startswith("Canada industry")
 
 
 # ---------- пустые клетки ----------

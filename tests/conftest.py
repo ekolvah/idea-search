@@ -33,8 +33,8 @@ def project(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "in_main", lambda name: (tmp_path / "main" / name).read_bytes()
                         if (tmp_path / "main" / name).exists() else None)
     monkeypatch.setattr(run, "main_names", lambda: sorted(
-        p.relative_to(tmp_path / "main").as_posix() for p in (tmp_path / "main/rules").rglob("*.yaml")), raising=False)
-    raw = tmp_path / "data/raw"
+        p.relative_to(tmp_path / "main").as_posix() for p in (tmp_path / "main/rules").rglob("*.yaml")))
+    raw = tmp_path / "data/raw/us"
     raw.mkdir(parents=True)
     book = openpyxl.Workbook()
     for line in [(None, "Code", "Title"), (None, 561, "ServicesT"), (None, 5617, "Building servicesT"),
@@ -53,7 +53,9 @@ def project(tmp_path, monkeypatch):
 
 def merge(project):
     """Человек нажал Merge: правила и программа из папки попали в main."""
-    shutil.copytree(project / "rules", project / "main/rules", dirs_exist_ok=True)
+    (project / "main").mkdir(exist_ok=True)
+    shutil.rmtree(project / "main/rules", ignore_errors=True)
+    shutil.copytree(project / "rules", project / "main/rules")
     for name in ("decide.py", "run.py"):
         shutil.copy(project / name, project / "main")
 
@@ -62,7 +64,7 @@ def merge(project):
 def counted(project):
     merge(project)
     run.load()
-    run.stage2()
+    run.table()
     assert run.check() == []
     return project
 
@@ -83,7 +85,7 @@ def fake_agent(answer="yes", verdict="yes", names=("Alpha",), **seen):
             return {"answer": verdict, "quote": QUOTE}, trace(searches=())
         if "products" not in schema["properties"]:
             return {"answer": answer, "urls": ["https://example.com/a"]}, trace(**seen)
-        facts = [f["id"] for f in run.rules("3")["products"]["facts"]]
+        facts = [f["id"] for f in run.rules()["products"]["facts"]]
         found = [] if answer == "unknown" else names
         return {"products": [{"name": n, **{f: ["https://example.com/a"] for f in facts}} for n in found]}, trace(**seen)
     return agent
@@ -117,17 +119,16 @@ def product(name, site="example.com", **answers):
     return {"name": name, "facts": {f: {"answer": a, "pages": [{"url": f"https://{site}/{f}"}]} for f, a in facts.items()}}
 
 
-def finished(project, monkeypatch, names=NAMES, control=2, stop="null"):
+def finished(project, monkeypatch, names=NAMES, control=2, drop="no"):
     """Собрано всё, что открыто правилами. Контрольных отраслей в выдуманном списке две."""
     monkeypatch.setattr(run, "agent", fake_agent("yes", "yes", names))
     monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
-    alter(project / "rules/stage3.yaml", 'stop_on: "yes"', f"stop_on: {stop}")
-    alter(project / "rules/stage3.yaml", "control_pass:\n  value: 3", f"control_pass:\n  value: {control}")
+    alter(project / "rules/filters.yaml", 'drop: "yes"', f'drop: "{drop}"')
+    alter(project / "rules/questions.yaml", "control_pass:\n  value: 3", f"control_pass:\n  value: {control}")
     merge(project)
     run.collect(100)
-    run.stage3()
     assert run.check() == []
 
 
 def facts_file(project):
-    return list(run.csv.DictReader((project / "results/stage3_facts.csv").open(encoding="utf8")))
+    return list(run.csv.DictReader((project / "results/answers.csv").open(encoding="utf8")))
