@@ -1,2 +1,3 @@
 pr,change,task_id,start,merged_at,hours,agent_hours,lines,plan_rounds,code_rounds,cost_usd,api_requests,failed,denied,compactions,gap
 7,industry-table,issue-6,2026-12-25T06:14:20Z,2026-12-25T07:30:58Z,1.28,0.86,13222,2,2,30.5170,204,5,1,14,
+22,country-sources,issue-10,2026-12-25T09:01:34Z,2026-12-25T16:46:04Z,7.74,0.70,929,3,1,32.8214,242,4,6,14,
