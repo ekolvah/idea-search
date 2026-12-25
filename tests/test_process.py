@@ -177,8 +177,7 @@ def test_changed_question_makes_answers_stale(answered):
     assert run.current_cells(run.rules()) == {}
 
 
-@pytest.mark.parametrize("old, new", [("value: claude-sonnet-5-6", "value: opus"), ("searches: 20", "searches: 9"),
-                                      ("sourceforge.net/software", "example.com")])
+@pytest.mark.parametrize("old, new", [("value: claude-sonnet-5-6", "value: opus"), ("searches: 20", "searches: 9")])
 def test_changed_model_or_limit_makes_answers_stale(answered, old, new):
     alter(answered / "rules/questions.yaml", old, new)
     merge(answered)

@@ -24,6 +24,18 @@ list_files:
     page: https://www.census.gov/programs-surveys/susb.html
     url: https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_6digitnaics_2022.txt
 
+# Где агент ищет сервисы и ответы. Сменился value — собранные ответы этой страны устарели, их собирают заново.
+search_sites:
+  value: >-
+    Pages that open for our reader: the vendor's own pricing, about and customer pages, sourceforge.net/software,
+    softwaresuggest.com, selecthub.com, apps.shopify.com, play.google.com, wordpress.org plugin reviews,
+    news.ycombinator.com, indiehackers.com. These sites refuse our reader, so a link to them proves nothing: g2.com,
+    capterra.com, getapp.com, softwareadvice.com, trustpilot.com, trustradius.com, producthunt.com, reddit.com,
+    saasworthy.com, crozdesk.com, bbb.org.
+  why: >-
+    Проверено чтением страниц самой программой, 2026-12-23. Агент читает и закрытые сайты, а программа — нет, и такая
+    ссылка ничего не докажет. Блокировки не обходим (критерий 24).
+
 solo_receipt_classes:
   value: ["122", "123", "125", "131", "133", "141", "1411"]
   why: >-

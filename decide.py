@@ -174,7 +174,7 @@ CARD_COLUMNS = {  # столбцы карточки сервисов: вид и 
     "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
     "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
 OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
-VALUES = {**dict.fromkeys(("model", "order_seed", "sources"), TEXT),
+VALUES = {**dict.fromkeys(("model", "order_seed"), TEXT),
           **dict.fromkeys(("control_pass", "human_check", "searches_per_cell"), NUMBER)}
 SETTINGS = {
     **{f"{name}.value": kinds for name, kinds in VALUES.items()}, **{f"{name}.why": TEXT for name in VALUES},
@@ -185,7 +185,7 @@ FACT = {**QUESTION, "required": (bool,)}
 COUNTRY = {
     "list_files": (list,), "solo_receipt_classes.value": (list,), "open.value": NUMBER, "control": (list,),
     **dict.fromkeys(("label", "classification", "client", "employer_size_label.value", "employer_size_label.why",
-                     "solo_receipt_classes.why", "open.why"), TEXT),
+                     "solo_receipt_classes.why", "open.why", "search_sites.value", "search_sites.why"), TEXT),
     **{f"origins.{column}.{part}": TEXT for column in ORIGINS for part in ("kind", "source")}}
 
 
@@ -279,13 +279,18 @@ def columns(agreed):
     """Происхождение каждого столбца таблицы: вид и источник."""
     out = []
     for name, rule in agreed["countries"].items():
-        listed, own = f"{rule['classification']}, файлы: data/{name}/sources.json", f"{COUNTRIES}{name}.yaml"
+        own = f"{COUNTRIES}{name}.yaml"
+        files, searched = f"{own}, list_files", f"; где искали: {own}, search_sites"
+        listed = f"{rule['classification']}: {files}; что загружено — data/{name}/sources.json"
         found = {"country": (GUESS, own), "code": (STATISTICS, listed), "title": (STATISTICS, listed),
                  "control": (GUESS, f"{own}, control"),
-                 **{column: (origin["kind"], origin["source"]) for column, origin in rule["origins"].items()},
-                 **{column: (kind, f"{RULES[0]}, products: {what}") for column, (kind, what) in CARD_COLUMNS.items()},
-                 **{f: (PAGE, f"{RULES[0]}, products.{f}: у скольких сервисов доказан") for f in extras(agreed)},
-                 **{q["id"]: (PAGE, f"{RULES[0]}, {q['id']}") for q in agreed["questions"]},
+                 **{column: (origin["kind"], f"{origin['source']} Файлы: {files}")
+                    for column, origin in rule["origins"].items()},
+                 **{column: (kind, f"{RULES[0]}, products: {what}{searched}")
+                    for column, (kind, what) in CARD_COLUMNS.items()},
+                 **{f: (PAGE, f"{RULES[0]}, products.{f}: у скольких сервисов доказан{searched}")
+                    for f in extras(agreed)},
+                 **{q["id"]: (PAGE, f"{RULES[0]}, {q['id']}{searched}") for q in agreed["questions"]},
                  **{f["id"]: (GUESS, f"{RULES[1]}, {f['id']}") for f in agreed["filters"]},
                  "result": (GUESS, f"{RULES[1]}: все фильтры вместе")}
         out += [{"country": name, "column": column, "kind": kind, "source": " ".join(source.split())}

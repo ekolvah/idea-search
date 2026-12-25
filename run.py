@@ -511,7 +511,7 @@ def collect_one(row, task, agreed):
         prompt, schema = products_text(row, task) + LIST.format(limit=limit, most=task["max"]), products_schema(task)
     else:
         prompt, schema = question_text(row, task) + COLLECT.format(limit=limit), ANSWER
-    collected, trace = agent(prompt + agreed["sources"]["value"], "WebSearch,WebFetch", schema, model)
+    collected, trace = agent(prompt + agreed["countries"][row["country"]]["search_sites"]["value"], "WebSearch,WebFetch", schema, model)
     cell = {"country": row["country"], "code": row["code"], "question": task["id"], "at": now(), "version": version(row, task, agreed),
             "collected": collected, "trace": trace, "over_limit": len(trace["searches"]) > limit}
     spent = [trace]
@@ -586,7 +586,7 @@ def version(row, task, agreed):
         asked["facts"] = [agent_sees(fact) for fact in task["facts"]]
     job = [LIST, products_schema(task)] if card else [COLLECT, ANSWER, agreed["searches_per_cell"]["value"]]
     parts = [row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
-             agreed["sources"]["value"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
+             agreed["countries"][row["country"]]["search_sites"]["value"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
              ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD_VERSION]
     return sha(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode())
 
@@ -676,7 +676,7 @@ METHOD_STEPS = (
 # Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
 # Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
 METHOD_VERSION = 1
-METHOD_SOURCE = "4152e96712db808536b995b23513b54a65fe7af06a54db9c997b5f6f77a9f3c3"  # pragma: allowlist secret
+METHOD_SOURCE = "40dd605c9340225e8e57cee9b8d2776a48b6033784e9076414fd1c453730c8c1"  # pragma: allowlist secret
 
 
 def method_source():

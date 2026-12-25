@@ -21,9 +21,9 @@
 
 ## 3. Сайты поиска
 
-- [ ] 3.1 Перенести `sources` в `search_sites` страны, читать его по стране строки, обновить `METHOD_SOURCE` без смены `METHOD_VERSION` (решение 2), убрать случай `sourceforge.net/software` из `test_changed_model_or_limit_makes_answers_stale`: его заменяет `test_changed_search_sites_expire_one_country`; проверка: `value` и `why` после `yaml.safe_load` равны прежним из `git show origin/main:rules/questions.yaml`; `test_changed_search_sites_expire_one_country`, `test_agent_gets_the_sites_of_its_country`, `test_method_source_is_declared`
-- [ ] 3.2 Назвать разделы страны в `results/columns.csv`, в том числе у `capable_firms`, `complete` и `change` (решение 4); проверка: `test_origin_leads_to_the_country_sources`
-- [ ] 3.3 Коммит с отметками группы 3
+- [x] 3.1 Перенести `sources` в `search_sites` страны, читать его по стране строки, обновить `METHOD_SOURCE` без смены `METHOD_VERSION` (решение 2), убрать случай `sourceforge.net/software` из `test_changed_model_or_limit_makes_answers_stale`: его заменяет `test_changed_search_sites_expire_one_country`; проверка: `value` и `why` после `yaml.safe_load` равны прежним из `git show origin/main:rules/questions.yaml`; `test_changed_search_sites_expire_one_country`, `test_agent_gets_the_sites_of_its_country`, `test_method_source_is_declared`
+- [x] 3.2 Назвать разделы страны в `results/columns.csv`, в том числе у `capable_firms`, `complete` и `change` (решение 4); проверка: `test_origin_leads_to_the_country_sources`
+- [x] 3.3 Коммит с отметками группы 3
 
 ## 4. Документы
 
