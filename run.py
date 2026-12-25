@@ -39,13 +39,6 @@ import yaml
 import decide
 
 ROOT = Path(__file__).parent
-CENSUS = "https://www2.census.gov/programs-surveys/"
-SOURCES = {
-    "naics.xlsx": "https://www.census.gov/naics/2022NAICS/2022_NAICS_Structure.xlsx",
-    "solo_now.zip": CENSUS + "nonemployer-statistics/datasets/2024/historical-datasets/nonemp24us.zip",
-    "solo_before.zip": CENSUS + "nonemployer-statistics/datasets/2022/historical-datasets/nonemp22us.zip",
-    "employers.txt": CENSUS + "susb/tables/2022/us_state_6digitnaics_2022.txt",
-}
 
 
 class Stop(Exception):
@@ -177,24 +170,32 @@ def load():
 def load_country(name, agreed):
     raw, loader = ROOT / "data/raw" / name, LOADERS[name]
     raw.mkdir(parents=True, exist_ok=True)
-    manifest = {}
-    for file, url in loader.files.items():
-        target = raw / file
-        if not target.exists():
+    loaded, manifest = read_json(ROOT / f"data/{name}/sources.json", {}), {}
+    for file, url in ((item["file"], item["url"]) for item in agreed["list_files"]):
+        target, record = raw / file, loaded.get(file, {})
+        if record.get("url") != url or not intact(target, record):
             print("загружаю", url)
             request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (research reader)"})
             part = target.with_suffix(".part")
             with urllib.request.urlopen(request, timeout=60) as response, part.open("wb") as out:
                 shutil.copyfileobj(response, out)
             part.replace(target)
-        manifest[file] = {"url": url, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+            record = {"url": url, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+        manifest[file] = record
     rows = loader.build(raw, agreed)
+    if not rows:
+        raise Stop(f"в файлах страны {name} не нашлось ни одной отрасли")
     gaps = loader.gaps(raw, rows)
-    write_json(ROOT / f"data/{name}/sources.json", manifest)
     write(ROOT / f"data/{name}/universe.csv", as_csv(rows))
     write(ROOT / f"data/{name}/not_covered.csv", as_csv(gaps, ["code", "title"]))
+    write_json(ROOT / f"data/{name}/sources.json", manifest)  # последним: по нему видно, что список — с этих адресов
     print(f"{name}: в списке {len(rows)} отраслей; вне списка и не проверяются {len(gaps)}: "
           f"data/{name}/not_covered.csv")
+
+
+def intact(path, record):
+    """Файл на диске — тот самый, что записан при загрузке."""
+    return path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == record.get("sha256")
 
 
 def official_codes(path):
@@ -292,7 +293,8 @@ def not_covered(raw, rows):
 
 
 Loader = collections.namedtuple("Loader", "files build gaps")
-LOADERS = {"us": Loader(SOURCES, build_universe, not_covered)}  # страна -> её файлы и как их читать
+US_FILES = ("naics.xlsx", "solo_now.zip", "solo_before.zip", "employers.txt")  # откуда их брать — rules/countries/us.yaml
+LOADERS = {"us": Loader(US_FILES, build_universe, not_covered)}  # страна -> имена её файлов и как их читать
 
 
 def universe(agreed):
@@ -301,14 +303,19 @@ def universe(agreed):
     for name, rule in agreed["countries"].items():
         path, control = ROOT / f"data/{name}/universe.csv", {item["code"] for item in rule["control"]}
         if not path.exists():
-            raise Stop(f"список отраслей страны {name} ещё не загружен: python run.py load")
+            raise Stop(f"список отраслей страны {name} ещё не загружен. Дальше: python run.py load")
+        loaded = read_json(ROOT / f"data/{name}/sources.json", {})
+        for item in rule["list_files"]:
+            if loaded.get(item["file"], {}).get("url") != item["url"]:
+                raise Stop(f"список отраслей страны {name} устарел: файл {item['file']} загружен не с того адреса, что в "
+                           f"{decide.COUNTRIES}{name}.yaml. Дальше: python run.py load")
         for r in csv.DictReader(path.read_text("utf8").splitlines()):
             for key in ("solo_low", "employer_low", "solo_now", "solo_before"):
                 r[key] = int(r[key]) if r[key] else None
             for key in ("solo_complete", "employer_complete"):
                 r[key] = r[key] == "True"
             rows.append({**r, "country": name, "label": rule["label"], "classification": rule["classification"],
-                         "control": r["code"] in control})
+                         "search_sites": rule["search_sites"]["value"], "control": r["code"] in control})
     return rows
 
 
@@ -505,7 +512,7 @@ def collect_one(row, task, agreed):
         prompt, schema = products_text(row, task) + LIST.format(limit=limit, most=task["max"]), products_schema(task)
     else:
         prompt, schema = question_text(row, task) + COLLECT.format(limit=limit), ANSWER
-    collected, trace = agent(prompt + agreed["sources"]["value"], "WebSearch,WebFetch", schema, model)
+    collected, trace = agent(prompt + row["search_sites"], "WebSearch,WebFetch", schema, model)
     cell = {"country": row["country"], "code": row["code"], "question": task["id"], "at": now(), "version": version(row, task, agreed),
             "collected": collected, "trace": trace, "over_limit": len(trace["searches"]) > limit}
     spent = [trace]
@@ -580,7 +587,7 @@ def version(row, task, agreed):
         asked["facts"] = [agent_sees(fact) for fact in task["facts"]]
     job = [LIST, products_schema(task)] if card else [COLLECT, ANSWER, agreed["searches_per_cell"]["value"]]
     parts = [row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
-             agreed["sources"]["value"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
+             row["search_sites"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
              ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD_VERSION]
     return sha(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode())
 
@@ -670,7 +677,7 @@ METHOD_STEPS = (
 # Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
 # Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
 METHOD_VERSION = 1
-METHOD_SOURCE = "4152e96712db808536b995b23513b54a65fe7af06a54db9c997b5f6f77a9f3c3"  # pragma: allowlist secret
+METHOD_SOURCE = "7d2a4fa58e59bc78f8e9b8d8b6d8f125d227d59d51ed1c1fbfd4156c6dfb1a67"  # pragma: allowlist secret
 
 
 def method_source():
@@ -919,33 +926,13 @@ def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
     ours = current_cells(agreed)
     made, empty = industries(agreed, ours), unfilled(agreed, ours)
-    return "\n".join(next_step(name, rule, agreed, [r for r in made if r["country"] == name], ours, empty)
-                     for name, rule in agreed["countries"].items())
-
-
-def next_step(name, rule, agreed, made, ours, empty):
-    outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
-    control = [r for r in made if r["control"]]
-    number = min(rule["open"]["value"], len(made) - len(control))
-    full = [r for r in made if complete((name, r["code"]), agreed, ours)]
-    found = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {number} и контрольных {len(control)}, "
-             f"собрано {len(full)}. ")
-    live, wanted = sum(enough(r, agreed) for r in control), agreed["control_pass"]["value"]
-    if all(r in full for r in control) and live < wanted:
-        return found + (f"Контрольных отраслей с нужным числом сервисов {live}, а надо {wanted}: сбор не узнаёт живой "
-                        "рынок. Дальше: чиним способ, новые отрасли не открываем")
-    left = sum(country == name for country, *_ in empty)
-    if left:
-        return found + f"Пустых клеток: {left}. Дальше: python run.py collect"
-    if len(full) < len(made):
-        return found + ("Дальше: python run.py control, затем человек сверяет строки «сверить» в results/answers.csv. "
-                        f"Сошлось — открыть следующие: PR с новым числом open в {decide.COUNTRIES}{name}.yaml")
-    return found + "Собрано всё. Отрасли для следующего шага выбирает человек: results/industries.csv"
-
-
-def enough(row, agreed):
-    """Прошла ли отрасль фильтр по числу сервисов: по нему судим о способе на контрольных отраслях."""
-    return all(row[f["id"]] == decide.YES for f in agreed["filters"] if f["column"] == "products")
+    out = []
+    for name in agreed["countries"]:
+        rows = [r for r in made if r["country"] == name]
+        full = [r for r in rows if complete((name, r["code"]), agreed, ours)]
+        outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
+        out.append(decide.next_step(name, agreed, rows, full, empty, outside))
+    return "\n".join(out)
 
 
 # ---------- проверки ----------
@@ -973,7 +960,7 @@ def control():
             found = "найден" if any(is_named(p["name"], item["product"]) for p in paid) else "НЕ найден"
             print(f"{r['result']:8} {r['code']} сервисов {r['products']}, {item['product']} {found}")
         if len(full) == rows:
-            print(f"с нужным числом сервисов {sum(enough(r, agreed) for r, _ in full)}, "
+            print(f"с нужным числом сервисов {sum(decide.enough(r, agreed) for r, _ in full)}, "
                   f"надо {agreed['control_pass']['value']}")
 
 
@@ -992,8 +979,15 @@ def check():
     waits = proposed()
     if waits:
         print(f"ещё не действует: {', '.join(waits)}")
-    # пока в main нет новых правил, сверять записанное не с чем
-    agreed = attempt("правила в main", rules) if all(in_main(name) is not None for name in decide.RULES) else None
+    agreed = None
+    try:
+        # пока в main нет новых правил, сверять записанное не с чем
+        agreed = rules() if all(in_main(name) is not None for name in decide.RULES) else None
+    except (Stop, ValueError, KeyError) as error:
+        if {"run.py", "decide.py"} & {*waits}:  # например, новый код требует поля, которого в main ещё нет
+            print(f"ещё не действует: новый код не читает правила в main: {error}")
+        else:
+            problems.append(f"правила в main: {error}")
     if problems:
         return problems
     for path in sorted((ROOT / "data").glob("*/universe.csv")):
@@ -1014,7 +1008,7 @@ def check_sources(name):
         return [f"{name}: список есть, а сведений об источниках нет"]
     local = [(file, ROOT / "data/raw" / name / file) for file in manifest]
     return [f"{name}: исходный файл {file} изменён" for file, path in local
-            if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() != manifest[file]["sha256"]]
+            if path.exists() and not intact(path, manifest[file])]
 
 
 def check_universe(name, agreed):
@@ -1053,11 +1047,12 @@ def status():
         agreed = rules()
     except Stop as error:
         return f"Сбор и расчёт стоят: {error}"
-    absent = [name for name in agreed["countries"] if not (ROOT / f"data/{name}/universe.csv").exists()]
-    if absent:
-        return f"Нет списка отраслей: {', '.join(absent)}. Дальше: python run.py load"
     try:
-        for name, text in table_files(agreed).items():
+        files = table_files(agreed)
+    except Stop as error:
+        return str(error)
+    try:
+        for name, text in files.items():
             same(name, text)
     except Stop as error:
         return f"{error}. Дальше: python run.py table"

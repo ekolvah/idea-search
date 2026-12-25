@@ -1,5 +1,6 @@
 """Общие для тестов выдуманные данные: список отраслей, агент, который отвечает по сценарию, и человек, нажавший Merge."""
 import csv
+import hashlib
 import shutil
 import sys
 import zipfile
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import openpyxl
 import pytest
+import yaml
 
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME))
@@ -49,6 +51,10 @@ def project(tmp_path, monkeypatch):
     firms = {"56172": 1000, "56173": 500, "611": 100, "238": 5000}
     (raw / "employers.txt").write_text("STATE,NAICS,ENTRSIZE,FIRM,ENTRSIZEDSCR\n" + "".join(
         f'00,{c},33,{n},05: <20\n00,{c},37,{n + 9},08: <500\n' for c, n in firms.items()), "latin-1")
+    listed = yaml.safe_load((tmp_path / "rules/countries/us.yaml").read_text("utf8"))["list_files"]
+    run.write_json(tmp_path / "data/us/sources.json", {
+        item["file"]: {"url": item["url"], "sha256": hashlib.sha256((raw / item["file"]).read_bytes()).hexdigest()}
+        for item in listed})
     return tmp_path
 
 
