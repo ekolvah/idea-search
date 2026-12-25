@@ -1,0 +1,21 @@
+country,column,kind,source
+us,country,порог-предположение,rules/countries/us.yaml
+us,code,официальная статистика,"NAICS, файлы: data/us/sources.json"
+us,title,официальная статистика,"NAICS, файлы: data/us/sources.json"
+us,control,порог-предположение,"rules/countries/us.yaml, control"
+us,capable_firms,расчёт с предположением,"Census, Nonemployer Statistics 2024 и Statistics of U.S. Businesses 2022: люди, работающие на себя, и фирмы до 20 человек. Кто может платить, решают solo_receipt_classes и employer_size_label."
+us,complete,официальная статистика,"Census: False — часть чисел скрыта, и capable_firms только нижняя граница."
+us,change,официальная статистика,"Census, Nonemployer Statistics 2022 и 2024: как изменилось число людей, работающих на себя."
+us,products,страница с цитатой,"rules/questions.yaml, products: разные сервисы, у которых доказаны все обязательные факты; их может быть больше"
+us,products_at_limit,расчёт с предположением,"rules/questions.yaml, products: True — агент назвал разрешённый max: список мог быть длиннее"
+us,named,расчёт с предположением,"rules/questions.yaml, products: сколько сервисов назвал агент, без проверки"
+us,unclear,расчёт с предположением,"rules/questions.yaml, products: не засчитаны, потому что страница не открылась или на ней не нашлось цены"
+us,small_team,страница с цитатой,"rules/questions.yaml, products.small_team: у скольких сервисов доказан"
+us,complaint,страница с цитатой,"rules/questions.yaml, products.complaint: у скольких сервисов доказан"
+us,vendor_needs_approval,страница с цитатой,"rules/questions.yaml, vendor_needs_approval"
+us,vendor_handles_health_data,страница с цитатой,"rules/questions.yaml, vendor_handles_health_data"
+us,enough_firms,порог-предположение,"rules/filters.yaml, enough_firms"
+us,not_shrinking,порог-предположение,"rules/filters.yaml, not_shrinking"
+us,enough_products,порог-предположение,"rules/filters.yaml, enough_products"
+us,approval_not_needed,порог-предположение,"rules/filters.yaml, approval_not_needed"
+us,result,порог-предположение,rules/filters.yaml: все фильтры вместе
