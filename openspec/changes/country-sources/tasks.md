@@ -27,8 +27,8 @@
 
 ## 4. Документы
 
-- [ ] 4.1 Поправить `README.md` и `docs/28-agent-architecture.md` (решение 5); проверка: `git grep -n "список источников" -- README.md` пуст, ссылка из раздела «Источники» открывает `rules/countries/us.yaml`
-- [ ] 4.2 Коммит с отметками группы 4
+- [x] 4.1 Поправить `README.md` и `docs/28-agent-architecture.md` (решение 5); проверка: `git grep -n "список источников" -- README.md` пуст, ссылка из раздела «Источники» открывает `rules/countries/us.yaml`
+- [x] 4.2 Коммит с отметками группы 4
 
 ## 5. Verify
 
