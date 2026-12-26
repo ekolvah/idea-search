@@ -57,8 +57,12 @@ def by_statistics(row, filters):
 
 
 def queue(rows, filters, seed):
-    """Очередь на сбор: прошедшие фильтры по статистике, затем неясные, затем не прошедшие; внутри порядок случайный."""
-    return sorted(shuffled(rows, lambda r: r["code"], seed), key=lambda r: ORDER.index(by_statistics(r, filters)))
+    """Очередь на сбор: прошедшие фильтры по статистике, затем неясные, затем не прошедшие.
+
+    Внутри порядок случайный, но подобрать его под ответ нельзя: он следует из записанного в правилах слова.
+    """
+    return sorted(rows, key=lambda r: (ORDER.index(by_statistics(r, filters)),
+                                       hashlib.sha256(f"{seed}/{r['code']}".encode()).hexdigest()))
 
 
 def table(rows, answers, filters, first=()):
@@ -86,16 +90,39 @@ def overall(checks):
     return YES if all(v == YES for v in checks.values()) else UNKNOWN
 
 
-def shuffled(items, key, seed):
-    """Случайный порядок, который нельзя подобрать под ответ: он следует из записанного в правилах слова."""
-    return sorted(items, key=lambda item: hashlib.sha256(f"{seed}/{key(item)}".encode()).hexdigest())
+def outcome(claimed, verdict, recheck):
+    """(ответ клетки, почему он такой). Причина None — доказательства нет, и почему, видно по страницам.
+
+    claimed — ответ сборщика, verdict — ответ проверяющего с найденной цитатой, recheck — запись сверяющего.
+    """
+    if claimed == UNKNOWN or verdict is None:
+        return UNKNOWN, None
+    if verdict != claimed:
+        return DISPUTED, "ответы разошлись"
+    if recheck is None:
+        return UNKNOWN, "сверяющего не спрашивали"
+    if "problem" in recheck:
+        return UNKNOWN, "сверяющий не подтвердил"
+    if recheck["answer"] != claimed:
+        return DISPUTED, "сверяющий не согласен"
+    return claimed, "доказано"
 
 
-def cell(collected, quote_found, verdict):
-    """Итог одной клетки. Без найденной цитаты — «неизвестно», при разногласии — «спорно»."""
-    if collected["answer"] == UNKNOWN or not quote_found:
-        return UNKNOWN
-    return collected["answer"] if verdict == collected["answer"] else DISPUTED
+def claimed(proof):
+    """Что утверждал сборщик. О сервисе он приводит только то, что считает верным, поэтому там всегда «да»."""
+    return proof.get("collected", {}).get("answer", YES)
+
+
+def settled(proof):
+    """Итог по записи о доказательстве: ответ и причина."""
+    return outcome(claimed(proof), proof.get("verifier"), proof.get("recheck"))
+
+
+def proofs(cell):
+    """Всё, что в клетке доказывали: каждый факт каждого сервиса или сам ответ — (сервис, факт, доказательство)."""
+    if "products" not in cell:
+        return [(None, None, cell)]
+    return [(p, name, fact) for p in cell["products"] for name, fact in p["facts"].items()]
 
 
 def counted(products, rules):
@@ -136,23 +163,78 @@ def sites(product):
 
 # ---------- что дальше ----------
 
-def next_step(name, agreed, made, full, empty, outside):
-    """Что собрано по стране и что дальше. full — строки, где собрано всё; outside — сколько отраслей вне списка."""
-    control = [r for r in made if r["control"]]
-    number = min(agreed["countries"][name]["open"]["value"], len(made) - len(control))
-    found = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {number} и контрольных {len(control)}, "
-             f"собрано {len(full)}. ")
-    live, wanted = sum(enough(r, agreed) for r in control), agreed["control_pass"]["value"]
-    if all(r in full for r in control) and live < wanted:
-        return found + (f"Контрольных отраслей с нужным числом сервисов {live}, а надо {wanted}: сбор не узнаёт живой "
-                        "рынок. Дальше: чиним способ, новые отрасли не открываем")
-    left = sum(country == name for country, *_ in empty)
-    if left:
-        return found + f"Пустых клеток: {left}. Дальше: python run.py collect"
+def trials(agreed, made, cells):
+    """Итог trial по каждой стране и её строки таблицы: все (rows) и те, где собраны ответы на все вопросы (full)."""
+    out = {}
+    for name in agreed["countries"]:
+        rows = [r for r in made if r["country"] == name]
+        full = [r for r in rows if ABSENT not in r.values()]
+        out[name] = {**trial(name, agreed, rows, full, cells), "rows": rows, "full": full}
+    return out
+
+
+def trial(name, agreed, rows, full, cells):
+    """Годен ли способ по ответам одной страны: числа, причина остановки и сколько отраслей открыто сверх контрольных.
+
+    rows — строки таблицы, full — те из них, где собрано всё, cells[(страна, код, вопрос)] — действующие ответы.
+    """
+    control, others = [r for r in rows if r["control"]], [r for r in rows if not r["control"]]
+    allowed = min(agreed["countries"][name]["open"]["value"], len(others))
+    first = min(agreed["probe"]["value"], allowed)
+    collected = all(r in full for r in control) and sum(r in full for r in others) >= first
+    checked = [(question, proof) for (country, _, question), cell in cells.items() if country == name
+               for *_, proof in proofs(cell) if proof.get("recheck")]
+    missed = [(question, claimed(proof)) for question, proof in checked if settled(proof)[0] != claimed(proof)]
+    out = {"control": len(control), "live": sum(enough(r, agreed) for r in control),
+           "wanted": agreed["control_pass"]["value"], "checked": len(checked), "missed": len(missed),
+           "limit": max(agreed["misses_allowed"]["value"], len(checked) // agreed["facts_per_miss"]["value"]),
+           "stops": sum(answer in rejecting(agreed) for answer in missed),
+           "stop_limit": agreed["stop_misses_allowed"]["value"]}
+    # отрасль без карточки сервисов ещё может оказаться живой
+    hope = sum(r["products"] == ABSENT for r in control)
+    problem = broken(out, hope, collected)
+    return {**out, "problem": problem, "open": allowed if collected and not problem else first}
+
+
+def broken(found, hope, collected):
+    """Почему способ не годен; None — причин нет. Общую долю расхождений судим, только когда проба собрана."""
+    if found["live"] + hope < found["wanted"]:
+        return (f"контрольных отраслей с нужным числом сервисов не больше {found['live'] + hope}, надо {found['wanted']}: "
+                "сбор не узнаёт живой рынок")
+    if found["stops"] > found["stop_limit"]:
+        return f"расхождений в отсеивающих ответах {found['stops']}, предел {found['stop_limit']}"
+    if collected and found["missed"] > found["limit"]:
+        return f"расхождений {found['missed']} из {found['checked']}, предел {found['limit']}"
+    return None
+
+
+def rejecting(agreed):
+    """Ответы, которые отсеивают отрасль: (вопрос, ответ)."""
+    return {(f["column"], f["drop"]) for f in agreed["filters"] if "drop" in f}
+
+
+def advice(name, found):
+    """Что сказать о стране, где способ не годен."""
+    return f"{name}: {found['problem']}. Дальше: чиним способ, новые отрасли не открываем"
+
+
+def next_step(name, found, empty, outside):
+    """Что собрано по стране и что дальше. found — итог trials, empty — число пустых клеток, outside — отраслей вне списка."""
+    made, full = found["rows"], found["full"]
+    shown = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {found['open']} и контрольных "
+             f"{found['control']}, собрано {len(full)}. ")
+    if found["problem"]:
+        return shown + advice(name, found)
+    if empty:
+        return shown + f"Пустых клеток: {empty}. Дальше: python run.py collect"
     if len(full) < len(made):
-        return found + ("Дальше: python run.py control, затем человек сверяет строки «сверить» в results/answers.csv. "
-                        f"Сошлось — открыть следующие: PR с новым числом open в {COUNTRIES}{name}.yaml")
-    return found + "Собрано всё. Отрасли для следующего шага выбирает человек: results/industries.csv"
+        return shown + (f"Проба принята: {measured(found)}. Дальше: открыть следующие — PR с новым числом open в "
+                        f"{COUNTRIES}{name}.yaml")
+    return shown + "Собрано всё. Отрасли для следующего шага выбирает человек: results/industries.csv"
+
+
+def measured(found):
+    return f"сверено ответов {found['checked']}, расхождений {found['missed']}, предел {found['limit']}"
 
 
 def enough(row, agreed):
@@ -174,8 +256,9 @@ CARD_COLUMNS = {  # столбцы карточки сервисов: вид и 
     "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
     "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
 OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
-VALUES = {**dict.fromkeys(("model", "order_seed"), TEXT),
-          **dict.fromkeys(("control_pass", "human_check", "searches_per_cell"), NUMBER)}
+LEAST = {"probe": 1, "misses_allowed": 0, "facts_per_miss": 1, "stop_misses_allowed": 0}  # меньше нельзя
+VALUES = {**dict.fromkeys(("model", "recheck_model", "order_seed"), TEXT),
+          **dict.fromkeys(("control_pass", *LEAST, "searches_per_cell"), NUMBER)}
 SETTINGS = {
     **{f"{name}.value": kinds for name, kinds in VALUES.items()}, **{f"{name}.why": TEXT for name in VALUES},
     "products.id": TEXT, "products.ask": TEXT, "products.max": NUMBER, "products.searches": NUMBER,
@@ -203,6 +286,11 @@ def validated(found, countries):
     """Правила одним словарём. Ошибка в них останавливает программу с названием файла и поля."""
     asked, filters = (found.pop(name) for name in RULES)
     need(RULES[0], asked, SETTINGS)
+    if asked["recheck_model"]["value"] == asked["model"]["value"]:
+        raise ValueError(f"{RULES[0]}: в поле recheck_model.value та же модель, что в model.value")
+    for name, least in LEAST.items():
+        if asked[name]["value"] < least:
+            raise ValueError(f"{RULES[0]}: в поле {name}.value число меньше {least}")
     card = asked["products"]
     for place, items, fields in ((f"{RULES[0]}, products.facts", card["facts"], FACT),
                                  (f"{RULES[0]}, questions", asked["questions"], QUESTION)):
@@ -226,8 +314,11 @@ def validated(found, countries):
     unique(RULES[1], "id", [*OWN_COLUMNS, *extra, *questions, *(f["id"] for f in filters["filters"])])
     if not any(f["column"] == "products" for f in filters["filters"]):
         raise ValueError(f"{RULES[1]}: нет фильтра по столбцу products, а по нему проверяем контрольные отрасли")
-    return {**asked, **filters, "countries": {code_of(name): country(name, value, countries)
-                                              for name, value in found.items()}}
+    for name, value in found.items():
+        country(name, value, countries)
+        if len(value["control"]) < asked["control_pass"]["value"]:
+            raise ValueError(f"{name}: control короче, чем требует control_pass в {RULES[0]}")
+    return {**asked, **filters, "countries": {code_of(name): value for name, value in found.items()}}
 
 
 def code_of(name):
@@ -254,7 +345,6 @@ def country(name, agreed, countries):
     for item in agreed["control"]:
         need(f"{name}, control", item, dict.fromkeys(("code", "name", "product", "source"), TEXT))
     unique(f"{name}, control", "code", [item["code"] for item in agreed["control"]])
-    return agreed
 
 
 def need(place, item, fields):

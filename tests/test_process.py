@@ -11,14 +11,14 @@ import time
 import urllib.error
 
 import pytest
-from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, product, rows_of, trace
+from conftest import HOME, NAMES, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, opened, product, rows_of, trace
 
 import decide
 import run
 
 
 def shortlisted():
-    return [r["code"] for r in run.opened(run.rules())]
+    return [r["code"] for r in opened()]
 
 
 # ---------- правила ----------
@@ -121,7 +121,7 @@ def test_result_edited_by_hand(counted):
 # ---------- ответы агентов ----------
 
 def test_no_without_quote_is_unknown():
-    assert decide.cell({"answer": "no"}, False, None) == "unknown"
+    assert decide.outcome("no", None, None)[0] == "unknown"
 
 
 def test_invented_quote(counted, questions_first, monkeypatch):
@@ -135,21 +135,55 @@ def test_invented_quote(counted, questions_first, monkeypatch):
 def test_page_that_does_not_open_is_unknown(counted, questions_first, monkeypatch):
     def closed(url):
         raise OSError("403")
-    monkeypatch.setattr(run, "agent", fake_agent("no", "no"))
+    calls, inner = [], fake_agent("no", "no")
+    monkeypatch.setattr(run, "agent", lambda *a: calls.append(a) or inner(*a))
     monkeypatch.setattr(run, "page_text", closed)
     run.collect(1)
-    assert [c["answer"] for c in run.cells().values()] == ["unknown"]
+    cell, = run.cells().values()
+    assert (cell["answer"], cell["recheck"], len(calls)) == ("unknown", None, 1)  # судить не по чему: только сборщик
 
 
 def test_verifier_does_not_see_collected_answer(counted, questions_first, monkeypatch):
-    seen = []
-    inner = fake_agent("no", "yes")
+    seen, read = [], []
+    inner = fake_agent("yes", "yes")
     monkeypatch.setattr(run, "agent", lambda *a: seen.append(a) or inner(*a))
-    monkeypatch.setattr(run, "page_text", lambda url: QUOTE + " Alpha")
+    monkeypatch.setattr(run, "page_text", lambda url: read.append(url) or QUOTE + " Alpha")
     run.collect(1)
-    (_, tools, _, _), (prompt, no_tools, _, _) = seen
-    assert tools and not no_tools
+    (_, tools, _, _), (prompt, no_tools, _, verifier), (same_prompt, still_none, _, rechecker) = seen
+    assert tools and not no_tools and not still_none
+    assert (verifier, rechecker) == ("claude-sonnet-5-6", RECHECKER)
+    assert prompt == same_prompt and len(read) == 1  # тот же вопрос и та же страница, прежних ответов в них нет
     assert "collector" not in prompt and "example.com" not in prompt
+
+
+@pytest.mark.parametrize("said, quote, expected", [
+    ("no", QUOTE, ("disputed", "сверяющий не согласен")), ("unknown", QUOTE, ("unknown", "сверяющий не подтвердил")),
+    ("yes", "words that are not on this page", ("unknown", "сверяющий не подтвердил"))], ids=["other", "silent", "no-quote"])
+def test_rechecker_decides_the_cell(counted, questions_first, monkeypatch, said, quote, expected):
+    inner = fake_agent("yes", "yes")
+    monkeypatch.setattr(run, "agent", lambda prompt, tools, schema, model: (
+        {"answer": said, "quote": quote}, trace(searches=())) if model == RECHECKER else inner(prompt, tools, schema, model))
+    monkeypatch.setattr(run, "page_text", lambda url: QUOTE)
+    with pytest.raises(run.Stop, match="отсеивающих"):  # «да» здесь отсеяло бы отрасль, поэтому сбор стоит
+        run.collect(1)
+    (key, cell), = run.cells().items()
+    assert (cell["answer"], run.reason(cell)) == expected
+    row, = [r for r in rows_of(counted, "industries") if r["code"] == key[1]]
+    assert (row["vendor_needs_approval"], row["approval_not_needed"]) == (expected[0], "unknown")
+    assert run.check() == []
+
+
+@pytest.mark.parametrize("change", [{"answer": "no"}, {"problem": "цитаты на странице нет"}, None])
+def test_answer_without_rechecker_consent_is_reported(counted, questions_first, monkeypatch, change):
+    monkeypatch.setattr(run, "agent", fake_agent())
+    monkeypatch.setattr(run, "page_text", lambda url: QUOTE)
+    run.collect(1)
+    path = next((counted / "evidence").glob("*/*/*.json"))
+    cell = run.read_json(path)
+    run.write_json(path, {**cell, "recheck": change and {**cell["recheck"], **change}})
+    key = path.relative_to(counted / "evidence").with_suffix("").as_posix()
+    run.append("evidence/ledger.txt", f"{run.sha(path.read_bytes())} {key}")
+    assert any("не следует из доказательств" in p for p in run.check())
 
 
 def test_disagreement_is_disputed_and_does_not_drop(counted, questions_first, monkeypatch):
@@ -177,7 +211,8 @@ def test_changed_question_makes_answers_stale(answered):
     assert run.current_cells(run.rules()) == {}
 
 
-@pytest.mark.parametrize("old, new", [("value: claude-sonnet-5-6", "value: opus"), ("searches: 20", "searches: 9")])
+@pytest.mark.parametrize("old, new", [("value: claude-sonnet-5-6", "value: opus"), ("searches: 20", "searches: 9"),
+                                      ("value: claude-opus-5-6", "value: opus")])
 def test_changed_model_or_limit_makes_answers_stale(answered, old, new):
     alter(answered / "rules/questions.yaml", old, new)
     merge(answered)
@@ -336,7 +371,7 @@ def test_short_quote_is_not_called_absent(counted, questions_first, monkeypatch)
 
 def test_barrier_outweighs_silent_page():
     pages = [{"problem": run.SILENT}, {"problem": run.CLOSED}]
-    cell = {"quote_found": False, "collected": {"answer": "yes"}, "pages": pages}
+    cell = {"collected": {"answer": "yes"}, "pages": pages}
     assert run.reason(cell) == run.CLOSED
     assert run.reason({**cell, "pages": []}) == "ответ без ссылок"
 
@@ -354,8 +389,8 @@ def test_site_refusal(monkeypatch, code, why):
         raise urllib.error.HTTPError(request.full_url, code, "no", email.message.Message(), None)
     monkeypatch.setattr(run.socket, "getaddrinfo", lambda *a: [(0, 0, 0, "", ("93.184.216.34", 0))])
     monkeypatch.setattr(run.urllib.request, "urlopen", refuse)
-    page, verdict = run.verify("https://example.com/a", {}, {}, "m")
-    assert (page["problem"], page["detail"], verdict) == (why, f"код {code}", None)
+    text, page = run.read_page("https://example.com/a", {})
+    assert (page["problem"], page["detail"], text) == (why, f"код {code}", None)
 
 
 @pytest.mark.parametrize("kind, body, why", [
@@ -418,16 +453,17 @@ def test_menu_proves_only_no(project, monkeypatch, answer, proved):
     monkeypatch.setattr(run, "agent", lambda prompt, *a: prompts.append(prompt) or (
         {"answer": answer, "quote": links.replace("\n", " ")}, trace()))
     question = run.about(run.rules()["products"]["facts"][0], "Alpha")
-    page, verdict = run.verify("https://example.com/a",
-                                {"label": "US", "classification": "NAICS", "code": "1", "title": "Lawn"}, question, "m")
+    text, _ = run.read_page("https://example.com/a", question)
+    row = {"label": "US", "classification": "NAICS", "code": "1", "title": "Lawn"}
+    said = run.judge(text, row, question, ("проверяющий", "m"), [])
     assert links in prompts[0]
-    assert (verdict, page.get("problem")) == ((answer, None) if proved else (None, run.NO_QUOTE))
+    assert said.get("problem") == (None if proved else run.NO_QUOTE)
 
 
 def test_name_in_the_menu_is_not_a_page_about_the_product(monkeypatch):
     monkeypatch.setattr(run, "page_text", lambda url: "Another product" + run.MENU + "Alpha (/alpha/)")
-    page, verdict = run.verify("https://example.com/a", {}, {"product": "Alpha"}, "m")
-    assert (page["problem"], verdict) == (run.NOT_NAMED, None)
+    text, page = run.read_page("https://example.com/a", {"product": "Alpha"})
+    assert (page["problem"], text) == (run.NOT_NAMED, None)
 
 
 # ---------- карточка сервисов, фильтры и порядок ----------
@@ -562,8 +598,10 @@ def test_name_is_a_separate_word(page, name, named):
 
 
 @pytest.mark.parametrize("replies, checked", [
-    (["no"], ["customers"]), (["unknown"], ["customers"]), (["yes", "unknown"], ["customers", "price"]),
-    (["yes", "yes", "no", "no"], ["customers", "price", "small_team", "complaint"])])
+    (["no"], ["customers"]), (["unknown"], ["customers"]), (["yes", "yes", "unknown"], ["customers", "price"]),
+    (["yes", "no"], ["customers"]), (["yes", "unknown"], ["customers"]),  # второй ответ о факте даёт сверяющий
+    (["yes", "yes", "yes", "unknown"], ["customers", "price"]),
+    (["yes", "yes", "yes", "yes", "no", "no"], ["customers", "price", "small_team", "complaint"])])
 def test_uncounted_product_is_not_checked_further(counted, monkeypatch, replies, checked):
     inner, left = fake_agent(), list(replies)
     monkeypatch.setattr(run, "agent", lambda *a: inner(*a) if a[1] else (
@@ -583,8 +621,9 @@ def test_verifier_question_names_the_product(counted, monkeypatch):
     assert "sourceforge.net" in prompts[0] and "at most 20 searches" in prompts[0]
 
 
-@pytest.mark.parametrize("lost, cells", [({2}, 1), ({2, 3}, 0)])
-def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsys, lost, cells):
+@pytest.mark.parametrize("lost, who, spent", [({2}, None, None), ({3}, None, None), ({2, 3}, "проверяющий", 1.5),
+                                              ({3, 4}, "сверяющий", 2)])
+def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsys, lost, who, spent):
     calls, inner = [], fake_agent()
 
     def agent(*args):
@@ -594,47 +633,38 @@ def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsy
         return inner(*args)
     monkeypatch.setattr(run, "agent", agent)
     monkeypatch.setattr(run, "page_text", lambda url: QUOTE + " Alpha")
-    if cells:
+    if who is None:
         run.collect(1)
         run.reasons()
-        assert "цена: $3.00 и ещё $0.00" in capsys.readouterr().out  # сборщик, четыре факта и осечка
+        assert "цена: $5.00 и ещё $0.00" in capsys.readouterr().out  # сборщик, по два судьи на четыре факта и осечка
     else:
-        with pytest.raises(run.Stop, match="сеть"):
+        with pytest.raises(run.Stop, match=f"{who}: сеть"):
             run.collect(1)
-        assert run.cost(run.failures()[0]["spent"]) == 1.5
-    assert len(run.cells()) == cells
+        assert run.cost(run.failures()[0]["spent"]) == spent
+    assert len(run.cells()) == (who is None)
 
 
-def test_facts_for_human_check(counted, monkeypatch):
-    alter(counted / "rules/questions.yaml", "human_check:\n  value: 40", "human_check:\n  value: 7")
+def test_every_fact_is_in_answers(counted, monkeypatch):
     finished(counted, monkeypatch)
     facts = facts_file(counted)
-    marked = [f for f in facts if f["check"] == "сверить"]
-    assert len(facts) == 5 * (5 * 4 + 2) and len(marked) == 7 and len({f["code"] for f in facts}) == 5
-    assert {f["fact"] for f in marked} <= {"customers", "price"}  # остальное на порог не влияет
-    assert {(f["quote"], f["url"]) for f in facts} == {(QUOTE, "https://example.com/a")}
-    alter(counted / "results/answers.csv", "сверить", "")
+    assert len(facts) == 5 * (5 * 4 + 2) and len({f["code"] for f in facts}) == 5
+    assert {(f["quote"], f["url"], f["why"]) for f in facts} == {(QUOTE, "https://example.com/a", "доказано")}
+    assert "check" not in facts[0]  # строк для человека нет: каждый ответ сверен агентом
+    alter(counted / "results/answers.csv", "доказано", "проверено")
     assert any("answers.csv не совпадает" in p for p in run.check())
-
-
-def test_every_proven_stop_is_for_the_human(counted, monkeypatch):
-    alter(counted / "rules/questions.yaml", "human_check:\n  value: 40", "human_check:\n  value: 0")
-    finished(counted, monkeypatch, drop="yes")
-    marked = [(f["fact"], f["quote"]) for f in facts_file(counted) if f["check"] == "сверить"]
-    assert marked == [("vendor_needs_approval", QUOTE)] * 5
 
 
 @pytest.mark.parametrize("fact, why, unclear", [("price", None, "1"), ("customers", run.CLOSED, "1"),
                                                 ("customers", None, "0")])
 def test_unreadable_sites_are_not_an_empty_market(counted, monkeypatch, fact, why, unclear):
     """Пятый сервис назван, но цены не видно или сайт закрыт: в таблице он неясный, а не отсутствующий."""
-    good = run.verify
+    good = run.read_page
 
-    def verify(url, row, question, model):
+    def read_page(url, question):
         if question.get("product") == "Epsilon" and question["id"] == fact:
-            return {"url": url, "problem": why or run.SILENT}, None
-        return good(url, row, question, model)
-    monkeypatch.setattr(run, "verify", verify)
+            return None, {"url": url, "problem": why or run.SILENT}
+        return good(url, question)
+    monkeypatch.setattr(run, "read_page", read_page)
     finished(counted, monkeypatch, control=0)
     rows = rows_of(counted, "industries")
     assert {(r["products"], r["named"], r["unclear"]) for r in rows} == {("4", "5", unclear)}
