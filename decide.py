@@ -45,7 +45,7 @@ def verdict(rule, value):
     """Ответ фильтра. value — границы числа, число доказанного (граница только снизу) или ответ; None — не собрано."""
     if "at_least" in rule:
         return at_least(*(value if isinstance(value, tuple) else (value, None)), rule["at_least"])
-    if value is None:
+    if value not in (YES, NO):
         return UNKNOWN
     return NO if value == rule["drop"] else YES
 

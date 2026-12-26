@@ -29,7 +29,7 @@
     виден результат, считают источником предвзятости ([Cochrane, глава 1](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-01) ✔).
 3.  **Отсев проверяют двое независимо**, и у каждого отсева записана причина
     ([Cochrane, глава 4](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04) ✔).
-4.  **Нет доказательства — ответ «неизвестно».** Он никого не отсеивает.
+4.  **Нет доказательства — ответ «неизвестно».** Он никого не отсеивает и не делает фильтр пройденным.
 5.  **Собирает один, проверяет другой, считает программа, решаешь ты.**
 6.  **Состояние лежит в файлах, а не в переписке** ([Anthropic о долгих задачах](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) ✔).
 
