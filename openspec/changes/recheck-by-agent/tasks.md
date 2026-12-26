@@ -37,23 +37,23 @@
 
 ## 3. Приёмка пробы программой
 
-- [ ] 3.1 `rules/questions.yaml` и `decide.VALUES`: `human_check` заменить на `misses_allowed`, `facts_per_miss` и
+- [x] 3.1 `rules/questions.yaml` и `decide.VALUES`: `human_check` заменить на `misses_allowed`, `facts_per_miss` и
   `stop_misses_allowed`, добавить `probe`; границы чисел и число контрольных отраслей проверить при чтении; в
   `rules/countries/us.yaml` переписать «почему» у `open` (решения 3, 4); проверка:
   `test_incomplete_or_repeated_rule_stops`, `test_changed_explanation_keeps_answers`
-- [ ] 3.2 `decide.trial` по `decide.outcome` и `decide.enough`; список отсеивающих ответов перенести из `proof_rows` в `decide.py`;
+- [x] 3.2 `decide.trial` по `decide.outcome` и `decide.enough`; список отсеивающих ответов перенести из `proof_rows` в `decide.py`;
   выделить из `next_steps` подготовку строк, полных отраслей и итога `trial` (решения 3, 4, 8); проверка:
   `test_probe_is_accepted_by_misses`
-- [ ] 3.3 `opened` берёт число открытых из `trial`; `unfilled` отдаёт клетки в порядке сбора без остановленных стран; `collect`
+- [x] 3.3 `opened` берёт число открытых из `trial`; `unfilled` отдаёт клетки в порядке сбора без остановленных стран; `collect`
   берёт из неё по одной клетке и держит ответы в памяти; после последней клетки, если способ негоден и продолжать негде, —
   `Stop`; иначе печатается следующий шаг (решение 4); проверка: `python -m pytest`, в том числе `test_probe_opens_the_rest`, `test_bad_probe_stops_the_collection`,
   `test_limit_crossed_after_the_probe`, `test_bad_country_does_not_stop_another`, и ни один из тестов, названных в 1.1, не изменён
-- [ ] 3.4 `decide.next_step` и `run.control` печатают числа и причину из `trial`, свои подсчёты убрать; вместо просьбы к человеку —
+- [x] 3.4 `decide.next_step` и `run.control` печатают числа и причину из `trial`, свои подсчёты убрать; вместо просьбы к человеку —
   «чиним способ» или «открыть следующие через PR» (решение 4); проверка: `test_bad_probe_stops_the_collection`,
   `test_collected_open_industries_ask_to_open_more`
-- [ ] 3.5 Убрать из `results/answers.csv` столбец `check` и отбор строк для человека; проверка: `test_every_fact_is_in_answers`,
+- [x] 3.5 Убрать из `results/answers.csv` столбец `check` и отбор строк для человека; проверка: `test_every_fact_is_in_answers`,
   `pre-commit run pylint --hook-stage manual --all-files`
-- [ ] 3.6 Закоммитить группу с отметками
+- [x] 3.6 Закоммитить группу с отметками
 
 ## 4. Документы
 

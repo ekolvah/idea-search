@@ -615,12 +615,13 @@ def test_probe_is_accepted_by_misses(counted, misses, stops, allowed, accepted):
     assert (trial["problem"] is None) is accepted
 
 
-@pytest.mark.parametrize("control, drop, names, recheck, shown, cells", [
-    (0, "no", NAMES, "unknown", ("расхождений 35 из 35", "предел 1"), 15),
-    (0, "yes", NAMES, "unknown", ("отсеивающих", "предел 0"), 6),
-    (3, "no", NAMES[:4], None, ("контрольных отраслей", "надо 3"), 1)], ids=["misses", "stop", "control"])
-def test_bad_probe_stops_the_collection(counted, monkeypatch, capsys, control, drop, names, recheck, shown, cells):
-    limits(counted, control, drop)
+@pytest.mark.parametrize("bounds, agents, expected", [
+    ((0, "no"), (NAMES, "unknown"), (("расхождений 35 из 35", "предел 1"), 15)),
+    ((0, "yes"), (NAMES, "unknown"), (("отсеивающих", "предел 0"), 6)),
+    ((3, "no"), (NAMES[:4], None), (("контрольных отраслей", "надо 3"), 1))], ids=["misses", "stop", "control"])
+def test_bad_probe_stops_the_collection(counted, monkeypatch, capsys, bounds, agents, expected):
+    limits(counted, *bounds)
+    (names, recheck), (shown, cells) = agents, expected
     answering(monkeypatch, names, recheck=recheck)
     assert run.main(["collect", "100"]) == 1
     assert len(run.cells()) == cells and industries(counted)

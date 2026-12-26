@@ -156,19 +156,20 @@ def test_verifier_does_not_see_collected_answer(counted, questions_first, monkey
     assert "collector" not in prompt and "example.com" not in prompt
 
 
-@pytest.mark.parametrize("said, quote, answer, why", [
-    ("no", QUOTE, "disputed", "сверяющий не согласен"), ("unknown", QUOTE, "unknown", "сверяющий не подтвердил"),
-    ("yes", "words that are not on this page", "unknown", "сверяющий не подтвердил")], ids=["other", "silent", "no-quote"])
-def test_rechecker_decides_the_cell(counted, questions_first, monkeypatch, said, quote, answer, why):
+@pytest.mark.parametrize("said, quote, expected", [
+    ("no", QUOTE, ("disputed", "сверяющий не согласен")), ("unknown", QUOTE, ("unknown", "сверяющий не подтвердил")),
+    ("yes", "words that are not on this page", ("unknown", "сверяющий не подтвердил"))], ids=["other", "silent", "no-quote"])
+def test_rechecker_decides_the_cell(counted, questions_first, monkeypatch, said, quote, expected):
     inner = fake_agent("yes", "yes")
     monkeypatch.setattr(run, "agent", lambda prompt, tools, schema, model: (
         {"answer": said, "quote": quote}, trace(searches=())) if model == RECHECKER else inner(prompt, tools, schema, model))
     monkeypatch.setattr(run, "page_text", lambda url: QUOTE)
-    run.collect(1)
+    with pytest.raises(run.Stop, match="отсеивающих"):  # «да» здесь отсеяло бы отрасль, поэтому сбор стоит
+        run.collect(1)
     (key, cell), = run.cells().items()
-    assert (cell["answer"], run.reason(cell)) == (answer, why)
+    assert (cell["answer"], run.reason(cell)) == expected
     row, = [r for r in rows_of(counted, "industries") if r["code"] == key[1]]
-    assert (row["vendor_needs_approval"], row["approval_not_needed"]) == (answer, "unknown")
+    assert (row["vendor_needs_approval"], row["approval_not_needed"]) == (expected[0], "unknown")
     assert run.check() == []
 
 

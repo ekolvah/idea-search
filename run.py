@@ -535,8 +535,7 @@ def prove_product(product, row, task, judges, spent):
 
 def prove(claimed, urls, row, question, judges, spent):
     """Ищет страницу, которая доказывает ответ, и о той же странице спрашивает сверяющего. spent копит цену на случай сбоя."""
-    first, second = judges
-    pages, text, verdict = [], None, None
+    pages, text, verdict, (first, second) = [], None, None, judges
     for url in urls if claimed != decide.UNKNOWN else []:
         text, page = read_page(url, question)
         if text is not None:
@@ -571,15 +570,15 @@ def judge(text, row, question, who, spent):
     prompt = (question_text(row, question) + VERIFY + page[:PAGE_CHARS] + "\n</page>"
               + (mark + menu[:MENU_CHARS] + "\n</menu>" if menu else ""))
     lost = []
-    try:
-        reply, trace = agent(prompt, "", VERDICT, model)
-    except AgentFailed as error:  # в карточке десятки проверок: одна осечка не должна губить её всю
-        lost = error.spent
-        spent += lost
+    for again in (True, False):  # в карточке десятки проверок: одна осечка не должна губить её всю
         try:
             reply, trace = agent(prompt, "", VERDICT, model)
-        except AgentFailed as again:
-            raise AgentFailed(f"{role}: {again}", [*spent, *again.spent]) from None
+            break
+        except AgentFailed as error:
+            lost += error.spent
+            spent += error.spent
+            if not again:
+                raise AgentFailed(f"{role}: {error}", [*spent]) from None
     record = {**reply, "models": trace["models"], "cost_usd": trace["cost_usd"], **({"lost": lost} if lost else {})}
     spent.append(record)
     problem = flaw(reply, page, mark + menu, question)
@@ -697,7 +696,7 @@ METHOD_STEPS = (
 # Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
 # Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
 METHOD_VERSION = 2
-METHOD_SOURCE = "953b4b3755eb80311c8fbd7f830fb9c2f532084f3be40c6df32fc0adc12a5870"  # pragma: allowlist secret
+METHOD_SOURCE = "85346b60f7d68f6ce93193371e3d97ed53953455f8d0421e233f04a3a123d775"  # pragma: allowlist secret
 
 
 def method_source():
@@ -729,28 +728,37 @@ def append(name, line):
         out.write(line + "\n")
 
 
-def opened(agreed):
-    """Отрасли, по которым правила разрешают сбор: контрольные и сверх них первые open из очереди каждой страны."""
+def trials(agreed, ours):
+    return decide.trials(agreed, industries(agreed, ours), ours)
+
+
+def opened(agreed, judged=None):
+    """Отрасли, по которым разрешён сбор: контрольные и первые из очереди каждой страны. judged — итог trials."""
     everyone, out = universe(agreed), []
-    for name, rule in agreed["countries"].items():
+    for name, (*_, found) in (judged or trials(agreed, current_cells(agreed))).items():
         ours = [r for r in everyone if r["country"] == name]
         waiting = decide.queue([r for r in ours if not r["control"]], agreed["filters"], agreed["order_seed"]["value"])
-        out += [r for r in ours if r["control"]] + waiting[: rule["open"]["value"]]
+        out += [r for r in ours if r["control"]] + waiting[: found["open"]]
     return out
+
+
+def unfilled(agreed, ours):
+    """Пустые клетки открытых отраслей в порядке сбора. Страны, где способ не годен, стоят."""
+    judged = trials(agreed, ours)
+    rows = [r for r in opened(agreed, judged) if not judged[r["country"]][-1]["problem"]]
+    # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
+    out = [(r, q) for q in tasks(agreed) for r in rows if (r["country"], r["code"], q["id"]) not in ours]
+    # клетка со сбоем уходит в конец, иначе она не пустит остальные
+    failed = collections.Counter((f["country"], f["code"], f["question"]) for f in failures())
+    return sorted(out, key=lambda item: failed[item[0]["country"], item[0]["code"], item[1]["id"]])
 
 
 def collect(count=1):
     ready()
     agreed = rules()
-    # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
-    rows, done = opened(agreed), current_cells(agreed)
-    queue = [(r, q) for q in tasks(agreed) for r in rows if (r["country"], r["code"], q["id"]) not in done]
-    # клетка со сбоем уходит в конец, иначе она не пустит остальные
-    failed = collections.Counter((f["country"], f["code"], f["question"]) for f in failures())
-    queue.sort(key=lambda item: failed[item[0]["country"], item[0]["code"], item[1]["id"]])
-    written = []
+    ours, written = current_cells(agreed), []
     try:
-        fill(queue[:count], agreed, written)
+        fill(count, agreed, ours, written)
     except BaseException:  # и Ctrl+C: таблица не должна отставать от записанных ответов
         if written:
             try:
@@ -760,31 +768,44 @@ def collect(count=1):
         raise
     if written:
         write_table(agreed)
-    print(f"осталось клеток: {len(queue) - len(written)}")
+    left = unfilled(agreed, ours)
+    bad = [decide.advice(name, found) for name, (*_, found) in trials(agreed, ours).items() if found["problem"]]
+    if bad and not left:
+        raise Stop("; ".join(bad))
+    print(f"осталось клеток: {len(left)}")
+    print(next_steps(agreed))
 
 
-def fill(queue, agreed, written):
-    """Собрать клетки по очереди. written пополняется сразу: по нему видно, что успели до сбоя."""
-    in_a_row, last = 0, None
-    for row, question in queue:
-        key = f"{row['country']}/{row['code']}/{question['id']}"
+def fill(count, agreed, ours, written):
+    """Собрать count клеток. Следующую выбираем заново: ответ мог открыть новые отрасли или остановить страну.
+
+    ours и written пополняются сразу: по ним видно, что успели до сбоя.
+    """
+    in_a_row, last, tried = 0, None, set()
+    for _ in range(count):
+        left = {(r["country"], r["code"], q["id"]): (r, q) for r, q in unfilled(agreed, ours)}
+        key = next((k for k in left if k not in tried), None)
+        if key is None:
+            break
+        tried.add(key)
+        name = "/".join(key)
         try:
-            result = collect_one(row, question, agreed)
+            result = collect_one(*left[key], agreed)
         except AgentFailed as error:
-            append("evidence/failures.jsonl", json.dumps({"country": row["country"], "code": row["code"],
-                                                          "question": question["id"], "at": now(),
-                                                          "problem": str(error), "spent": error.spent},
+            append("evidence/failures.jsonl", json.dumps({**dict(zip(("country", "code", "question"), key, strict=True)),
+                                                          "at": now(), "problem": str(error), "spent": error.spent},
                                                          ensure_ascii=False))
-            print(key, "сбой, клетка осталась пустой:", error)
+            print(name, "сбой, клетка осталась пустой:", error)
             in_a_row, last = in_a_row + 1, error
             if in_a_row == FAILURES_IN_A_ROW:
                 raise Stop(f"сбоев подряд: {in_a_row}, последний: {error}") from None
             continue
-        path = ROOT / f"evidence/{key}.json"
+        path = ROOT / f"evidence/{name}.json"
         write_json(path, result)
-        append("evidence/ledger.txt", f"{sha(path.read_bytes())} {key}")
-        written.append(key)
-        print(key, said(result, agreed))
+        append("evidence/ledger.txt", f"{sha(path.read_bytes())} {name}")
+        ours[key] = result
+        written.append(name)
+        print(name, said(result, agreed))
         in_a_row = 0
     if last and not written:  # иначе по одной клетке можно гонять сбой без конца
         raise Stop(f"ни одна клетка не заполнена, последний сбой: {last}")
@@ -899,14 +920,11 @@ def table_files(agreed):
             "results/answers.csv": as_csv(proof_rows(agreed, ours), PROOF_COLUMNS)}
 
 
-PROOF_COLUMNS = ["check", "country", "code", "industry", "product", "counted", "fact", "answer", "why", "quote", "url",
-                 "at"]
+PROOF_COLUMNS = ["country", "code", "industry", "product", "counted", "fact", "answer", "why", "quote", "url", "at"]
 
 
 def proof_rows(agreed, ours):
-    """Все собранные ответы с доказательствами. Отмеченные строки человек сверяет со страницей."""
-    drops = {(f["column"], f["drop"]) for f in agreed["filters"] if "drop" in f}
-    needed = decide.required(agreed)
+    """Все собранные ответы с доказательствами."""
     out = []
     for r, task in ((r, t) for r in universe(agreed) for t in tasks(agreed)):
         cell = ours.get((r["country"], r["code"], task["id"]))
@@ -917,38 +935,19 @@ def proof_rows(agreed, ours):
                  ] if "products" in cell else [("", "", task["id"], cell)]
         for product, is_paid, name, fact in found:
             page = fact["pages"][-1] if fact["pages"] else {}
-            out.append({"check": "сверить" if (name, fact["answer"]) in drops else "", "country": r["country"],
-                        "code": r["code"], "industry": r["title"], "product": product, "counted": is_paid, "fact": name,
-                        "answer": fact["answer"], "why": reason(fact), "quote": page.get("quote", ""),
-                        "url": page.get("url", ""), "at": cell["at"]})
-    proven = [f for f in out if f["counted"] is True and f["fact"] in needed]
-    for f in decide.shuffled(proven, lambda f: f"{f['code']}/{f['product']}/{f['fact']}",
-                             agreed["order_seed"]["value"])[: agreed["human_check"]["value"]]:
-        f["check"] = "сверить"
+            out.append({"country": r["country"], "code": r["code"], "industry": r["title"], "product": product,
+                        "counted": is_paid, "fact": name, "answer": fact["answer"], "why": reason(fact),
+                        "quote": page.get("quote", ""), "url": page.get("url", ""), "at": cell["at"]})
     return out
-
-
-def unfilled(agreed, ours):
-    """Пустые клетки отраслей, открытых правилами: (страна, код, вопрос)."""
-    needed = {(r["country"], r["code"], t["id"]) for r in opened(agreed) for t in tasks(agreed)}
-    return needed - ours.keys()
-
-
-def complete(key, agreed, ours):
-    """Есть ли у отрасли (страна, код) ответы на все вопросы."""
-    return all((*key, t["id"]) in ours for t in tasks(agreed))
 
 
 def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
     ours = current_cells(agreed)
-    made, empty = industries(agreed, ours), unfilled(agreed, ours)
-    out = []
-    for name in agreed["countries"]:
-        rows = [r for r in made if r["country"] == name]
-        full = [r for r in rows if complete((name, r["code"]), agreed, ours)]
+    empty, out = collections.Counter(r["country"] for r, _ in unfilled(agreed, ours)), []
+    for name, (rows, full, found) in trials(agreed, ours).items():
         outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
-        out.append(decide.next_step(name, agreed, rows, full, empty, outside))
+        out.append(decide.next_step(name, found, rows, full, empty[name], outside))
     return "\n".join(out)
 
 
@@ -959,26 +958,24 @@ def control():
     ready()
     agreed = rules()
     ours, listed = current_cells(agreed), {(r["country"], r["code"]): r for r in universe(agreed)}
-    made = {(r["country"], r["code"]): r for r in industries(agreed, ours)}
-    for name, rule in agreed["countries"].items():
-        lost, full = 0, []
-        for item in rule["control"]:
-            key = name, item["code"]
-            verdict = decide.by_statistics(listed[key], agreed["filters"]) if key in listed else "нет в списке"
+    for name, (_, full, found) in trials(agreed, ours).items():
+        lost, known = 0, {item["code"]: item for item in agreed["countries"][name]["control"]}
+        for code, item in known.items():
+            row = listed.get((name, code))
+            verdict = decide.by_statistics(row, agreed["filters"]) if row else "нет в списке"
             lost += verdict in (decide.NO, "нет в списке")
-            print(f"{verdict:8} {name} {item['code']} {item['name']}")
-            if key in listed and complete(key, agreed, ours):
-                full.append((made[key], item))
+            print(f"{verdict:8} {name} {code} {item['name']}")
         print("фильтры отсеяли живые примеры, их надо пересмотреть" if lost else "ни один живой пример не отсеян")
-        rows = sum(r["control"] for key, r in made.items() if key[0] == name)
-        print(f"{name}: собрано контрольных отраслей {len(full)} из {rows}")
-        for r, item in full:
+        ready_rows = [r for r in full if r["control"]]
+        print(f"{name}: собрано контрольных отраслей {len(ready_rows)} из {found['control']}")
+        for r in ready_rows:
             paid = decide.counted(ours[name, r["code"], "products"]["products"], agreed)
-            found = "найден" if any(is_named(p["name"], item["product"]) for p in paid) else "НЕ найден"
-            print(f"{r['result']:8} {r['code']} сервисов {r['products']}, {item['product']} {found}")
-        if len(full) == rows:
-            print(f"с нужным числом сервисов {sum(decide.enough(r, agreed) for r, _ in full)}, "
-                  f"надо {agreed['control_pass']['value']}")
+            product = known[r["code"]]["product"]
+            seen = any(is_named(p["name"], product) for p in paid)
+            print(f"{r['result']:8} {r['code']} сервисов {r['products']}, {product} {'найден' if seen else 'НЕ найден'}")
+        print(f"с нужным числом сервисов {found['live']}, надо {found['wanted']}; {decide.measured(found)}")
+        if found["problem"]:
+            print(decide.advice(name, found))
 
 
 def check():
