@@ -6,7 +6,8 @@ import urllib.error
 
 import pytest
 import yaml
-from conftest import HOME, NAMES, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, rows_of, solo_zip, trace
+from conftest import (HOME, NAMES, QUOTE, alter, answering, facts_file, fake_agent, finished, limits, merge, opened, rows_of,
+                      solo_zip, trace)
 
 import decide
 import run
@@ -33,7 +34,8 @@ def collected():
 
 def empty_cells():
     agreed = run.rules()
-    return {(r["country"], r["code"], task["id"]) for r, task in run.unfilled(agreed, run.current_cells(agreed))}
+    ours = run.current_cells(agreed)
+    return set(run.unfilled(agreed, ours, run.trials(agreed, ours)))
 
 
 def open_only(project, number, probe=3):
@@ -42,9 +44,9 @@ def open_only(project, number, probe=3):
     merge(project)
 
 
-def others():
+def others(agreed=None):
     """Открытые отрасли, кроме контрольных."""
-    return [r["code"] for r in run.opened(run.rules()) if not r["control"]]
+    return [r["code"] for r in opened(agreed) if not r["control"]]
 
 
 def second_country(project, monkeypatch):
@@ -220,7 +222,7 @@ def test_first_open_industries_match_the_probe():
     loaded = run.read_json(HOME / "data/us/sources.json")
     for item in agreed["countries"]["us"]["list_files"]:
         item["url"] = loaded[item["file"]]["url"]  # тест о порядке отраслей, новый адрес в PR ему не помеха
-    assert [r["code"] for r in run.opened(agreed) if not r["control"]][:3] == ["48411", "54194", "722511"]
+    assert others(agreed)[:3] == ["48411", "54194", "722511"]
 
 
 def test_collected_industry_outlives_new_order(counted, monkeypatch):
@@ -228,7 +230,7 @@ def test_collected_industry_outlives_new_order(counted, monkeypatch):
     finished(counted, monkeypatch)
     alter(counted / "rules/filters.yaml", "at_least: -0.05", "at_least: -0.9")
     merge(counted)
-    assert [r["code"] for r in run.opened(run.rules()) if not r["control"]] == ["238"]
+    assert others() == ["238"]
     rows = table(counted)
     assert (rows["us", "711"]["products"], rows["us", "238"]["products"]) == ("5", EMPTY)
 
@@ -549,8 +551,7 @@ def test_broken_edit_of_existing_rules(counted, capsys):
 
 def test_status_counts_by_country(counted, monkeypatch):
     open_only(counted, 1)
-    monkeypatch.setattr(run, "agent", fake_agent(names=NAMES))
-    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
+    answering(monkeypatch)
     run.collect(9)  # четыре карточки, четыре первых вопроса и один второй: готова одна отрасль
     shown = run.status()
     assert "us: в списке 5, вне списка 1, открыто 1 и контрольных 3, собрано 1" in shown
@@ -573,17 +574,6 @@ def test_complete_table_leaves_choice_to_human(counted, monkeypatch):
 
 # ---------- проба ----------
 
-def limits(project, control=0, drop="yes"):
-    alter(project / "rules/questions.yaml", "control_pass:\n  value: 0", f"control_pass:\n  value: {control}")
-    alter(project / "rules/filters.yaml", 'drop: "yes"', f'drop: "{drop}"')
-    merge(project)
-
-
-def answering(monkeypatch, names=NAMES, **said):
-    monkeypatch.setattr(run, "agent", fake_agent(names=names, **said))
-    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
-
-
 def test_probe_opens_the_rest(counted, monkeypatch):
     open_only(counted, 2, probe=1)
     answering(monkeypatch)
@@ -597,7 +587,7 @@ def test_probe_opens_the_rest(counted, monkeypatch):
 
 
 def judged(claimed, said, **more):
-    return {"answer": claimed, "quote_found": True, "verifier": claimed, "pages": [], **more, "recheck": {"answer": said}}
+    return {"answer": claimed, "verifier": claimed, "pages": [], **more, "recheck": {"answer": said}}
 
 
 @pytest.mark.parametrize("misses, stops, allowed, accepted", [
@@ -648,7 +638,7 @@ def test_bad_country_does_not_stop_another(project, monkeypatch, capsys):
     two_countries(project, monkeypatch)
     limits(project)
     good, bad = fake_agent(names=NAMES), fake_agent(names=NAMES, recheck="unknown")
-    monkeypatch.setattr(run, "agent", lambda *a: (bad if a[0].startswith("US") and a[3] == RECHECKER else good)(*a))
+    monkeypatch.setattr(run, "agent", lambda *a: (bad if a[0].startswith("US") else good)(*a))
     monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
     run.collect(20)
     shown = capsys.readouterr().out

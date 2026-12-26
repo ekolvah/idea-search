@@ -57,8 +57,12 @@ def by_statistics(row, filters):
 
 
 def queue(rows, filters, seed):
-    """Очередь на сбор: прошедшие фильтры по статистике, затем неясные, затем не прошедшие; внутри порядок случайный."""
-    return sorted(shuffled(rows, lambda r: r["code"], seed), key=lambda r: ORDER.index(by_statistics(r, filters)))
+    """Очередь на сбор: прошедшие фильтры по статистике, затем неясные, затем не прошедшие.
+
+    Внутри порядок случайный, но подобрать его под ответ нельзя: он следует из записанного в правилах слова.
+    """
+    return sorted(rows, key=lambda r: (ORDER.index(by_statistics(r, filters)),
+                                       hashlib.sha256(f"{seed}/{r['code']}".encode()).hexdigest()))
 
 
 def table(rows, answers, filters, first=()):
@@ -84,11 +88,6 @@ def overall(checks):
     if NO in checks.values():
         return NO
     return YES if all(v == YES for v in checks.values()) else UNKNOWN
-
-
-def shuffled(items, key, seed):
-    """Случайный порядок, который нельзя подобрать под ответ: он следует из записанного в правилах слова."""
-    return sorted(items, key=lambda item: hashlib.sha256(f"{seed}/{key(item)}".encode()).hexdigest())
 
 
 def outcome(claimed, verdict, recheck):
@@ -120,8 +119,10 @@ def settled(proof):
 
 
 def proofs(cell):
-    """Всё, что в клетке доказывали: сам ответ или каждый факт каждого сервиса."""
-    return [f for p in cell["products"] for f in p["facts"].values()] if "products" in cell else [cell]
+    """Всё, что в клетке доказывали: каждый факт каждого сервиса или сам ответ — (сервис, факт, доказательство)."""
+    if "products" not in cell:
+        return [(None, None, cell)]
+    return [(p, name, fact) for p in cell["products"] for name, fact in p["facts"].items()]
 
 
 def counted(products, rules):
@@ -163,12 +164,12 @@ def sites(product):
 # ---------- что дальше ----------
 
 def trials(agreed, made, cells):
-    """По каждой стране: строки таблицы, из них с ответами на все вопросы и годен ли способ."""
-    asked, out = [agreed["products"]["id"], *(q["id"] for q in agreed["questions"])], {}
+    """Итог trial по каждой стране и её строки таблицы: все (rows) и те, где собраны ответы на все вопросы (full)."""
+    out = {}
     for name in agreed["countries"]:
         rows = [r for r in made if r["country"] == name]
-        full = [r for r in rows if all((name, r["code"], question) in cells for question in asked)]
-        out[name] = rows, full, trial(name, agreed, rows, full, cells)
+        full = [r for r in rows if ABSENT not in r.values()]
+        out[name] = {**trial(name, agreed, rows, full, cells), "rows": rows, "full": full}
     return out
 
 
@@ -182,7 +183,7 @@ def trial(name, agreed, rows, full, cells):
     first = min(agreed["probe"]["value"], allowed)
     collected = all(r in full for r in control) and sum(r in full for r in others) >= first
     checked = [(question, proof) for (country, _, question), cell in cells.items() if country == name
-               for proof in proofs(cell) if proof.get("recheck")]
+               for *_, proof in proofs(cell) if proof.get("recheck")]
     missed = [(question, claimed(proof)) for question, proof in checked if settled(proof)[0] != claimed(proof)]
     out = {"control": len(control), "live": sum(enough(r, agreed) for r in control),
            "wanted": agreed["control_pass"]["value"], "checked": len(checked), "missed": len(missed),
@@ -190,7 +191,7 @@ def trial(name, agreed, rows, full, cells):
            "stops": sum(answer in rejecting(agreed) for answer in missed),
            "stop_limit": agreed["stop_misses_allowed"]["value"]}
     # отрасль без карточки сервисов ещё может оказаться живой
-    hope = sum((name, r["code"], agreed["products"]["id"]) not in cells for r in control)
+    hope = sum(r["products"] == ABSENT for r in control)
     problem = broken(out, hope, collected)
     return {**out, "problem": problem, "open": allowed if collected and not problem else first}
 
@@ -217,8 +218,9 @@ def advice(name, found):
     return f"{name}: {found['problem']}. Дальше: чиним способ, новые отрасли не открываем"
 
 
-def next_step(name, found, made, full, empty, outside):
-    """Что собрано по стране и что дальше. found — итог trial, empty — число пустых клеток, outside — отраслей вне списка."""
+def next_step(name, found, empty, outside):
+    """Что собрано по стране и что дальше. found — итог trials, empty — число пустых клеток, outside — отраслей вне списка."""
+    made, full = found["rows"], found["full"]
     shown = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {found['open']} и контрольных "
              f"{found['control']}, собрано {len(full)}. ")
     if found["problem"]:

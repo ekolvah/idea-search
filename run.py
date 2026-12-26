@@ -539,13 +539,13 @@ def prove(claimed, urls, row, question, judges, spent):
     for url in urls if claimed != decide.UNKNOWN else []:
         text, page = read_page(url, question)
         if text is not None:
-            said, verdict = judge(text, row, question, first, spent)
-            page |= said
+            page |= judge(text, row, question, first, spent)
+            verdict = None if "problem" in page else page["answer"]
         pages.append(page)
         if verdict:
             break
-    recheck = judge(text, row, question, second, spent)[0] if verdict == claimed else None
-    return {"pages": pages, "quote_found": verdict is not None, "verifier": verdict, "recheck": recheck,
+    recheck = judge(text, row, question, second, spent) if verdict == claimed else None
+    return {"pages": pages, "verifier": verdict, "recheck": recheck,
             "answer": decide.outcome(claimed, verdict, recheck)[0]}
 
 
@@ -564,7 +564,7 @@ def read_page(url, question):
 
 
 def judge(text, row, question, who, spent):
-    """(запись, ответ судьи). Ответ есть, только если его цитата найдена на странице. who — роль и модель."""
+    """Запись с ответом судьи. Ответ не доказан — причина в problem. who — роль и модель."""
     role, model = who
     page, mark, menu = text.partition(MENU)
     prompt = (question_text(row, question) + VERIFY + page[:PAGE_CHARS] + "\n</page>"
@@ -578,11 +578,11 @@ def judge(text, row, question, who, spent):
             lost += error.spent
             spent += error.spent
             if not again:
-                raise AgentFailed(f"{role}: {error}", [*spent]) from None
+                raise AgentFailed(f"{role}: {error}", spent) from None
     record = {**reply, "models": trace["models"], "cost_usd": trace["cost_usd"], **({"lost": lost} if lost else {})}
     spent.append(record)
     problem = flaw(reply, page, mark + menu, question)
-    return (record | {"problem": problem}, None) if problem else (record, reply["answer"])
+    return record | {"problem": problem} if problem else record
 
 
 def flaw(reply, page, menu, question):
@@ -696,7 +696,7 @@ METHOD_STEPS = (
 # Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
 # Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
 METHOD_VERSION = 2
-METHOD_SOURCE = "85346b60f7d68f6ce93193371e3d97ed53953455f8d0421e233f04a3a123d775"  # pragma: allowlist secret
+METHOD_SOURCE = "43edc1e213b9d493cd9dc29365919898372165bf2304512ae244df8d730e496b"  # pragma: allowlist secret
 
 
 def method_source():
@@ -732,25 +732,24 @@ def trials(agreed, ours):
     return decide.trials(agreed, industries(agreed, ours), ours)
 
 
-def opened(agreed, judged=None):
+def opened(agreed, judged):
     """Отрасли, по которым разрешён сбор: контрольные и первые из очереди каждой страны. judged — итог trials."""
     everyone, out = universe(agreed), []
-    for name, (*_, found) in (judged or trials(agreed, current_cells(agreed))).items():
+    for name, found in judged.items():
         ours = [r for r in everyone if r["country"] == name]
         waiting = decide.queue([r for r in ours if not r["control"]], agreed["filters"], agreed["order_seed"]["value"])
         out += [r for r in ours if r["control"]] + waiting[: found["open"]]
     return out
 
 
-def unfilled(agreed, ours):
-    """Пустые клетки открытых отраслей в порядке сбора. Страны, где способ не годен, стоят."""
-    judged = trials(agreed, ours)
-    rows = [r for r in opened(agreed, judged) if not judged[r["country"]][-1]["problem"]]
+def unfilled(agreed, ours, judged):
+    """Пустые клетки открытых отраслей в порядке сбора: ключ -> (отрасль, вопрос). Страны, где способ не годен, стоят."""
+    rows = [r for r in opened(agreed, judged) if not judged[r["country"]]["problem"]]
     # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
-    out = [(r, q) for q in tasks(agreed) for r in rows if (r["country"], r["code"], q["id"]) not in ours]
+    out = {(r["country"], r["code"], q["id"]): (r, q) for q in tasks(agreed) for r in rows}
     # клетка со сбоем уходит в конец, иначе она не пустит остальные
     failed = collections.Counter((f["country"], f["code"], f["question"]) for f in failures())
-    return sorted(out, key=lambda item: failed[item[0]["country"], item[0]["code"], item[1]["id"]])
+    return {key: out[key] for key in sorted(out, key=failed.__getitem__) if key not in ours}
 
 
 def collect(count=1):
@@ -768,8 +767,9 @@ def collect(count=1):
         raise
     if written:
         write_table(agreed)
-    left = unfilled(agreed, ours)
-    bad = [decide.advice(name, found) for name, (*_, found) in trials(agreed, ours).items() if found["problem"]]
+    judged = trials(agreed, ours)
+    left = unfilled(agreed, ours, judged)
+    bad = [decide.advice(name, found) for name, found in judged.items() if found["problem"]]
     if bad and not left:
         raise Stop("; ".join(bad))
     print(f"осталось клеток: {len(left)}")
@@ -783,7 +783,7 @@ def fill(count, agreed, ours, written):
     """
     in_a_row, last, tried = 0, None, set()
     for _ in range(count):
-        left = {(r["country"], r["code"], q["id"]): (r, q) for r, q in unfilled(agreed, ours)}
+        left = unfilled(agreed, ours, trials(agreed, ours))
         key = next((k for k in left if k not in tried), None)
         if key is None:
             break
@@ -822,7 +822,7 @@ def reason(cell):
     judged = decide.settled(cell)[1]
     if judged:
         return judged
-    if cell.get("products") == [] or cell.get("collected", {}).get("answer") == decide.UNKNOWN:
+    if cell.get("products") == [] or decide.claimed(cell) == decide.UNKNOWN:
         searches, opened = cell["trace"]["searches"], cell["trace"]["opened"]
         if not searches:
             return "агент не искал"
@@ -854,7 +854,7 @@ def reasons():
         for (answer, why), number in found.most_common():
             print(f"  {number:3} {answer} — {why}")
     lost = failures()
-    judged = [record for c in ours.values() for fact in decide.proofs(c)
+    judged = [record for c in ours.values() for *_, fact in decide.proofs(c)
               for record in (*fact["pages"], fact["recheck"] or {})]
     kept = cost([*(c["trace"] for c in ours.values()), *judged, *(t for r in judged for t in r.get("lost", []))])
     print(f"цена: ${kept:.2f} и ещё ${cost(t for f in lost for t in f['spent']):.2f} на сбои; "
@@ -931,12 +931,10 @@ def proof_rows(agreed, ours):
         if cell is None:
             continue
         paid = decide.counted(cell.get("products", []), agreed)
-        found = [(p["name"], p in paid, name, fact) for p in cell["products"] for name, fact in p["facts"].items()
-                 ] if "products" in cell else [("", "", task["id"], cell)]
-        for product, is_paid, name, fact in found:
+        for product, name, fact in decide.proofs(cell):
             page = fact["pages"][-1] if fact["pages"] else {}
-            out.append({"country": r["country"], "code": r["code"], "industry": r["title"], "product": product,
-                        "counted": is_paid, "fact": name, "answer": fact["answer"], "why": reason(fact),
+            out.append({"country": r["country"], "code": r["code"], "industry": r["title"], "product": product["name"] if product else "",
+                        "counted": product in paid if product else "", "fact": name or task["id"], "answer": fact["answer"], "why": reason(fact),
                         "quote": page.get("quote", ""), "url": page.get("url", ""), "at": cell["at"]})
     return out
 
@@ -944,10 +942,11 @@ def proof_rows(agreed, ours):
 def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
     ours = current_cells(agreed)
-    empty, out = collections.Counter(r["country"] for r, _ in unfilled(agreed, ours)), []
-    for name, (rows, full, found) in trials(agreed, ours).items():
+    judged = trials(agreed, ours)
+    empty, out = collections.Counter(country for country, *_ in unfilled(agreed, ours, judged)), []
+    for name, found in judged.items():
         outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
-        out.append(decide.next_step(name, found, rows, full, empty[name], outside))
+        out.append(decide.next_step(name, found, empty[name], outside))
     return "\n".join(out)
 
 
@@ -958,7 +957,7 @@ def control():
     ready()
     agreed = rules()
     ours, listed = current_cells(agreed), {(r["country"], r["code"]): r for r in universe(agreed)}
-    for name, (_, full, found) in trials(agreed, ours).items():
+    for name, found in trials(agreed, ours).items():
         lost, known = 0, {item["code"]: item for item in agreed["countries"][name]["control"]}
         for code, item in known.items():
             row = listed.get((name, code))
@@ -966,7 +965,7 @@ def control():
             lost += verdict in (decide.NO, "нет в списке")
             print(f"{verdict:8} {name} {code} {item['name']}")
         print("фильтры отсеяли живые примеры, их надо пересмотреть" if lost else "ни один живой пример не отсеян")
-        ready_rows = [r for r in full if r["control"]]
+        ready_rows = [r for r in found["full"] if r["control"]]
         print(f"{name}: собрано контрольных отраслей {len(ready_rows)} из {found['control']}")
         for r in ready_rows:
             paid = decide.counted(ours[name, r["code"], "products"]["products"], agreed)
@@ -1043,7 +1042,7 @@ def check_evidence(same_math):
         key, c = path.relative_to(folder).with_suffix("").as_posix(), read_json(path)
         if latest.get(key) != sha(path.read_bytes()):
             problems.append(f"ответ {key} записан не программой")
-        elif same_math and any(f["answer"] != decide.settled(f)[0] for f in decide.proofs(c)):
+        elif same_math and any(f["answer"] != decide.settled(f)[0] for *_, f in decide.proofs(c)):
             problems.append(f"ответ {key} не следует из доказательств")
     return problems
 

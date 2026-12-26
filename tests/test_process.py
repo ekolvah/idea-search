@@ -11,14 +11,14 @@ import time
 import urllib.error
 
 import pytest
-from conftest import HOME, NAMES, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, product, rows_of, trace
+from conftest import HOME, NAMES, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, opened, product, rows_of, trace
 
 import decide
 import run
 
 
 def shortlisted():
-    return [r["code"] for r in run.opened(run.rules())]
+    return [r["code"] for r in opened()]
 
 
 # ---------- правила ----------
@@ -371,7 +371,7 @@ def test_short_quote_is_not_called_absent(counted, questions_first, monkeypatch)
 
 def test_barrier_outweighs_silent_page():
     pages = [{"problem": run.SILENT}, {"problem": run.CLOSED}]
-    cell = {"quote_found": False, "collected": {"answer": "yes"}, "pages": pages}
+    cell = {"collected": {"answer": "yes"}, "pages": pages}
     assert run.reason(cell) == run.CLOSED
     assert run.reason({**cell, "pages": []}) == "ответ без ссылок"
 
@@ -455,9 +455,9 @@ def test_menu_proves_only_no(project, monkeypatch, answer, proved):
     question = run.about(run.rules()["products"]["facts"][0], "Alpha")
     text, _ = run.read_page("https://example.com/a", question)
     row = {"label": "US", "classification": "NAICS", "code": "1", "title": "Lawn"}
-    said, verdict = run.judge(text, row, question, ("проверяющий", "m"), [])
+    said = run.judge(text, row, question, ("проверяющий", "m"), [])
     assert links in prompts[0]
-    assert (verdict, said.get("problem")) == ((answer, None) if proved else (None, run.NO_QUOTE))
+    assert said.get("problem") == (None if proved else run.NO_QUOTE)
 
 
 def test_name_in_the_menu_is_not_a_page_about_the_product(monkeypatch):

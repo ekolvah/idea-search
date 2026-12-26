@@ -133,15 +133,30 @@ def product(name, site="example.com", **answers):
     return {"name": name, "facts": {f: {"answer": a, "pages": [{"url": f"https://{site}/{f}"}]} for f, a in facts.items()}}
 
 
+def limits(project, control=0, drop="yes"):
+    """Сколько контрольных отраслей должно пройти и какой ответ отсеивает отрасль."""
+    alter(project / "rules/questions.yaml", "control_pass:\n  value: 0", f"control_pass:\n  value: {control}")
+    alter(project / "rules/filters.yaml", 'drop: "yes"', f'drop: "{drop}"')
+    merge(project)
+
+
+def answering(monkeypatch, names=NAMES, **said):
+    monkeypatch.setattr(run, "agent", fake_agent(names=names, **said))
+    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
+
+
 def finished(project, monkeypatch, names=NAMES, control=2, drop="no"):
     """Собрано всё, что открыто правилами. Контрольных отраслей в выдуманном списке две."""
-    monkeypatch.setattr(run, "agent", fake_agent("yes", "yes", names))
-    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
-    alter(project / "rules/filters.yaml", 'drop: "yes"', f'drop: "{drop}"')
-    alter(project / "rules/questions.yaml", "control_pass:\n  value: 0", f"control_pass:\n  value: {control}")
-    merge(project)
+    answering(monkeypatch, names)
+    limits(project, control, drop)
     run.collect(100)
     assert run.check() == []
+
+
+def opened(agreed=None):
+    """Отрасли, открытые правилами и собранными ответами."""
+    agreed = agreed or run.rules()
+    return run.opened(agreed, run.trials(agreed, run.current_cells(agreed)))
 
 
 def rows_of(project, name):
