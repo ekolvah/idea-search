@@ -16,12 +16,12 @@
 
 ## 3. Verify
 
-- [ ] 3.1 Запустить `/simplify` и закоммитить правки
-- [ ] 3.2 Запустить `openspec validate --strict --all` и `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: оба завершились с кодом 0
+- [x] 3.1 Запустить `/simplify` и закоммитить правки
+- [x] 3.2 Запустить `openspec validate --strict --all` и `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: оба завершились с кодом 0
 
 ## 4. Deliver
 
-- [ ] 4.1 `agent-process archive_change fix-license-filter`, затем `gh pr create --title "fix: fix-license-filter" --body-file <report>`: что изменится в отборе, риски из design.md, карта тестов; проверка: PR открыт
+- [x] 4.1 `agent-process archive_change fix-license-filter`, затем `gh pr create --title "fix: fix-license-filter" --body-file <report>`: что изменится в отборе, риски из design.md, карта тестов; проверка: PR открыт
 - [ ] 4.2 `gh pr merge <PR> --auto --squash`, затем `agent-process wait_for_pr <PR>`; проверка: проверки завершились, открытых P0/P1 нет, PR ждёт Approve человека
 
 ## Scenario → test map
