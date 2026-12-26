@@ -4,9 +4,9 @@
 
 ## 1. RED
 
-- [ ] 1.1 Исправить ожидания для «unknown» и «disputed» в `test_only_proven_answer_drops` (`tests/test_table.py`) и `test_only_proven_approval_stops` (`tests/test_process.py`); проверка: `agent-process check_red` с именами этих четырёх случаев завершается с кодом 0
-- [ ] 1.2 Добавить в `tests/test_table.py` `test_proven_opposite_answer_passes`: прямой вызов `decide.verdict` для `drop: "no"` и ответа «yes», без фикстур и сбора; этого значения `drop` не проверяет ни один тест; проверка: тест проходит и до правки, в `check_red` не входит
-- [ ] 1.3 Коммит RED с отметками группы 1
+- [x] 1.1 Исправить ожидания для «unknown» и «disputed» в `test_only_proven_answer_drops` (`tests/test_table.py`) и `test_only_proven_approval_stops` (`tests/test_process.py`); проверка: `agent-process check_red` с именами этих четырёх случаев завершается с кодом 0
+- [x] 1.2 Добавить в `tests/test_table.py` `test_proven_opposite_answer_passes`: прямой вызов `decide.verdict` для `drop: "no"` и ответа «yes», без фикстур и сбора; этого значения `drop` не проверяет ни один тест; проверка: тест проходит и до правки, в `check_red` не входит
+- [x] 1.3 Коммит RED с отметками группы 1
 
 ## 2. Фильтр
 

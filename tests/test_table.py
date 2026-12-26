@@ -115,14 +115,18 @@ def test_unproven_shortage_is_unknown(answered):
     assert row["result"] != "no"
 
 
-@pytest.mark.parametrize("said, seen", [(("yes", "yes"), ("yes", "no")), (("unknown", "yes"), ("unknown", "yes")),
-                                        (("yes", "no"), ("disputed", "yes"))])
+@pytest.mark.parametrize("said, seen", [(("yes", "yes"), ("yes", "no")), (("unknown", "yes"), ("unknown", "unknown")),
+                                        (("yes", "no"), ("disputed", "unknown"))])
 def test_only_proven_answer_drops(counted, monkeypatch, questions_first, said, seen):
     monkeypatch.setattr(run, "agent", fake_agent(*said))
     monkeypatch.setattr(run, "page_text", lambda url: QUOTE)
     run.collect(1)
     row = industries(counted)[collected()]
     assert (row["vendor_needs_approval"], row["approval_not_needed"]) == seen
+
+
+def test_proven_opposite_answer_passes():
+    assert decide.verdict({"drop": "no"}, "yes") == "yes"
 
 
 def test_uncollected_answer_leaves_filter_unknown(counted):
