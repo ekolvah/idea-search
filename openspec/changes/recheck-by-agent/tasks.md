@@ -23,17 +23,17 @@
 
 ## 2. Сверка ответа вторым агентом
 
-- [ ] 2.1 `rules/questions.yaml` и `decide.VALUES`: `recheck_model` со словами «почему»; остановка, если модель та же, что у
+- [x] 2.1 `rules/questions.yaml` и `decide.VALUES`: `recheck_model` со словами «почему»; остановка, если модель та же, что у
   сборщика (решение 6); проверка: `test_incomplete_or_repeated_rule_stops`
-- [ ] 2.2 `run.py`: разделить `verify` на чтение страницы и `judge` с повтором, проверкой цитаты и ценой; `prove` получает пару
+- [x] 2.2 `run.py`: разделить `verify` на чтение страницы и `judge` с повтором, проверкой цитаты и ценой; `prove` получает пару
   моделей и после согласия проверяющего спрашивает сверяющего о том же тексте (решение 1); проверка:
   `test_verifier_does_not_see_collected_answer`, `test_one_slip_of_verifier_does_not_lose_the_card`
-- [ ] 2.3 `decide.outcome` вместо `decide.cell`; из неё берут ответ `prove` и `check_evidence`, причину — `reason`; `proofs`
+- [x] 2.3 `decide.outcome` вместо `decide.cell`; из неё берут ответ `prove` и `check_evidence`, причину — `reason`; `proofs`
   перенести в `decide.py`; `reasons` включает цену сверки (решения 2, 8); проверка: `test_rechecker_decides_the_cell`,
   `test_uncounted_product_is_not_checked_further`, `test_answer_without_rechecker_consent_is_reported`
-- [ ] 2.4 Модель сверяющего — в `run.version`, новые шаги — в `METHOD_STEPS`, `METHOD_VERSION = 2`, новый `METHOD_SOURCE`
+- [x] 2.4 Модель сверяющего — в `run.version`, новые шаги — в `METHOD_STEPS`, `METHOD_VERSION = 2`, новый `METHOD_SOURCE`
   (решение 7); проверка: `test_changed_model_or_limit_makes_answers_stale`, `test_method_source_is_declared`
-- [ ] 2.5 Закоммитить группу с отметками
+- [x] 2.5 Закоммитить группу с отметками
 
 ## 3. Приёмка пробы программой
 

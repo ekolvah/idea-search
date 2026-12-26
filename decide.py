@@ -91,11 +91,37 @@ def shuffled(items, key, seed):
     return sorted(items, key=lambda item: hashlib.sha256(f"{seed}/{key(item)}".encode()).hexdigest())
 
 
-def cell(collected, quote_found, verdict):
-    """Итог одной клетки. Без найденной цитаты — «неизвестно», при разногласии — «спорно»."""
-    if collected["answer"] == UNKNOWN or not quote_found:
-        return UNKNOWN
-    return collected["answer"] if verdict == collected["answer"] else DISPUTED
+def outcome(claimed, verdict, recheck):
+    """(ответ клетки, почему он такой). Причина None — доказательства нет, и почему, видно по страницам.
+
+    claimed — ответ сборщика, verdict — ответ проверяющего с найденной цитатой, recheck — запись сверяющего.
+    """
+    if claimed == UNKNOWN or verdict is None:
+        return UNKNOWN, None
+    if verdict != claimed:
+        return DISPUTED, "ответы разошлись"
+    if recheck is None:
+        return UNKNOWN, "сверяющего не спрашивали"
+    if "problem" in recheck:
+        return UNKNOWN, "сверяющий не подтвердил"
+    if recheck["answer"] != claimed:
+        return DISPUTED, "сверяющий не согласен"
+    return claimed, "доказано"
+
+
+def claimed(proof):
+    """Что утверждал сборщик. О сервисе он приводит только то, что считает верным, поэтому там всегда «да»."""
+    return proof.get("collected", {}).get("answer", YES)
+
+
+def settled(proof):
+    """Итог по записи о доказательстве: ответ и причина."""
+    return outcome(claimed(proof), proof.get("verifier"), proof.get("recheck"))
+
+
+def proofs(cell):
+    """Всё, что в клетке доказывали: сам ответ или каждый факт каждого сервиса."""
+    return [f for p in cell["products"] for f in p["facts"].values()] if "products" in cell else [cell]
 
 
 def counted(products, rules):
@@ -174,7 +200,7 @@ CARD_COLUMNS = {  # столбцы карточки сервисов: вид и 
     "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
     "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
 OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
-VALUES = {**dict.fromkeys(("model", "order_seed"), TEXT),
+VALUES = {**dict.fromkeys(("model", "recheck_model", "order_seed"), TEXT),
           **dict.fromkeys(("control_pass", "human_check", "searches_per_cell"), NUMBER)}
 SETTINGS = {
     **{f"{name}.value": kinds for name, kinds in VALUES.items()}, **{f"{name}.why": TEXT for name in VALUES},
@@ -203,6 +229,8 @@ def validated(found, countries):
     """Правила одним словарём. Ошибка в них останавливает программу с названием файла и поля."""
     asked, filters = (found.pop(name) for name in RULES)
     need(RULES[0], asked, SETTINGS)
+    if asked["recheck_model"]["value"] == asked["model"]["value"]:
+        raise ValueError(f"{RULES[0]}: в поле recheck_model.value та же модель, что в model.value")
     card = asked["products"]
     for place, items, fields in ((f"{RULES[0]}, products.facts", card["facts"], FACT),
                                  (f"{RULES[0]}, questions", asked["questions"], QUESTION)):

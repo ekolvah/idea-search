@@ -505,8 +505,9 @@ def tasks(agreed):
 
 
 def collect_one(row, task, agreed):
-    """Сборщик ищет и даёт ссылки. Страницу открывает программа. Проверяющий не знает ответа сборщика."""
+    """Сборщик ищет и даёт ссылки. Страницу открывает программа. Проверяющий и сверяющий не знают прежних ответов."""
     model, card = agreed["model"]["value"], "facts" in task
+    judges = ("проверяющий", model), ("сверяющий", agreed["recheck_model"]["value"])
     limit = task["searches"] if card else agreed["searches_per_cell"]["value"]
     if card:
         prompt, schema = products_text(row, task) + LIST.format(limit=limit, most=task["max"]), products_schema(task)
@@ -517,67 +518,86 @@ def collect_one(row, task, agreed):
             "collected": collected, "trace": trace, "over_limit": len(trace["searches"]) > limit}
     spent = [trace]
     if not card:
-        return {**cell, **prove(collected["answer"], collected["urls"], row, task, model, spent)}
+        return {**cell, **prove(collected["answer"], collected["urls"], row, task, judges, spent)}
     return {**cell, "products": [
-        {"name": p["name"], "facts": prove_product(p, row, task, model, spent)} for p in collected["products"]]}
+        {"name": p["name"], "facts": prove_product(p, row, task, judges, spent)} for p in collected["products"]]}
 
 
-def prove_product(product, row, task, model, spent):
+def prove_product(product, row, task, judges, spent):
     """Факты по порядку. Обязательный не доказан — сервис уже не считается, и остальные не проверяем: это деньги."""
     facts = {}
     for fact in task["facts"]:
-        facts[fact["id"]] = prove(decide.YES, product[fact["id"]], row, about(fact, product["name"]), model, spent)
+        facts[fact["id"]] = prove(decide.YES, product[fact["id"]], row, about(fact, product["name"]), judges, spent)
         if fact["required"] and facts[fact["id"]]["answer"] != decide.YES:
             break
     return facts
 
 
-def prove(claimed, urls, row, question, model, spent):
-    """Ищет страницу, которая доказывает ответ. spent копит цену на случай, если клетка сорвётся."""
-    pages, verdict = [], None
+def prove(claimed, urls, row, question, judges, spent):
+    """Ищет страницу, которая доказывает ответ, и о той же странице спрашивает сверяющего. spent копит цену на случай сбоя."""
+    first, second = judges
+    pages, text, verdict = [], None, None
     for url in urls if claimed != decide.UNKNOWN else []:
-        try:
-            page, verdict = verify(url, row, question, model)
-        except AgentFailed as first:  # в карточке десятки проверок: одна осечка не должна губить её всю
-            spent += first.spent
-            try:
-                page, verdict = verify(url, row, question, model)
-            except AgentFailed as error:
-                raise AgentFailed(f"проверяющий: {error}", [*spent, *error.spent]) from None
-            page["lost"] = first.spent
+        text, page = read_page(url, question)
+        if text is not None:
+            said, verdict = judge(text, row, question, first, spent)
+            page |= said
         pages.append(page)
-        spent.append(page)
         if verdict:
             break
-    return {"pages": pages, "quote_found": verdict is not None, "verifier": verdict,
-            "answer": decide.cell({"answer": claimed}, verdict is not None, verdict)}
+    recheck = judge(text, row, question, second, spent)[0] if verdict == claimed else None
+    return {"pages": pages, "quote_found": verdict is not None, "verifier": verdict, "recheck": recheck,
+            "answer": decide.outcome(claimed, verdict, recheck)[0]}
 
 
-def verify(url, row, question, model):
-    """(что вышло со страницей, ответ проверяющего). Ответ есть, только если его цитата найдена на странице.
+def read_page(url, question):
+    """(текст страницы, запись о ней). Текста нет — судить не по чему, причина в записи."""
+    try:
+        text = page_text(url)
+    except Unreadable as error:
+        return None, {"url": url, "problem": error.args[0], "detail": error.args[1]}
+    except Exception as error:  # любая неудача чтения значит одно: доказательства нет
+        return None, {"url": url, "problem": BROKEN, "detail": str(error)[:120]}
+    page, _, menu = text.partition(MENU)
+    if "product" in question and not is_named(page, question["product"]):
+        return None, {"url": url, "problem": NOT_NAMED}
+    return text, {"url": url, "page_sha256": sha(text.encode()), "page_chars": len(page), "menu_chars": len(menu)}
+
+
+def judge(text, row, question, who, spent):
+    """(запись, ответ судьи). Ответ есть, только если его цитата найдена на странице. who — роль и модель."""
+    role, model = who
+    page, mark, menu = text.partition(MENU)
+    prompt = (question_text(row, question) + VERIFY + page[:PAGE_CHARS] + "\n</page>"
+              + (mark + menu[:MENU_CHARS] + "\n</menu>" if menu else ""))
+    lost = []
+    try:
+        reply, trace = agent(prompt, "", VERDICT, model)
+    except AgentFailed as error:  # в карточке десятки проверок: одна осечка не должна губить её всю
+        lost = error.spent
+        spent += lost
+        try:
+            reply, trace = agent(prompt, "", VERDICT, model)
+        except AgentFailed as again:
+            raise AgentFailed(f"{role}: {again}", [*spent, *again.spent]) from None
+    record = {**reply, "models": trace["models"], "cost_usd": trace["cost_usd"], **({"lost": lost} if lost else {})}
+    spent.append(record)
+    problem = flaw(reply, page, mark + menu, question)
+    return (record | {"problem": problem}, None) if problem else (record, reply["answer"])
+
+
+def flaw(reply, page, menu, question):
+    """Почему ответ судьи не доказан; None — доказан.
 
     Меню из скриптов посетитель видит не сразу, поэтому им можно доказать «нет», но не «да».
     """
-    try:
-        page, mark, menu = page_text(url).partition(MENU)
-    except Unreadable as error:
-        return {"url": url, "problem": error.args[0], "detail": error.args[1]}, None
-    except Exception as error:  # любая неудача чтения значит одно: доказательства нет
-        return {"url": url, "problem": BROKEN, "detail": str(error)[:120]}, None
-    if "product" in question and not is_named(page, question["product"]):
-        return {"url": url, "problem": NOT_NAMED}, None
-    reply, trace = agent(question_text(row, question) + VERIFY + page[:PAGE_CHARS] + "\n</page>"
-                         + (mark + menu[:MENU_CHARS] + "\n</menu>" if menu else ""), "", VERDICT, model)
-    note = {"url": url, "page_sha256": sha((page + mark + menu).encode()), "page_chars": len(page),
-            "menu_chars": len(menu), **reply,
-            "models": trace["models"], "cost_usd": trace["cost_usd"]}
     if reply["answer"] == decide.UNKNOWN:
-        return {**note, "problem": CUT if len(page) > PAGE_CHARS or len(menu) > MENU_CHARS else SILENT}, None
-    if not has_quote(page if reply["answer"] == decide.YES else page + mark + menu, reply["quote"]):
-        return {**note, "problem": SHORT_QUOTE if len(reply["quote"].split()) < QUOTE_WORDS else NO_QUOTE}, None
+        return CUT if len(page) > PAGE_CHARS or len(menu) > len(MENU) + MENU_CHARS else SILENT
+    if not has_quote(page if reply["answer"] == decide.YES else page + menu, reply["quote"]):
+        return SHORT_QUOTE if len(reply["quote"].split()) < QUOTE_WORDS else NO_QUOTE
     if reply["answer"] == decide.YES and not re.search(question.get("quote_has", ""), reply["quote"]):
-        return {**note, "problem": INCOMPLETE}, None
-    return note, reply["answer"]
+        return INCOMPLETE
+    return None
 
 
 def version(row, task, agreed):
@@ -587,7 +607,7 @@ def version(row, task, agreed):
         asked["facts"] = [agent_sees(fact) for fact in task["facts"]]
     job = [LIST, products_schema(task)] if card else [COLLECT, ANSWER, agreed["searches_per_cell"]["value"]]
     parts = [row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
-             row["search_sites"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
+             agreed["recheck_model"]["value"], row["search_sites"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
              ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD_VERSION]
     return sha(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode())
 
@@ -673,11 +693,11 @@ def has_quote(page, quote):
 # Код, от которого зависит ответ.
 METHOD_STEPS = (
     agent, read_trace, fits, products_schema, industry, question_text, about, products_text, collect_one, prove_product,
-    prove, verify, page_text, readable, script_links, plain, squash, is_named, has_quote)
+    prove, read_page, judge, flaw, page_text, readable, script_links, plain, squash, is_named, has_quote)
 # Код этих шагов изменён — реши в том же PR. Ответы станут другими: подними METHOD_VERSION, прежние устареют.
 # Не станут: оставь версию. METHOD_SOURCE нужно обновить в обоих случаях, новое значение назовёт упавший тест.
-METHOD_VERSION = 1
-METHOD_SOURCE = "7d2a4fa58e59bc78f8e9b8d8b6d8f125d227d59d51ed1c1fbfd4156c6dfb1a67"  # pragma: allowlist secret
+METHOD_VERSION = 2
+METHOD_SOURCE = "953b4b3755eb80311c8fbd7f830fb9c2f532084f3be40c6df32fc0adc12a5870"  # pragma: allowlist secret
 
 
 def method_source():
@@ -778,8 +798,9 @@ def said(cell, agreed):
 
 def reason(cell):
     """Почему такой ответ. Преграда важнее остального: на закрытой странице доказательство могло быть."""
-    if cell.get("quote_found"):
-        return "ответы разошлись" if cell["answer"] == decide.DISPUTED else "доказано"
+    judged = decide.settled(cell)[1]
+    if judged:
+        return judged
     if cell.get("products") == [] or cell.get("collected", {}).get("answer") == decide.UNKNOWN:
         searches, opened = cell["trace"]["searches"], cell["trace"]["opened"]
         if not searches:
@@ -812,16 +833,12 @@ def reasons():
         for (answer, why), number in found.most_common():
             print(f"  {number:3} {answer} — {why}")
     lost = failures()
-    pages = [page for c in ours.values() for fact in proofs(c) for page in fact["pages"]]
-    kept = cost([*(c["trace"] for c in ours.values()), *pages, *(t for p in pages for t in p.get("lost", []))])
+    judged = [record for c in ours.values() for fact in decide.proofs(c)
+              for record in (*fact["pages"], fact["recheck"] or {})]
+    kept = cost([*(c["trace"] for c in ours.values()), *judged, *(t for r in judged for t in r.get("lost", []))])
     print(f"цена: ${kept:.2f} и ещё ${cost(t for f in lost for t in f['spent']):.2f} на сбои; "
           f"поисков больше предела в клетках: {sum(c['over_limit'] for c in ours.values())}; "
           f"сбоев за всё время: {len(lost)}")
-
-
-def proofs(cell):
-    """Всё, что в клетке доказывали: сам ответ или каждый факт каждого сервиса."""
-    return [f for p in cell["products"] for f in p["facts"].values()] if "products" in cell else [cell]
 
 
 def cost(traces):
@@ -1029,8 +1046,7 @@ def check_evidence(same_math):
         key, c = path.relative_to(folder).with_suffix("").as_posix(), read_json(path)
         if latest.get(key) != sha(path.read_bytes()):
             problems.append(f"ответ {key} записан не программой")
-        elif same_math and any(f["answer"] != decide.cell(c["collected"] if f is c else {"answer": decide.YES},
-                                                          f["quote_found"], f["verifier"]) for f in proofs(c)):
+        elif same_math and any(f["answer"] != decide.settled(f)[0] for f in decide.proofs(c)):
             problems.append(f"ответ {key} не следует из доказательств")
     return problems
 

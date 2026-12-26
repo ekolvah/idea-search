@@ -180,6 +180,8 @@ def test_answer_without_rechecker_consent_is_reported(counted, questions_first, 
     path = next((counted / "evidence").glob("*/*/*.json"))
     cell = run.read_json(path)
     run.write_json(path, {**cell, "recheck": change and {**cell["recheck"], **change}})
+    key = path.relative_to(counted / "evidence").with_suffix("").as_posix()
+    run.append("evidence/ledger.txt", f"{run.sha(path.read_bytes())} {key}")
     assert any("не следует из доказательств" in p for p in run.check())
 
 
