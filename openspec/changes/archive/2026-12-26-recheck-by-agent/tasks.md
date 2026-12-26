@@ -69,14 +69,14 @@
 
 ## 5. Verify
 
-- [ ] 5.1 `/simplify` без аргумента, закоммитить правки
-- [ ] 5.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 5.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 5.4 `python run.py check`; проверка: код 0, новые правила показаны как «ещё не действует»
+- [x] 5.1 `/simplify` без аргумента, закоммитить правки
+- [x] 5.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 5.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 5.4 `python run.py check`; проверка: код 0, новые правила показаны как «ещё не действует»
 
 ## 6. Deliver
 
-- [ ] 6.1 `agent-process archive_change recheck-by-agent`
+- [x] 6.1 `agent-process archive_change recheck-by-agent`
 - [ ] 6.2 `gh pr create --title "feat: recheck-by-agent" --body-file <отчёт>`: ссылка на issue 11 без `Closes`, карта сценариев,
   что изменится в отборе, цена, что перестаёт доказываться, решения из Open Questions, которые человек утверждает этим PR; рядом
   с пределом — что доля расхождений сверяющего не измерена и мерка по проверяющему (7 «наоборот» и 16 «не подтвердил» из 237);
