@@ -480,7 +480,8 @@ def test_plans_do_not_make_an_industry_unclear():
     assert run.unclear_number([product("Alpha Pro"), *dim], agreed) == 1
 
 
-@pytest.mark.parametrize("approval, result", [("yes", "no"), ("no", "yes"), ("unknown", "yes"), ("disputed", "yes")])
+@pytest.mark.parametrize("approval, result", [("yes", "no"), ("no", "yes"), ("unknown", "unknown"),
+                                              ("disputed", "unknown")])
 def test_only_proven_approval_stops(approval, result):
     """Данные о здоровье не отсеивают: медицину рассматриваем."""
     assert passed("approval_not_needed", approval) == result
