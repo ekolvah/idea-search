@@ -30,6 +30,8 @@ def solo_zip(path, totals, hidden=()):
 def project(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "ROOT", tmp_path)
     shutil.copytree(HOME / "rules", tmp_path / "rules")
+    # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
+    alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")
     for name in ("decide.py", "run.py"):
         shutil.copy(HOME / name, tmp_path)
     monkeypatch.setattr(run, "refresh", lambda: None)
@@ -85,11 +87,16 @@ def trace(searches=(True,), opened=()):
 QUOTE = "this product costs $10 every month"
 
 
-def fake_agent(answer="yes", verdict="yes", names=("Alpha",), **seen):
-    """Сборщик, у которого answer="unknown", ничего не нашёл: и карточка у него пустая."""
+RECHECKER = "claude-opus-5-6"  # recheck_model в rules/questions.yaml: сверяющего видно только по модели
+
+
+def fake_agent(answer="yes", verdict="yes", names=("Alpha",), recheck=None, **seen):
+    """Сборщик, у которого answer="unknown", ничего не нашёл: и карточка у него пустая. Сверяющий без своего ответа
+    (recheck=None) повторяет проверяющего."""
     def agent(prompt, tools, schema, model):
         if not tools:
-            return {"answer": verdict, "quote": QUOTE}, trace(searches=())
+            said = recheck if model == RECHECKER and recheck else verdict
+            return {"answer": said, "quote": QUOTE}, trace(searches=())
         if "products" not in schema["properties"]:
             return {"answer": answer, "urls": ["https://example.com/a"]}, trace(**seen)
         facts = [f["id"] for f in run.rules()["products"]["facts"]]
@@ -131,7 +138,7 @@ def finished(project, monkeypatch, names=NAMES, control=2, drop="no"):
     monkeypatch.setattr(run, "agent", fake_agent("yes", "yes", names))
     monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
     alter(project / "rules/filters.yaml", 'drop: "yes"', f'drop: "{drop}"')
-    alter(project / "rules/questions.yaml", "control_pass:\n  value: 3", f"control_pass:\n  value: {control}")
+    alter(project / "rules/questions.yaml", "control_pass:\n  value: 0", f"control_pass:\n  value: {control}")
     merge(project)
     run.collect(100)
     assert run.check() == []

@@ -6,7 +6,7 @@ import urllib.error
 
 import pytest
 import yaml
-from conftest import HOME, NAMES, QUOTE, alter, facts_file, fake_agent, finished, merge, rows_of, solo_zip, trace
+from conftest import HOME, NAMES, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, rows_of, solo_zip, trace
 
 import decide
 import run
@@ -33,12 +33,18 @@ def collected():
 
 def empty_cells():
     agreed = run.rules()
-    return run.unfilled(agreed, run.current_cells(agreed))
+    return {(r["country"], r["code"], task["id"]) for r, task in run.unfilled(agreed, run.current_cells(agreed))}
 
 
-def open_only(project, number):
+def open_only(project, number, probe=3):
     alter(project / US, "open:\n  value: 3", f"open:\n  value: {number}")
+    alter(project / "rules/questions.yaml", "probe:\n  value: 3", f"probe:\n  value: {probe}")
     merge(project)
+
+
+def others():
+    """Открытые отрасли, кроме контрольных."""
+    return [r["code"] for r in run.opened(run.rules()) if not r["control"]]
 
 
 def second_country(project, monkeypatch):
@@ -191,16 +197,21 @@ def test_interrupted_collection_updates_table(counted, monkeypatch, capsys, fail
 # ---------- очередь ----------
 
 def test_closed_industries_are_not_collected(counted, monkeypatch):
-    open_only(counted, 1)
+    open_only(counted, 2, probe=1)
+    edit(counted, "us", lambda rule: rule.update(control=[c for c in rule["control"] if c["code"] != "611"]))
     finished(counted, monkeypatch)
-    assert {code for _, code, _ in run.cells()} == {"56172", "56173", "611", "711"}
+    codes = {code for _, code, _ in run.cells()}
+    assert {"56172", "56173", "711"} < codes and len(codes) == 4  # проба принята, но третья не открыта
 
 
-def test_failing_industry_opens_last(counted):
+def test_failing_industry_opens_last(counted, monkeypatch):
+    open_only(counted, 2, probe=1)
     agreed = run.rules()
     order = [r["code"] for r in decide.queue(run.universe(agreed), agreed["filters"], agreed["order_seed"]["value"])]
     assert set(order[:2]) == {"56172", "56173"} and order[2] == "711" and set(order[3:]) == {"238", "611"}
-    assert [r["code"] for r in run.opened(agreed) if not r["control"]] == ["711", "238"]
+    assert others() == ["711"]
+    finished(counted, monkeypatch)
+    assert others() == ["711", "238"]
 
 
 def test_first_open_industries_match_the_probe():
@@ -237,6 +248,7 @@ def test_changed_explanation_keeps_answers(counted, monkeypatch):
     alter(counted / "rules/questions.yaml", "criteria: [30, 32]", "criteria: [30]")
     alter(counted / "rules/questions.yaml", "Любой сервис для этой отрасли", "Всякий сервис для этой отрасли")
     alter(counted / "rules/questions.yaml", "За какие сервисы", "За какие программы")
+    alter(counted / "rules/questions.yaml", "facts_per_miss:\n  value: 40", "facts_per_miss:\n  value: 50")
     merge(counted)
     assert empty_cells() == set()
 
@@ -489,6 +501,13 @@ def test_country_without_loader_stops(counted, capsys):
     ("rules/questions.yaml", "id: vendor_handles_health_data", "id: vendor_needs_approval", "id"),
     ("rules/questions.yaml", "  max: 15\n", "", "max"),
     ("rules/questions.yaml", "order_seed:\n  value:", "order_seed:\n  word:", "order_seed.value"),
+    ("rules/questions.yaml", "recheck_model:\n  value:", "recheck_model:\n  word:", "recheck_model.value"),
+    ("rules/questions.yaml", "value: claude-opus-5-6", "value: claude-sonnet-5-6", "recheck_model"),
+    ("rules/questions.yaml", "\nmisses_allowed:\n  value: 1", "\nmisses_allowed:\n  value: -1", "misses_allowed"),
+    ("rules/questions.yaml", "stop_misses_allowed:\n  value: 0", "stop_misses_allowed:\n  value: -1", "stop_misses_allowed"),
+    ("rules/questions.yaml", "facts_per_miss:\n  value: 40", "facts_per_miss:\n  value: 0", "facts_per_miss"),
+    ("rules/questions.yaml", "probe:\n  value: 3", "probe:\n  value: 0", "probe"),
+    ("rules/questions.yaml", "control_pass:\n  value: 0", "control_pass:\n  value: 5", "us.yaml: control"),
     (US, "label: US\n", "", "label"),
     (US, "open:\n  value: 3", "open:\n  value: three", "open.value"),
     (US, "solo_receipt_classes:", "receipts:", "solo_receipt_classes.value"),
@@ -538,21 +557,102 @@ def test_status_counts_by_country(counted, monkeypatch):
     assert "python run.py collect" in shown
 
 
-def test_failed_control_asks_to_fix_method(counted, monkeypatch):
-    open_only(counted, 1)
-    finished(counted, monkeypatch, names=NAMES[:4])
-    shown = run.status()
-    assert "чиним способ" in shown and "открыть следующие" not in shown
-
-
-def test_collected_open_industries_ask_for_human_check(counted, monkeypatch):
+def test_collected_open_industries_ask_to_open_more(counted, monkeypatch):
     open_only(counted, 1)
     finished(counted, monkeypatch)
     shown = run.status()
-    assert "results/answers.csv" in shown and "открыть следующие" in shown and US in shown
+    assert "сверено ответов 88, расхождений 0" in shown  # 4 отрасли, в каждой 5 сервисов по 4 факта и 2 вопроса
+    assert "открыть следующие" in shown and US in shown and "человек сверяет" not in shown
 
 
 def test_complete_table_leaves_choice_to_human(counted, monkeypatch):
     finished(counted, monkeypatch)
     shown = run.status()
     assert "выбирает человек" in shown and "открыть следующие" not in shown
+
+
+# ---------- проба ----------
+
+def limits(project, control=0, drop="yes"):
+    alter(project / "rules/questions.yaml", "control_pass:\n  value: 0", f"control_pass:\n  value: {control}")
+    alter(project / "rules/filters.yaml", 'drop: "yes"', f'drop: "{drop}"')
+    merge(project)
+
+
+def answering(monkeypatch, names=NAMES, **said):
+    monkeypatch.setattr(run, "agent", fake_agent(names=names, **said))
+    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
+
+
+def test_probe_opens_the_rest(counted, monkeypatch):
+    open_only(counted, 2, probe=1)
+    answering(monkeypatch)
+    per_industry = len(run.tasks(run.rules()))
+    run.collect(4 * per_industry)
+    assert others() == ["711", "238"] and "python run.py collect" in run.status()
+    run.collect(100)
+    assert "238" in {code for _, code, _ in run.cells()}
+    monkeypatch.setattr(run, "METHOD_VERSION", run.METHOD_VERSION + 1)
+    assert others() == ["711"]  # новый способ снова начинает с пробы
+
+
+def judged(claimed, said, **more):
+    return {"answer": claimed, "quote_found": True, "verifier": claimed, "pages": [], **more, "recheck": {"answer": said}}
+
+
+@pytest.mark.parametrize("misses, stops, allowed, accepted", [
+    (1, 0, 0, True), (2, 0, 0, True), (4, 0, 0, True), (5, 0, 0, False), (1, 1, 0, False), (1, 1, 1, True)])
+def test_probe_is_accepted_by_misses(counted, misses, stops, allowed, accepted):
+    """179 сверенных ответов: предел 4, а в отсеивающем ответе свой."""
+    agreed = run.rules()
+    agreed["stop_misses_allowed"]["value"] = allowed
+    rows = [{"country": "us", "code": str(n), "control": n < 3, "products": 5, "enough_products": "yes"} for n in range(6)]
+    facts = {str(n): judged("yes", "no" if n < misses - stops else "yes") for n in range(178)}
+    ours = {("us", "0", "products"): {"products": [{"name": "Alpha", "facts": facts}]},
+            ("us", "0", "vendor_needs_approval"): judged("yes", "no" if stops else "yes", collected={"answer": "yes"})}
+    trial = decide.trial("us", agreed, rows, rows, ours)
+    assert (trial["checked"], trial["missed"], trial["limit"]) == (179, misses, 4)
+    assert (trial["problem"] is None) is accepted
+
+
+@pytest.mark.parametrize("control, drop, names, recheck, shown, cells", [
+    (0, "no", NAMES, "unknown", ("расхождений 35 из 35", "предел 1"), 15),
+    (0, "yes", NAMES, "unknown", ("отсеивающих", "предел 0"), 6),
+    (3, "no", NAMES[:4], None, ("контрольных отраслей", "надо 3"), 1)], ids=["misses", "stop", "control"])
+def test_bad_probe_stops_the_collection(counted, monkeypatch, capsys, control, drop, names, recheck, shown, cells):
+    limits(counted, control, drop)
+    answering(monkeypatch, names, recheck=recheck)
+    assert run.main(["collect", "100"]) == 1
+    assert len(run.cells()) == cells and industries(counted)
+    monkeypatch.setattr(run, "agent", lambda *a: pytest.fail("агент запущен после остановки"))
+    capsys.readouterr()
+    assert run.main(["collect"]) == 1
+    error, status = capsys.readouterr().err.lower(), run.status()
+    assert all(part in error and part in status.lower() for part in shown)
+    assert "чиним способ" in status and "открыть следующие" not in status
+    assert run.check() == []
+
+
+def test_limit_crossed_after_the_probe(counted, monkeypatch, capsys):
+    open_only(counted, 2, probe=1)
+    answering(monkeypatch)
+    run.collect(4 * len(run.tasks(run.rules())))
+    answering(monkeypatch, recheck="unknown")
+    assert run.main(["collect", "1"]) == 1
+    assert "расхождений 5 из 93" in capsys.readouterr().err.lower()
+    assert industries(counted)["us", "238"]["products"] == "0"
+
+
+def test_bad_country_does_not_stop_another(project, monkeypatch, capsys):
+    two_countries(project, monkeypatch)
+    limits(project)
+    good, bad = fake_agent(names=NAMES), fake_agent(names=NAMES, recheck="unknown")
+    monkeypatch.setattr(run, "agent", lambda *a: (bad if a[0].startswith("US") and a[3] == RECHECKER else good)(*a))
+    monkeypatch.setattr(run, "page_text", lambda url: " ".join((QUOTE, *NAMES)))
+    run.collect(20)
+    shown = capsys.readouterr().out
+    assert "us: " in shown and "чиним способ" in shown and "ca: " in shown and "python run.py collect" in shown
+    with pytest.raises(run.Stop, match="us: "):  # по второй стране собрано всё, что открыто, и продолжать негде
+        run.collect(100)
+    filled = [country for country, *_ in run.cells()]
+    assert filled.count("ca") == 15 and filled.count("us") < 15

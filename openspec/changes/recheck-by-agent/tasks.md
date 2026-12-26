@@ -2,24 +2,24 @@
 
 - [x] 0.1 Запустить `agent-process start_change recheck-by-agent --planner Claude --implementer Claude` (tracking issue 11) и войти
   в созданную рабочую копию; проверка: команда завершилась с кодом 0
-- [ ] 0.2 Убедиться, что PR 23 (`results/columns.csv`) слит, иначе остановиться и сказать человеку; проверка:
+- [x] 0.2 Убедиться, что PR 23 (`results/columns.csv`) слит, иначе остановиться и сказать человеку; проверка:
   `gh pr view 23 --json state` печатает `MERGED`
-- [ ] 0.3 Убедиться, что в `origin/main` нет папки `evidence/` (иначе остановиться и спросить человека: ответы устареют), и
+- [x] 0.3 Убедиться, что в `origin/main` нет папки `evidence/` (иначе остановиться и спросить человека: ответы устареют), и
   посмотреть, слит ли `fix-license-filter`; проверка: `git ls-tree origin/main evidence/` ничего не печатает
 
 ## 1. RED
 
-- [ ] 1.1 `tests/conftest.py`: `fake_agent` отличает сверяющего по модели и умеет ответить за него отдельно; `control_pass: 0` ставит
+- [x] 1.1 `tests/conftest.py`: `fake_agent` отличает сверяющего по модели и умеет ответить за него отдельно; `control_pass: 0` ставит
   фикстура `project` сразу после копирования `rules/`, `counted` его наследует, `finished(control=…)` меняет 0 на своё число: иначе досрочная остановка по контрольным отраслям сорвёт
   тесты о другом (на копии репозитория упали 11). Ожидания этих тестов не менять:
   `test_instructions_for_questions_do_not_touch_cards`, `test_new_instructions_in_pr_are_not_a_violation`,
   `test_full_run_is_recomputed`, `test_failure_leaves_cell_empty_and_goes_on`, `test_success_resets_the_row_of_failures`,
   `test_failed_cell_does_not_push_back_the_whole_industry`, `test_interrupted_collection_updates_table`,
   `test_agent_gets_the_sites_of_its_country`, `test_changed_search_sites_expire_one_country`; проверка: `python -m pytest` проходит до новых тестов
-- [ ] 1.2 Написать новые и изменить названные в карте тесты; `test_facts_for_human_check` и
+- [x] 1.2 Написать новые и изменить названные в карте тесты; `test_facts_for_human_check` и
   `test_every_proven_stop_is_for_the_human` удалить; вызовы `run.verify` и `decide.cell` в прежних тестах перевести на новые
   функции; проверка: `agent-process check_red <новые и изменённые тесты>` завершился с кодом 0
-- [ ] 1.3 Закоммитить RED с отметками группы
+- [x] 1.3 Закоммитить RED с отметками группы
 
 ## 2. Сверка ответа вторым агентом
 
