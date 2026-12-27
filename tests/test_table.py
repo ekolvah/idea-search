@@ -6,8 +6,8 @@ import urllib.error
 
 import pytest
 import yaml
-from conftest import (HOME, NAMES, QUOTE, alter, answering, facts_file, fake_agent, finished, limits, merge, opened, rows_of,
-                      solo_zip, trace)
+from conftest import (HOME, NAMES, QUOTE, alter, answering, empty_cells, facts_file, fake_agent, finished, limits, merge,
+                      open_only, others, rows_of, solo_zip, trace)
 
 import decide
 import run
@@ -30,23 +30,6 @@ def collected():
     """Единственная собранная отрасль."""
     (key,) = {(country, code) for country, code, _ in run.current_cells(run.rules())}
     return key
-
-
-def empty_cells():
-    agreed = run.rules()
-    ours = run.current_cells(agreed)
-    return set(run.unfilled(agreed, ours, run.trials(agreed, ours)))
-
-
-def open_only(project, number, probe=3):
-    alter(project / US, "open:\n  value: 3", f"open:\n  value: {number}")
-    alter(project / "rules/questions.yaml", "probe:\n  value: 3", f"probe:\n  value: {probe}")
-    merge(project)
-
-
-def others(agreed=None):
-    """Открытые отрасли, кроме контрольных."""
-    return [r["code"] for r in opened(agreed) if not r["control"]]
 
 
 def second_country(project, monkeypatch):
@@ -593,31 +576,51 @@ def judged(said, problem=None, **more):
     return {"answer": "yes", "verifier": "yes", "pages": [], **more, "recheck": recheck}
 
 
-@pytest.mark.parametrize("misses, unquoted, rejecting, allowed, accepted", [
-    (1, 0, ("yes",), 0, True), (4, 0, ("yes",), 0, True), (5, 0, ("yes",), 0, False),
-    (4, 9, ("yes",), 0, True), (0, 9, ("yes", run.SHORT_QUOTE), 0, True), (0, 1, ("yes", run.NO_QUOTE), 0, True),
-    (1, 0, ("no",), 0, False), (1, 0, ("no", run.NO_QUOTE), 0, False), (1, 0, ("unknown",), 0, False),
-    (1, 0, ("no",), 1, True)])
-def test_probe_is_accepted_by_misses(counted, misses, unquoted, rejecting, allowed, accepted):
-    """179 сверенных ответов: предел 4, а в отсеивающем ответе свой. Согласие без годной цитаты считается отдельно."""
+NO, NO_UNQUOTED, YES_UNQUOTED = ("no",), ("no", run.NO_QUOTE), ("yes", run.INCOMPLETE)
+
+
+@pytest.mark.parametrize("said, rejecting, allowed, expected", [
+    ([NO_UNQUOTED], ("yes",), 0, (1, 0, True)),
+    ([NO_UNQUOTED, NO, NO, NO], ("yes",), 0, (4, 0, True)),
+    ([NO_UNQUOTED, NO, NO, NO, NO], ("yes",), 0, (5, 0, True)),
+    ([NO_UNQUOTED, NO, NO, NO, *[YES_UNQUOTED] * 9], ("yes",), 0, (4, 9, True)),
+    ([YES_UNQUOTED] * 8, ("yes", run.SHORT_QUOTE), 0, (0, 9, True)),
+    ([], ("yes", run.NO_QUOTE), 0, (0, 1, True)),
+    ([], ("no",), 0, (1, 0, False)),
+    ([], ("no", run.NO_QUOTE), 0, (1, 0, False)),
+    ([], ("unknown",), 0, (1, 0, False)),
+    ([], ("no",), 1, (1, 0, True))],
+    ids=["one", "limit", "above", "unquoted", "unquoted-only", "unquoted-stop", "stop", "stop-unquoted", "stop-unknown",
+         "stop-allowed"])
+def test_probe_is_accepted_by_misses(counted, said, rejecting, allowed, expected):
+    """179 сверенных ответов: общий предел 4 только предупреждает, останавливает предел отсеивающих ответов.
+
+    said — ответы сверяющего о фактах, остальные до 178 — согласие; rejecting — его ответ, который может отсеять отрасль.
+    """
+    misses, unquoted, accepted = expected
     agreed = run.rules()
     agreed["stop_misses_allowed"]["value"] = allowed
     rows = [{"country": "us", "code": str(n), "control": n < 3, "products": 5, "enough_products": "yes"} for n in range(6)]
-    other = [("no", run.NO_QUOTE), *[("no",)] * 4][:misses - (rejecting[0] != "yes")]  # наоборот — всегда расхождение
-    agrees = [("yes", run.INCOMPLETE)] * (unquoted - (rejecting[0] == "yes" and len(rejecting) > 1))
-    answers = [*other, *agrees, *[("yes",)] * (178 - len(other) - len(agrees))]
-    facts = {str(n): judged(*answer) for n, answer in enumerate(answers)}
+    facts = {str(n): judged(*answer) for n, answer in enumerate([*said, *[("yes",)] * (178 - len(said))])}
     ours = {("us", "0", "products"): {"products": [{"name": "Alpha", "facts": facts}]},
             ("us", "0", "vendor_needs_approval"): judged(*rejecting, collected={"answer": "yes"})}
     trial = decide.trial("us", agreed, rows, rows, ours)
-    assert decide.measured(trial) == f"сверено ответов 179, расхождений {misses}, предел 4, согласен без цитаты {unquoted}"
+    limit = "предел 4 превышен" if misses > 4 else "предел 4"
+    assert decide.measured(trial) == f"сверено ответов 179, расхождений {misses}, {limit}, согласен без цитаты {unquoted}"
     assert (trial["problem"] is None) is accepted
 
 
+def test_misses_above_the_limit_only_warn(counted, monkeypatch):
+    limits(counted, drop="no")
+    answering(monkeypatch, recheck="unknown")
+    assert run.main(["collect", "100"]) == 0
+    shown = run.status()
+    assert "расхождений 35, предел 1 превышен" in shown and "чиним способ" not in shown and "выбирает человек" in shown
+
+
 @pytest.mark.parametrize("bounds, agents, expected", [
-    ((0, "no"), (NAMES, "unknown"), (("расхождений 35 из 35", "предел 1"), 15)),
     ((0, "yes"), (NAMES, "unknown"), (("отсеивающих", "предел 0"), 6)),
-    ((3, "no"), (NAMES[:4], None), (("контрольных отраслей", "надо 3"), 1))], ids=["misses", "stop", "control"])
+    ((3, "no"), (NAMES[:4], None), (("контрольных отраслей", "надо 3"), 1))], ids=["stop", "control"])
 def test_bad_probe_stops_the_collection(counted, monkeypatch, capsys, bounds, agents, expected):
     limits(counted, *bounds)
     (names, recheck), (shown, cells) = agents, expected
@@ -638,9 +641,10 @@ def test_limit_crossed_after_the_probe(counted, monkeypatch, capsys):
     answering(monkeypatch)
     run.collect(4 * len(run.tasks(run.rules())))
     answering(monkeypatch, recheck="unknown")
-    assert run.main(["collect", "1"]) == 1
-    assert "расхождений 5 из 93" in capsys.readouterr().err.lower()
-    assert industries(counted)["us", "238"]["products"] == "0"
+    assert run.main(["collect", "2"]) == 1  # карточка не отсеивает, а следующий за ней ответ — последний из запрошенных
+    assert "расхождений в отсеивающих ответах 1, предел 0" in capsys.readouterr().err
+    row = industries(counted)["us", "238"]
+    assert (row["products"], row["vendor_needs_approval"]) == ("0", "unknown")
 
 
 def test_bad_country_does_not_stop_another(project, monkeypatch, capsys):

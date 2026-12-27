@@ -4,6 +4,7 @@
   python run.py load            загрузить официальный список и цифры
   python run.py table           пересчитать таблицу отраслей в results/
   python run.py collect [N]     собрать следующие N клеток и пересчитать таблицу
+  python run.py traps           проверить судей вопросами, где верный ответ всегда «нет»
   python run.py reasons         что стоит за ответами: доказательство, его отсутствие или закрытый сайт
   python run.py control         узнают ли правила отрасли, где одиночки уже зарабатывают
   python run.py check           сверить всё записанное с правилами и исходными файлами
@@ -17,7 +18,6 @@ import datetime
 import hashlib
 import html
 import inspect
-import io
 import ipaddress
 import json
 import os
@@ -31,18 +31,15 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
-import zipfile
 from pathlib import Path
 
 import yaml
 
 import decide
+from loaders import LOADERS, Stop, as_csv
 
 ROOT = Path(__file__).parent
-
-
-class Stop(Exception):
-    """Нарушено правило процесса. Текст видит человек."""
+PROGRAM = ("run.py", "decide.py", "loaders.py")  # меняются только через main, как и правила
 
 
 # ---------- файлы ----------
@@ -65,14 +62,6 @@ def write(path, text):
 
 def write_json(path, value):
     write(path, json.dumps(value, ensure_ascii=False, indent=1) + "\n")
-
-
-def as_csv(rows, columns=None):
-    buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=columns or list(rows[0]), lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    return buffer.getvalue()
 
 
 # ---------- правила: действует только то, что человек слил в main на GitHub ----------
@@ -139,7 +128,7 @@ def differs(name):
 def proposed():
     """Правила и программа, которые в этой папке не такие, как в main."""
     names = sorted({*decide.RULES, *main_names(), *folder_names()})
-    return [name for name in ("run.py", "decide.py", *names) if differs(name)]
+    return [name for name in (*PROGRAM, *names) if differs(name)]
 
 
 def ready():
@@ -196,105 +185,6 @@ def load_country(name, agreed):
 def intact(path, record):
     """Файл на диске — тот самый, что записан при загрузке."""
     return path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == record.get("sha256")
-
-
-def official_codes(path):
-    """Все отрасли официального классификатора: код -> название."""
-    import openpyxl
-    codes = {}
-    for line in openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0].iter_rows(values_only=True):
-        code = str(line[1]).strip() if len(line) > 2 and line[1] is not None else ""
-        if re.fullmatch(r"\d{3,6}", code):
-            # «T» в конце названия — сноска о соглашении трёх стран, приклеенная к слову
-            codes[code] = re.sub(r"(?<=[a-z)])T$", "", str(line[2]).strip())
-    if not codes:
-        raise Stop("в официальном классификаторе не нашлось ни одной отрасли: изменился вид файла")
-    return codes
-
-
-def most_detailed(codes):
-    """Самые подробные строки: код, у которого в той же таблице нет более длинного продолжения."""
-    parents = {c[:n] for c in codes for n in range(2, len(c))}
-    return {c for c in codes if c not in parents}
-
-
-def records(stream, needed):
-    reader = csv.DictReader(stream)
-    reader.fieldnames = [f.strip().strip('"').upper() for f in reader.fieldnames or []]
-    absent = set(needed) - set(reader.fieldnames)
-    if absent:
-        raise Stop(f"в файле нет столбцов {sorted(absent)}, есть {reader.fieldnames}")
-    for line in reader:
-        yield {k: (v or "").strip() for k, v in line.items() if k}
-
-
-def solo(path, sizes):
-    """Фирмы без работников: всего и с выручкой из нужных классов. «S» и «D» — число скрыто."""
-    total, capable = {}, {}
-    with zipfile.ZipFile(path) as archive:
-        name = next(n for n in archive.namelist() if n.lower().endswith((".txt", ".csv", ".dat")))
-        with io.TextIOWrapper(archive.open(name), "latin-1", newline="") as stream:
-            for r in records(stream, ("ST", "NAICS", "LFO", "RCPTOT_SIZE", "ESTAB_F", "ESTAB")):
-                if r["ST"].zfill(2) != "00" or r["LFO"] != "-" or not re.fullmatch(r"\d{3,6}", r["NAICS"]):
-                    continue
-                count = None if r["ESTAB_F"] in ("S", "D") else int(r["ESTAB"])
-                size = r["RCPTOT_SIZE"].zfill(3)
-                if size == "001":
-                    total[r["NAICS"]] = count
-                elif size in sizes:
-                    capable.setdefault(r["NAICS"], []).append(count)
-    return total, capable
-
-
-def employers(path, label):
-    firms = {}
-    labels = set()
-    with path.open(encoding="latin-1", newline="") as stream:
-        for r in records(stream, ("STATE", "NAICS", "ENTRSIZEDSCR", "FIRM")):
-            if r["STATE"].zfill(2) != "00" or not re.fullmatch(r"\d{3,6}", r["NAICS"]):
-                continue
-            labels.add(r["ENTRSIZEDSCR"])
-            if re.search(label, r["ENTRSIZEDSCR"], re.I):
-                if r["NAICS"] in firms:
-                    raise Stop(f"размер фирмы «{label}» подошёл к двум строкам отрасли {r['NAICS']}")
-                firms[r["NAICS"]] = int(r["FIRM"].replace(",", ""))
-    if not firms:
-        raise Stop(f"не нашёл размер фирмы «{label}», в файле есть: {sorted(labels)}")
-    return firms
-
-
-def build_universe(raw, agreed):
-    codes = official_codes(raw / "naics.xlsx")
-    sizes = set(agreed["solo_receipt_classes"]["value"])
-    total, capable = solo(raw / "solo_now.zip", sizes)
-    before, _ = solo(raw / "solo_before.zip", sizes)
-    firms = employers(raw / "employers.txt", agreed["employer_size_label"]["value"])
-    rows = []
-    for code in sorted(most_detailed(total)):
-        if code not in codes:
-            raise Stop(f"отрасли {code} нет в официальном классификаторе")
-        parts = capable.get(code)
-        rows.append({
-            "code": code, "title": codes[code],
-            "solo_low": sum(p or 0 for p in parts) if parts else None,
-            "solo_complete": bool(parts) and None not in parts,
-            "employer_low": firms.get(code), "employer_complete": code in firms,
-            "solo_now": total.get(code), "solo_before": before.get(code),
-        })
-    return rows
-
-
-def not_covered(raw, rows):
-    """Отрасли классификатора, которых нет в таблице: их не проверяем и говорим об этом вслух."""
-    codes = official_codes(raw / "naics.xlsx")
-    ours = {r["code"] for r in rows}
-    return [{"code": c, "title": codes[c]} for c in sorted(most_detailed(codes))
-            if not any(c[:n] in ours for n in range(3, len(c) + 1))]
-
-
-Loader = collections.namedtuple("Loader", "files build gaps")
-US_FILES = ("naics.xlsx", "solo_now.zip", "solo_before.zip", "employers.txt")  # откуда их брать — rules/countries/us.yaml
-LOADERS = {"us": Loader(US_FILES, build_universe, not_covered)}  # страна -> имена её файлов и как их читать
 
 
 def universe(agreed):
@@ -605,9 +495,17 @@ def version(row, task, agreed):
     if card:
         asked["facts"] = [agent_sees(fact) for fact in task["facts"]]
     job = [LIST, products_schema(task)] if card else [COLLECT, ANSWER, agreed["searches_per_cell"]["value"]]
-    parts = [row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
-             agreed["recheck_model"]["value"], row["search_sites"], VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE,
-             ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS, METHOD_VERSION]
+    return label([row["label"], row["classification"], row["code"], row["title"], asked, job, agreed["model"]["value"],
+                  agreed["recheck_model"]["value"], row["search_sites"], *judging()])
+
+
+def judging():
+    """То, от чего зависит, как читают и судят страницу. Порядок не менять: от него зависят метки собранных ответов."""
+    return [VERIFY, VERDICT, PAGE_BYTES, PAGE_CHARS, MENU_CHARS, MENU, SHORT_PAGE, ROBOT_PAGE, ROBOT.pattern, QUOTE_WORDS,
+            METHOD_VERSION]
+
+
+def label(parts):
     return sha(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode())
 
 
@@ -708,9 +606,13 @@ def cells():
             (read_json(p) for p in sorted((ROOT / "evidence").glob("*/*/*.json")))}
 
 
+def listed(agreed):
+    return {(r["country"], r["code"]): r for r in universe(agreed)}
+
+
 def current_cells(agreed):
     """Ответы только по действующим правилам: изменился вопрос, модель или указания агенту — ответ устарел."""
-    rows, questions = {(r["country"], r["code"]): r for r in universe(agreed)}, {q["id"]: q for q in tasks(agreed)}
+    rows, questions = listed(agreed), {q["id"]: q for q in tasks(agreed)}
     return {(country, code, q): c for (country, code, q), c in cells().items()
             if (country, code) in rows and q in questions
             and c.get("version") == version(rows[country, code], questions[q], agreed)}
@@ -728,23 +630,27 @@ def append(name, line):
         out.write(line + "\n")
 
 
+def keep(name, result):
+    """Записать ответ и его отпечаток."""
+    path = ROOT / f"evidence/{name}.json"
+    write_json(path, result)
+    append("evidence/ledger.txt", f"{sha(path.read_bytes())} {name}")
+
+
+def lose(key, problem, spent):
+    """Записать сбой с ценой. key — страна, код отрасли, вопрос."""
+    append("evidence/failures.jsonl", json.dumps({**dict(zip(("country", "code", "question"), key, strict=True)),
+                                                  "at": now(), "problem": problem, "spent": spent}, ensure_ascii=False))
+
+
 def trials(agreed, ours):
-    return decide.trials(agreed, industries(agreed, ours), ours)
-
-
-def opened(agreed, judged):
-    """Отрасли, по которым разрешён сбор: контрольные и первые из очереди каждой страны. judged — итог trials."""
-    everyone, out = universe(agreed), []
-    for name, found in judged.items():
-        ours = [r for r in everyone if r["country"] == name]
-        waiting = decide.queue([r for r in ours if not r["control"]], agreed["filters"], agreed["order_seed"]["value"])
-        out += [r for r in ours if r["control"]] + waiting[: found["open"]]
-    return out
+    traps = {name: (asked, len(new_traps(name, agreed, asked))) for name, asked in asked_traps(agreed).items()}
+    return decide.trials(agreed, industries(agreed, ours), ours, traps)
 
 
 def unfilled(agreed, ours, judged):
     """Пустые клетки открытых отраслей в порядке сбора: ключ -> (отрасль, вопрос). Страны, где способ не годен, стоят."""
-    rows = [r for r in opened(agreed, judged) if not judged[r["country"]]["problem"]]
+    rows = [r for r in decide.opened(universe(agreed), agreed, judged) if not judged[r["country"]]["problem"]]
     # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
     out = {(r["country"], r["code"], q["id"]): (r, q) for q in tasks(agreed) for r in rows}
     # клетка со сбоем уходит в конец, иначе она не пустит остальные
@@ -792,23 +698,115 @@ def fill(count, agreed, ours, written):
         try:
             result = collect_one(*left[key], agreed)
         except AgentFailed as error:
-            append("evidence/failures.jsonl", json.dumps({**dict(zip(("country", "code", "question"), key, strict=True)),
-                                                          "at": now(), "problem": str(error), "spent": error.spent},
-                                                         ensure_ascii=False))
+            lose(key, str(error), error.spent)
             print(name, "сбой, клетка осталась пустой:", error)
             in_a_row, last = in_a_row + 1, error
             if in_a_row == FAILURES_IN_A_ROW:
                 raise Stop(f"сбоев подряд: {in_a_row}, последний: {error}") from None
             continue
-        path = ROOT / f"evidence/{name}.json"
-        write_json(path, result)
-        append("evidence/ledger.txt", f"{sha(path.read_bytes())} {name}")
+        keep(name, result)
         ours[key] = result
         written.append(name)
         print(name, said(result, agreed))
         in_a_row = 0
     if last and not written:  # иначе по одной клетке можно гонять сбой без конца
         raise Stop(f"ни одна клетка не заполнена, последний сбой: {last}")
+
+
+# ---------- ловушки ----------
+
+TRAPS_VERSION = 1  # отбор пар в decide.trap_pairs изменён — подними: ловушки зададут снова, собранные ответы не устареют
+
+
+def trap_version(row, name, agreed):
+    """Метка ловушки: вопрос судье целиком, обе модели, способ судить страницу и отбор пар."""
+    return label([question_text(row, trap_question(name, agreed)), agreed["model"]["value"], agreed["recheck_model"]["value"],
+                  *judging(), TRAPS_VERSION])
+
+
+def trap_question(name, agreed):
+    return about(next(f for f in agreed["products"]["facts"] if f["id"] == decide.TRAP_FACT), name)
+
+
+def asked_traps(agreed):
+    """Действующие ловушки по странам. Карточки могли собрать заново: ответ на заданный вопрос от этого не меняется."""
+    rows, on = listed(agreed), agreed["traps"]["value"]
+    return {name: [t for t in (read_json(ROOT / f"evidence/{name}/traps.json", []) if on else [])
+                   if (name, t["made_for"]) in rows and (name, t["asked_about"]) in rows
+                   and t["version"] == trap_version(rows[name, t["asked_about"]], t["product"], agreed)]
+            for name in agreed["countries"]}
+
+
+def new_traps(name, agreed, asked):
+    """Пары, о которых ещё не спрашивали; ловушек уже хватает — пусто. Карточки годятся и устаревшие: судей спросим заново."""
+    found = decide.trapped(asked, agreed)
+    if found["asked"] >= found["traps"]:
+        return []
+    rows, known = listed(agreed), {(t["product"], t["asked_about"]) for t in asked}
+    cards = {code: card["products"] for (country, code, question), card in cells().items()
+             if country == name and (country, code) in rows and question == agreed["products"]["id"]}
+    return [p for p in decide.trap_pairs(cards, agreed["order_seed"]["value"]) if (p["product"], p["asked_about"]) not in known]
+
+
+def traps():
+    """Задать ловушки каждой стране. Код 1 — способ не годен или пар не хватает."""
+    ready()
+    agreed = rules()
+    judged = trials(agreed, current_cells(agreed))
+    for name, asked in asked_traps(agreed).items():
+        if not judged[name]["problem"]:
+            asked = ask_traps(name, agreed, asked)
+        for line in decide.believed(asked):
+            print(name, line)
+    bad = []
+    for name, found, empty in standing(agreed):
+        if found["problem"]:
+            bad.append(decide.advice(name, found))
+        elif found["asked"] < found["traps"]:
+            bad.append(f"{name}: {decide.too_few(name, found, empty)}")
+    if bad:
+        raise Stop("; ".join(bad))
+    print(next_steps(agreed))
+
+
+def ask_traps(name, agreed, asked):
+    """Спрашивать, пока ловушек не хватит или предел не превышен. Каждую пишем сразу: ответ оплачен. Итог — все действующие."""
+    # непрочитанные страницы пробуем снова, когда остальные пары кончились
+    waiting = [*new_traps(name, agreed, asked), *({**t, "url": t["page"]["url"]} for t in asked if "recheck" not in t)]
+    rows, in_a_row, found = listed(agreed), 0, decide.trapped(asked, agreed)
+    if found["asked"] + len(waiting) < found["traps"]:
+        return asked
+    for pair in waiting:
+        if found["asked"] >= found["traps"] or found["fooled"] > found["traps_allowed"]:
+            break
+        key = pair["product"], pair["asked_about"]
+        try:
+            trap = ask_trap(pair, rows[name, pair["asked_about"]], agreed)
+            problem = trap["page"].get("problem") if "recheck" not in trap else None
+            asked = [*(t for t in asked if (t["product"], t["asked_about"]) != key), trap]
+            keep(f"{name}/traps", asked)
+        except AgentFailed as error:
+            problem = str(error)
+            lose((name, pair["asked_about"], "traps"), f"{pair['product']}: {error}", error.spent)
+        found = decide.trapped(asked, agreed)
+        print(f"{name} ловушка {found['asked']} из {found['traps']}: {' и '.join(key)}",
+              f"не засчитана: {problem}" if problem else f"{trap['verifier']['answer']}, {trap['recheck']['answer']}")
+        in_a_row = in_a_row + 1 if problem else 0
+        if in_a_row == FAILURES_IN_A_ROW:
+            raise Stop(f"сбоев подряд: {in_a_row}, последний: {problem}")
+    return asked
+
+
+def ask_trap(pair, row, agreed):
+    """Одна ловушка. Судьи отвечают независимо, теми же функциями, что при сборе."""
+    question, spent = trap_question(pair["product"], agreed), []
+    text, page = read_page(pair["url"], question)
+    trap = {**{field: pair[field] for field in ("product", "made_for", "asked_about")}, "at": now(),
+            "version": trap_version(row, pair["product"], agreed), "page": page}
+    if text is None:
+        return trap
+    return {**trap, "verifier": judge(text, row, question, ("проверяющий", agreed["model"]["value"]), spent),
+            "recheck": judge(text, row, question, ("сверяющий", agreed["recheck_model"]["value"]), spent)}
 
 
 def said(cell, agreed):
@@ -856,14 +854,11 @@ def reasons():
     lost = failures()
     judged = [record for c in ours.values() for *_, fact in decide.proofs(c)
               for record in (*fact["pages"], fact["recheck"] or {})]
-    kept = cost([*(c["trace"] for c in ours.values()), *judged, *(t for r in judged for t in r.get("lost", []))])
-    print(f"цена: ${kept:.2f} и ещё ${cost(t for f in lost for t in f['spent']):.2f} на сбои; "
+    judged += [t[role] for asked in asked_traps(agreed).values() for t in asked for role in ("verifier", "recheck") if role in t]
+    kept = decide.cost([*(c["trace"] for c in ours.values()), *judged, *(t for r in judged for t in r.get("lost", []))])
+    print(f"цена: ${kept:.2f} и ещё ${decide.cost(t for f in lost for t in f['spent']):.2f} на сбои; "
           f"поисков больше предела в клетках: {sum(c['over_limit'] for c in ours.values())}; "
           f"сбоев за всё время: {len(lost)}")
-
-
-def cost(traces):
-    return sum(t.get("cost_usd") or 0 for t in traces)
 
 
 def table():
@@ -939,14 +934,20 @@ def proof_rows(agreed, ours):
     return out
 
 
-def next_steps(agreed):
-    """По строке на страну: что собрано и что дальше."""
+def standing(agreed):
+    """Страна, итог trials и число её пустых клеток."""
     ours = current_cells(agreed)
     judged = trials(agreed, ours)
-    empty, out = collections.Counter(country for country, *_ in unfilled(agreed, ours, judged)), []
-    for name, found in judged.items():
+    empty = collections.Counter(country for country, *_ in unfilled(agreed, ours, judged))
+    return [(name, found, empty[name]) for name, found in judged.items()]
+
+
+def next_steps(agreed):
+    """По строке на страну: что собрано и что дальше."""
+    out = []
+    for name, found, empty in standing(agreed):
         outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
-        out.append(decide.next_step(name, found, empty[name], outside))
+        out.append(decide.next_step(name, found, empty, outside))
     return "\n".join(out)
 
 
@@ -956,11 +957,11 @@ def control():
     """Правила плохие, если отсеяли отрасль, где одиночка уже зарабатывает."""
     ready()
     agreed = rules()
-    ours, listed = current_cells(agreed), {(r["country"], r["code"]): r for r in universe(agreed)}
+    ours, rows = current_cells(agreed), listed(agreed)
     for name, found in trials(agreed, ours).items():
         lost, known = 0, {item["code"]: item for item in agreed["countries"][name]["control"]}
         for code, item in known.items():
-            row = listed.get((name, code))
+            row = rows.get((name, code))
             verdict = decide.by_statistics(row, agreed["filters"]) if row else "нет в списке"
             lost += verdict in (decide.NO, "нет в списке")
             print(f"{verdict:8} {name} {code} {item['name']}")
@@ -997,7 +998,7 @@ def check():
         # пока в main нет новых правил, сверять записанное не с чем
         agreed = rules() if all(in_main(name) is not None for name in decide.RULES) else None
     except (Stop, ValueError, KeyError) as error:
-        if {"run.py", "decide.py"} & {*waits}:  # например, новый код требует поля, которого в main ещё нет
+        if {*PROGRAM} & {*waits}:  # например, новый код требует поля, которого в main ещё нет
             print(f"ещё не действует: новый код не читает правила в main: {error}")
         else:
             problems.append(f"правила в main: {error}")
@@ -1038,11 +1039,11 @@ def check_evidence(same_math):
     latest = {key: digest for digest, key in (line.split(" ", 1) for line in
               (ledger.read_text("utf8").splitlines() if ledger.exists() else []))}
     problems = [f"ответ {key} удалён" for key in latest if not (folder / f"{key}.json").exists()]
-    for path in sorted(folder.glob("*/*/*.json")):
+    for path in sorted((*folder.glob("*/*/*.json"), *folder.glob("*/traps.json"))):
         key, c = path.relative_to(folder).with_suffix("").as_posix(), read_json(path)
         if latest.get(key) != sha(path.read_bytes()):
             problems.append(f"ответ {key} записан не программой")
-        elif same_math and any(f["answer"] != decide.settled(f)[0] for *_, f in decide.proofs(c)):
+        elif same_math and isinstance(c, dict) and any(f["answer"] != decide.settled(f)[0] for *_, f in decide.proofs(c)):
             problems.append(f"ответ {key} не следует из доказательств")
     return problems
 
@@ -1084,7 +1085,7 @@ def main(argv):
             return bool(problems)
         elif command == "collect":
             collect(int(args[0]) if args else 1)
-        elif command in ("load", "table", "reasons", "control"):
+        elif command in ("load", "table", "traps", "reasons", "control"):
             globals()[command]()
         else:
             print(__doc__)

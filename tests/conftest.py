@@ -12,6 +12,7 @@ import yaml
 
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME))
+import decide  # noqa: E402
 import run  # noqa: E402
 
 HEAD = "ST,NAICS,LFO,RCPTOT_SIZE,ESTAB_F,ESTAB,RCPTOT_N_F,RCPTOT_F,RCPTOT"
@@ -32,7 +33,8 @@ def project(tmp_path, monkeypatch):
     shutil.copytree(HOME / "rules", tmp_path / "rules")
     # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
     alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")
-    for name in ("decide.py", "run.py"):
+    alter(tmp_path / "rules/questions.yaml", "traps:\n  value: 60", "traps:\n  value: 0")  # ловушкам нужны свои сервисы: test_traps.py
+    for name in run.PROGRAM:
         shutil.copy(HOME / name, tmp_path)
     monkeypatch.setattr(run, "refresh", lambda: None)
     monkeypatch.setattr(run, "in_main", lambda name: (tmp_path / "main" / name).read_bytes()
@@ -65,7 +67,7 @@ def merge(project):
     (project / "main").mkdir(exist_ok=True)
     shutil.rmtree(project / "main/rules", ignore_errors=True)
     shutil.copytree(project / "rules", project / "main/rules")
-    for name in ("decide.py", "run.py"):
+    for name in run.PROGRAM:
         shutil.copy(project / name, project / "main")
 
 
@@ -156,7 +158,24 @@ def finished(project, monkeypatch, names=NAMES, control=2, drop="no"):
 def opened(agreed=None):
     """Отрасли, открытые правилами и собранными ответами."""
     agreed = agreed or run.rules()
-    return run.opened(agreed, run.trials(agreed, run.current_cells(agreed)))
+    return decide.opened(run.universe(agreed), agreed, run.trials(agreed, run.current_cells(agreed)))
+
+
+def empty_cells():
+    agreed = run.rules()
+    ours = run.current_cells(agreed)
+    return set(run.unfilled(agreed, ours, run.trials(agreed, ours)))
+
+
+def open_only(project, number, probe=3):
+    alter(project / "rules/countries/us.yaml", "open:\n  value: 3", f"open:\n  value: {number}")
+    alter(project / "rules/questions.yaml", "probe:\n  value: 3", f"probe:\n  value: {probe}")
+    merge(project)
+
+
+def others(agreed=None):
+    """Открытые отрасли, кроме контрольных."""
+    return [r["code"] for r in opened(agreed) if not r["control"]]
 
 
 def rows_of(project, name):

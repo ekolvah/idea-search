@@ -67,7 +67,7 @@ def test_only_main_on_github_counts(tmp_path, monkeypatch):
     git("clone", "-q", "github", "work", cwd=tmp_path)
     work = tmp_path / "work"
     shutil.copytree(HOME / "rules", work / "rules")
-    for name in ("decide.py", "run.py"):
+    for name in run.PROGRAM:
         shutil.copy(HOME / name, work)
     monkeypatch.setattr(run, "ROOT", work)
     git("checkout", "-q", "-b", "main")
@@ -642,7 +642,7 @@ def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsy
     else:
         with pytest.raises(run.Stop, match=f"{who}: сеть"):
             run.collect(1)
-        assert run.cost(run.failures()[0]["spent"]) == spent
+        assert decide.cost(run.failures()[0]["spent"]) == spent
     assert len(run.cells()) == (who is None)
 
 
