@@ -32,11 +32,11 @@
 
 ## 3. Verify
 
-- [ ] 3.1 `/simplify` без аргумента, закоммитить правки
-- [ ] 3.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 3.4 `python run.py check`; проверка: код 0
-- [ ] 3.5 На ответах пробы (`evidence/` из PR 27, только чтение, агентов не запускать): 86 сервисов, первые 60 пар — разные сервисы, метки
+- [x] 3.1 `/simplify` без аргумента, закоммитить правки
+- [x] 3.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 3.4 `python run.py check`; проверка: код 0
+- [x] 3.5 На ответах пробы (`evidence/` из PR 27, только чтение, агентов не запускать): 86 сервисов, первые 60 пар — разные сервисы, метки
   собранных ответов прежние, `run.next_steps` с правилами ветки во временной копии предлагает `python run.py traps`
 
 ## 4. Deliver
