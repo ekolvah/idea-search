@@ -1,0 +1,83 @@
+{
+ "country": "us",
+ "code": "611",
+ "question": "vendor_needs_approval",
+ "at": "2026-12-26T21:18:18+00:00",
+ "version": "ff4409414dc3171ddba443c212872a52b75c35bb99c8976f006c0f935f7802da",
+ "collected": {
+  "answer": "no",
+  "urls": [
+   "https://docs.softr.io/security/ferpa-compliance",
+   "https://openeducat.org/de/compliance/ferpa/"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.09438610000000001,
+  "searches": [
+   {
+    "query": "software for tutoring businesses and small schools scheduling invoicing no license required to sell; FERPA vendor certification not required education software",
+    "ok": true
+   },
+   {
+    "query": "studentprivacy.ed.gov FERPA does the Department certify or endorse software vendors products \"does not certify\"",
+    "ok": true
+   },
+   {
+    "query": "\"there is no FERPA certification\" software vendors no government or accredited certification required to sell to schools",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://studentprivacy.ed.gov/audience/education-technology-vendors",
+    "code": 200
+   },
+   {
+    "url": "https://docs.softr.io/security/ferpa-compliance",
+    "code": 200
+   },
+   {
+    "url": "https://airslate.com/security/ferpa",
+    "code": 404
+   },
+   {
+    "url": "https://openeducat.org/de/compliance/ferpa/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [
+  {
+   "url": "https://docs.softr.io/security/ferpa-compliance",
+   "problem": "страница не открылась",
+   "detail": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+  },
+  {
+   "url": "https://openeducat.org/de/compliance/ferpa/",
+   "page_sha256": "27b09d83895dd7d4ae02f4a461b57c03e94b7628f63bd47b89b24bf649c895e4",
+   "page_chars": 9899,
+   "menu_chars": 76,
+   "answer": "no",
+   "quote": "FERPA is a law governing institutional practices, not a software certification programme. There is no official \"FERPA certified\" credential for software vendors.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0253378
+  }
+ ],
+ "verifier": "no",
+ "recheck": {
+  "answer": "no",
+  "quote": "FERPA is a law governing institutional practices, not a software certification programme. There is no official \"FERPA certified\" credential for software vendors.",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 0.0431362
+ },
+ "answer": "no"
+}

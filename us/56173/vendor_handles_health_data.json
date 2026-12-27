@@ -1,0 +1,63 @@
+{
+ "country": "us",
+ "code": "56173",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-26T21:22:21+00:00",
+ "version": "ae3f72417e92fb3a157af673e340fd7b45d07493e21770196042ec9e6232b995",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1241543,
+  "searches": [
+   {
+    "query": "landscaping business software HIPAA",
+    "ok": true
+   },
+   {
+    "query": "lawn care software privacy policy \"HIPAA\" \"not a covered entity\" OR \"not intended\" health information landscaping field service software",
+    "ok": true
+   },
+   {
+    "query": "Jobber OR \"Service Autopilot\" OR LMN OR Aspire terms of service HIPAA \"business associate\" protected health information field service landscaping software",
+    "ok": true
+   },
+   {
+    "query": "getjobber.com terms of service HIPAA sensitive health information not permitted Jobber",
+    "ok": true
+   },
+   {
+    "query": "lawn care landscaping software terms \"HIPAA\" \"you may not\" upload protected health information \"not designed to comply\"",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://golmn.com/legal",
+    "code": 301
+   },
+   {
+    "url": "https://granum.com/privacy-policy/",
+    "code": 200
+   },
+   {
+    "url": "https://www.getjobber.com/terms-of-service/",
+    "code": 200
+   },
+   {
+    "url": "https://www.getjobber.com/data-import-terms-of-service/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [],
+ "verifier": null,
+ "recheck": null,
+ "answer": "unknown"
+}

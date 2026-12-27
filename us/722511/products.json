@@ -1,0 +1,1473 @@
+{
+ "country": "us",
+ "code": "722511",
+ "question": "products",
+ "at": "2026-12-26T21:09:33+00:00",
+ "version": "97fc247de356c3d9c8de0a0b837f198d35102011d1e799b310be26167045e0d5",
+ "collected": {
+  "products": [
+   {
+    "name": "Chef's Helper",
+    "customers": [
+     "https://www.chefshelper.app/"
+    ],
+    "price": [
+     "https://www.chefshelper.app/"
+    ],
+    "small_team": [
+     "https://www.chefshelper.app/"
+    ],
+    "complaint": []
+   },
+   {
+    "name": "Patrono",
+    "customers": [
+     "https://getpatrono.com/us/about",
+     "https://getpatrono.com/us"
+    ],
+    "price": [
+     "https://getpatrono.com/us",
+     "https://getpatrono.com/us/about"
+    ],
+    "small_team": [
+     "https://getpatrono.com/us/about"
+    ],
+    "complaint": []
+   },
+   {
+    "name": "TouchBistro",
+    "customers": [
+     "https://sourceforge.net/software/product/TouchBistro/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/TouchBistro/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/TouchBistro/"
+    ]
+   },
+   {
+    "name": "Five Star Restaurant Reservations",
+    "customers": [
+     "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/"
+    ],
+    "price": [
+     "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://wordpress.org/support/topic/poorly-executed-app-thats-lacking-a-lot-of-basic-features/",
+     "https://wordpress.org/support/topic/buy-premium-unlock-premium-get-premium/"
+    ]
+   },
+   {
+    "name": "Eat App",
+    "customers": [
+     "https://sourceforge.net/software/product/Eat-App/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/Eat-App/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/Eat-App/"
+    ]
+   },
+   {
+    "name": "Toast",
+    "customers": [
+     "https://sourceforge.net/software/product/Toast-POS/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/Toast-POS/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/Toast-POS/"
+    ]
+   },
+   {
+    "name": "Lightspeed Restaurant",
+    "customers": [
+     "https://sourceforge.net/software/product/Lightspeed-Restaurant/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/Lightspeed-Restaurant/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/Lightspeed-Restaurant/"
+    ]
+   },
+   {
+    "name": "7shifts",
+    "customers": [
+     "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/"
+    ]
+   },
+   {
+    "name": "TableLink",
+    "customers": [
+     "https://sourceforge.net/software/product/TableLink/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/TableLink/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "meez",
+    "customers": [
+     "https://getmeez.com/pricing",
+     "https://sourceforge.net/software/product/meez/"
+    ],
+    "price": [
+     "https://getmeez.com/pricing",
+     "https://sourceforge.net/software/product/meez/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "MarketMan",
+    "customers": [
+     "https://sourceforge.net/software/product/MarketMan/"
+    ],
+    "price": [
+     "https://sourceforge.net/software/product/MarketMan/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Hostme",
+    "customers": [
+     "https://hostmeapp.com/"
+    ],
+    "price": [
+     "https://hostmeapp.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TareKit",
+    "customers": [
+     "https://www.tarekit.com/"
+    ],
+    "price": [
+     "https://www.tarekit.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Chef Pauly",
+    "customers": [
+     "https://chefpauly.com/"
+    ],
+    "price": [
+     "https://chefpauly.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.5102727,
+  "searches": [
+   {
+    "query": "restaurant software for independent restaurants pricing per month bootstrapped founder",
+    "ok": true
+   },
+   {
+    "query": "indiehackers restaurant SaaS solo founder restaurants pay monthly",
+    "ok": true
+   },
+   {
+    "query": "recipe costing software for restaurants $ per month small team founder chef",
+    "ok": true
+   },
+   {
+    "query": "restaurant reservation system flat monthly fee bootstrapped small team about us",
+    "ok": true
+   },
+   {
+    "query": "\"I'm a solo founder\" software for restaurants pricing \"/month\" built by a chef one-person company",
+    "ok": true
+   },
+   {
+    "query": "news.ycombinator Show HN restaurant owners pay monthly I built solo food cost inventory app for restaurants",
+    "ok": true
+   },
+   {
+    "query": "wordpress restaurant reservations plugin premium per year small team reviews \"Five Star Restaurant Reservations\" pricing",
+    "ok": true
+   },
+   {
+    "query": "bootstrapped restaurant scheduling OR checklist OR temperature log software for restaurants \"we are a small team\" pricing per month per location",
+    "ok": true
+   },
+   {
+    "query": "sourceforge restaurant software reviews cons \"monthly\" meez OR 7shifts OR MarketMan user review complaint",
+    "ok": true
+   },
+   {
+    "query": "restaurant app \"two-person team\" OR \"solo founder\" OR \"bootstrapped\" restaurant waitlist OR tip pooling OR ordering software pricing per month",
+    "ok": true
+   },
+   {
+    "query": "apps.shopify.com restaurant online ordering app for restaurants monthly reviews small developer",
+    "ok": true
+   },
+   {
+    "query": "tip pooling software for restaurants pricing per month founder bootstrapped TipHaus Kickfin",
+    "ok": true
+   },
+   {
+    "query": "play.google.com restaurant manager app subscription monthly reviews independent developer restaurant food cost OR reservations app",
+    "ok": true
+   },
+   {
+    "query": "TableLink restaurant reservations flat monthly price about CR2 Creative pricing",
+    "ok": true
+   },
+   {
+    "query": "indiehackers bootstrapped restaurant reservation software \"two of us\" founders pricing restaurants monthly resOS OR Tableo OR \"simpleERB\"",
+    "ok": true
+   },
+   {
+    "query": "digital menu software for restaurants solo founder bootstrapped per month \"I built\" QR menu about",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.chefshelper.app/",
+    "code": 200
+   },
+   {
+    "url": "https://chefpauly.com/",
+    "code": 200
+   },
+   {
+    "url": "https://getmeez.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/plugin/restaurant-reservations/reviews/?filter=1",
+    "code": 200
+   },
+   {
+    "url": "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/7shifts/",
+    "code": 404
+   },
+   {
+    "url": "https://www.7shifts.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://getpatrono.com/us/about",
+    "code": 200
+   },
+   {
+    "url": "https://www.7shifts.com/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/MarketMan/",
+    "code": 200
+   },
+   {
+    "url": "https://kitchennmbrs.com/en/pricing",
+    "code": null
+   },
+   {
+    "url": "https://www.itechguides.com/products/tarekit/",
+    "code": 200
+   },
+   {
+    "url": "https://www.indiehackers.com/post/i-built-a-simple-tool-because-i-was-tired-of-watching-restaurants-guess-their-margins-569c551f39",
+    "code": 403
+   },
+   {
+    "url": "https://wordpress.org/support/topic/buy-premium-unlock-premium-get-premium/",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/plugin/restaurant-reservations/reviews/?filter=2",
+    "code": 200
+   },
+   {
+    "url": "https://www.fivestarplugins.com/about-us/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TouchBistro/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Jolt/",
+    "code": 200
+   },
+   {
+    "url": "https://www.tarekit.com/",
+    "code": 200
+   },
+   {
+    "url": "https://hostmeapp.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.foodtechpro",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/topic/needs-some-thought-and-better-support/",
+    "code": 200
+   },
+   {
+    "url": "https://wordpress.org/support/topic/poorly-executed-app-thats-lacking-a-lot-of-basic-features/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Toast-POS/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/MarginEdge/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/meez/",
+    "code": 200
+   },
+   {
+    "url": "https://www.tarekit.com/about",
+    "code": 404
+   },
+   {
+    "url": "https://sourceforge.net/software/product/TableLink/",
+    "code": 200
+   },
+   {
+    "url": "https://hostmeapp.com/",
+    "code": 200
+   },
+   {
+    "url": "https://getpatrono.com/us",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Eat-App/",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Lightspeed-Restaurant/",
+    "code": 200
+   },
+   {
+    "url": "https://www.chefshelper.app/about",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Restaurant365/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "products": [
+  {
+   "name": "Chef's Helper",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.chefshelper.app/",
+       "page_sha256": "a1a2c8477cf93bd8f21faeb2a5bb5bf62d441a4c91a5e9914619aa950227b9ca",
+       "page_chars": 7373,
+       "menu_chars": 88,
+       "answer": "yes",
+       "quote": "All built into one shared kitchen app for UK head chefs and independent kitchens ready to replace clipboards and scattered spreadsheets.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0246538
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "All built into one shared kitchen app for UK head chefs and independent kitchens ready to replace clipboards and scattered spreadsheets. For head chefs, cafés, pubs and caterers",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0369202
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.chefshelper.app/",
+       "page_sha256": "a1a2c8477cf93bd8f21faeb2a5bb5bf62d441a4c91a5e9914619aa950227b9ca",
+       "page_chars": 7373,
+       "menu_chars": 88,
+       "answer": "yes",
+       "quote": "Solo £9.99 /mo Everything unlimited for one chef See plan Team From £24.99 /mo 5–25 users sharing one kitchen",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.018341800000000002
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Solo £9.99 /mo Everything unlimited for one chef See plan Team From £24.99 /mo 5–25 users sharing one kitchen",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0366162
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [
+      {
+       "url": "https://www.chefshelper.app/",
+       "page_sha256": "a1a2c8477cf93bd8f21faeb2a5bb5bf62d441a4c91a5e9914619aa950227b9ca",
+       "page_chars": 7373,
+       "menu_chars": 88,
+       "answer": "yes",
+       "quote": "Operated by Robert Alan Hepburn, sole trader, United Kingdom. Built by a working head chef in Glasgow",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.019247800000000002
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Operated by Robert Alan Hepburn, sole trader, United Kingdom. Built by a working head chef in Glasgow",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0359682
+     },
+     "answer": "yes"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Patrono",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://getpatrono.com/us/about",
+       "page_sha256": "0bc88cfe801ae262a49be36095411134bac34008cd9f9c078fb6380abeb00998",
+       "page_chars": 11716,
+       "menu_chars": 4111,
+       "answer": "yes",
+       "quote": "Patrono is for independent restaurants: one location, or a small group of 3 to 5. Owners and managers use it to run the week.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.031211799999999998
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Patrono is for independent restaurants: one location, or a small group of 3 to 5.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0599842
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://getpatrono.com/us",
+       "page_sha256": "657cbbd865fee4d86cdd6f6fcff6af18b1d1fcd55da4fbf096c4b822611f9d24",
+       "page_chars": 22835,
+       "menu_chars": 4923,
+       "answer": "yes",
+       "quote": "For 1 to 5 locations: $149 a month, or $119 a month billed annually ($1,428 a year), per location.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0472678
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "For 1 to 5 locations: $149 a month, or $119 a month billed annually ($1,428 a year), per location.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0944442
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [
+      {
+       "url": "https://getpatrono.com/us/about",
+       "page_sha256": "0bc88cfe801ae262a49be36095411134bac34008cd9f9c078fb6380abeb00998",
+       "page_chars": 11716,
+       "menu_chars": 4111,
+       "answer": "yes",
+       "quote": "Works on business development and sales. Engineer The first developer on Patrono.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0336618
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "unknown",
+      "quote": "",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0668482,
+      "problem": "страница не отвечает на вопрос"
+     },
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TouchBistro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TouchBistro/",
+       "page_sha256": "d154ed334bd62fc0680862ba1ce97f3c37b769fdc540da5f29d621c9b3b42982",
+       "page_chars": 28243,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Built to meet the unique needs of the restaurant industry, TouchBistro is fast, reliable, and easy to use, and has all of the features restaurateurs need to increase sales",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0515578
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Full service or quick service restaurants, bars and clubs, food trucks, and brewery businesses",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0941642
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TouchBistro/",
+       "page_sha256": "b4318fc6ef7f5927b90a2233a8e28a99d063e88de9c79cdfcf23883505dfb119",
+       "page_chars": 28362,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Pricing for TouchBistro starts at $69.99 per user per month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.047145799999999995
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pricing for TouchBistro starts at $69.99 per user per month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.09420020000000001
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TouchBistro/",
+       "page_sha256": "f1b5263657b70e9cc2f7575d6cf195e45faa49783c65ae4f4bd452e2405325bc",
+       "page_chars": 28269,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "The add ons are expensive. Sometimes even if we want to use them we back out because of the price.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0468078
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "The add ons are expensive. Sometimes even if we want to use them we back out because of the price.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0935722
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Five Star Restaurant Reservations",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+       "page_sha256": "539128e24deaa3356f2373c664d08182f4467069248f8b1653d79655955fd156",
+       "page_chars": 5189,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Add as many unique custom fields as you require to your booking form. This allows you to collect important information from your restaurant guests.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0160638
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Easily and quickly add a responsive, full-featured restaurant booking form to your site. Say bye to commissions and hello to more bookings.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0285802
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.fivestarplugins.com/plugins/five-star-restaurant-reservations/",
+       "page_sha256": "539128e24deaa3356f2373c664d08182f4467069248f8b1653d79655955fd156",
+       "page_chars": 5189,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Ultimate € 397/year € 297/year Everything included in the premium version plus everything below.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0153498
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Ultimate € 397/year € 297/year Everything included in the premium version plus everything below.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0281842
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://wordpress.org/support/topic/poorly-executed-app-thats-lacking-a-lot-of-basic-features/",
+       "page_sha256": "9be71f8aafa2708a2fc5330f821dbc22caa6c501947f7d7a398cb56ea6532a4e",
+       "page_chars": 3845,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "One fundamental thing that is missing is the ability to search bookings meaning that if you have quite a few bookings like us then you have to ctrl+f your way through loads of pages of bookings",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0123218
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "One fundamental thing that is missing is the ability to search bookings meaning that if you have quite a few bookings like us then you have to ctrl+f your way through loads of pages of bookings",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0245842
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Eat App",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Eat-App/",
+       "page_sha256": "9a82f32a161a68e6d3e9a83bda411ef30c7135e60130515552ff7e87ce3d0db8",
+       "page_chars": 18699,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Audience Restaurants looking for a Restaurant Management system",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0342718
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Our feature-rich platform helps you spend more time creating outstanding guest experiences while your restaurant runs on autopilot.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0654202
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Eat-App/",
+       "page_sha256": "cb52d2f71fa136aded3e05696f39d5549c1a301bf68095c73f9eb690b9963218",
+       "page_chars": 18939,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Pricing Details: Free Plan: $0/month Starter Plan: $49/month Basic Plan: $119/month Pro Plan: $209/month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0331778
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Free Plan: $0/month Starter Plan: $49/month Basic Plan: $119/month Pro Plan: $209/month",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0661722
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Eat-App/",
+       "page_sha256": "2a19a94495825b50938ac585758580ad54add2640dd6f037746be288ecbe831b",
+       "page_chars": 18483,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "(3) The pricing plan is not attractive. Prices escalate quickly because either the SMSes run out or the # of covers run out. And the jump to the next pricing tier is steep.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0328778
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "The pricing plan is not attractive. Prices escalate quickly because either the SMSes run out or the # of covers run out. And the jump to the next pricing tier is steep.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0648362
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Toast",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Toast-POS/",
+       "page_sha256": "b1e5baf36780e84d294a90e06607851de77621fe293ae87bc88a52c97d821658",
+       "page_chars": 25320,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Toast POS is a flexible system built exclusively for restaurants and the food service industry.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.044807799999999995
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "no",
+      "quote": "Toast POS Additional Categories Cafe POS Deli POS Farmer's Market POS Food Truck POS Grocery POS Hotel POS Mobile Ordering Mobile POS Pizza POS",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0965042
+     },
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "Lightspeed Restaurant",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Lightspeed-Restaurant/",
+       "page_sha256": "8c09929e9d4c45dff3bb9a137869d74d86c976978f8ee7b7571b04915b2cca68",
+       "page_chars": 19633,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Lightspeed Restaurant restaurant management software is your all-in-one solution to successfully run your restaurant.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0395678
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Lightspeed Restaurant restaurant management software is your all-in-one solution to successfully run your restaurant.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0699082
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Lightspeed-Restaurant/",
+       "page_sha256": "813c4938b8b8adfcc5988fe1c72f71be6e92babc0ca471070a8d82c514fb4f71",
+       "page_chars": 19633,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "How much does Lightspeed Restaurant cost? Pricing for Lightspeed Restaurant starts at $35 per month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.03498179999999999
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pricing for Lightspeed Restaurant starts at $35 per month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0696202
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Lightspeed-Restaurant/",
+       "page_sha256": "883879bbbd8bf4c6fdb4cd003564ddd14cf81665d8412fd5e6279f96d9b70d35",
+       "page_chars": 19853,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "I wanted to purchase a remote credit card terminal to improve my restaurant service. I contacted my representative on 6/17/2024 and he made a suggestion that I followed. It is now 8/29, I have been in almost daily contact tring to get this resolved.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0353278
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "They have disconnected my current payment processor and are unable to connect my new terminal. My restaurant is opening and I have no way to process payments.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0752602
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "7shifts",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/",
+       "page_sha256": "6b67821df7fcc3ca860671516bd6d95ca1e599760420fc2a1ca0ea45509d5093",
+       "page_chars": 20173,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "7shifts is an easy to use employee scheduling, communication, and time tracking tool built specifically for restaurants.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0365558
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "7shifts is an easy to use employee scheduling, communication, and time tracking tool built specifically for restaurants.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0699162
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/",
+       "page_sha256": "6059de7f128032f8cdb606fe2aff33d7d52039aadb3f2fe21e06f32cc0747027",
+       "page_chars": 19719,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Entrée: from $29.99/month/location (billed annually) or $34.99/month/location (billed monthly)",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0343858
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pricing for 7shifts starts at $29.99/month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0684162
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/",
+       "page_sha256": "1294913aab4e130e8e93a68d296010d6eba261ef2c204ff35751f60b0217109f",
+       "page_chars": 19473,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "sometimes the platform changes around without us knowing. There is a small learning curve to move some operators off excel.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0348458
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "There is a small learning curve to move some operators off excel.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0673562
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "TableLink",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TableLink/",
+       "page_sha256": "da4faf0e19d751351654e6de7220a1c217032bf991ea15ff13d23a8d72d813a5",
+       "page_chars": 15322,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "TableLink is reservation, waitlist and floor plan software for independent restaurants and small groups.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0304458
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "TableLink is reservation, waitlist and floor plan software for independent restaurants and small groups.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0558202
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/TableLink/",
+       "page_sha256": "c93a4e1b959e9dacb3bed61b03e746ce1fcd301ada3765a0ae08257063586c4f",
+       "page_chars": 15212,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Plans start at $10 a month billed annually, or $13 month to month, with a 14 day free trial.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0277078
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pricing for TableLink starts at $10/month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0550602
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "meez",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://getmeez.com/pricing",
+       "page_sha256": "809588eab4ce80ab8d552fe3d4ed4a5e3918c98f4525259d95af1c5d188f81a3",
+       "page_chars": 13454,
+       "menu_chars": 83,
+       "answer": "yes",
+       "quote": "For restaurant and foodservice kitchens managing recipes, nutrition & allergen compliance, and menu engineering at scale",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0280938
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "For restaurant and foodservice kitchens managing recipes, nutrition & allergen compliance, and menu engineering at scale",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0515402
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://getmeez.com/pricing",
+       "page_sha256": "809588eab4ce80ab8d552fe3d4ed4a5e3918c98f4525259d95af1c5d188f81a3",
+       "page_chars": 13454,
+       "menu_chars": 83,
+       "answer": "yes",
+       "quote": "meez plans start at $19/month (billed annually, or $39/month billed monthly) for Starter. Premium is $159/month (billed annually, or $199/month billed monthly).",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0259278
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "meez plans start at $19/month (billed annually, or $39/month billed monthly) for Starter.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.051320199999999996
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "MarketMan",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/MarketMan/",
+       "page_sha256": "0c783a060570445cd8eb3609dcbeb0c470a7de231bcedc25abd2de1fd54b4454",
+       "page_chars": 17650,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "MarketMan is a web-based restaurant inventory software designed for full and quick-service restaurants, coffee shops, bars, bakeries, and food trucks.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0340738
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "MarketMan is a web-based restaurant inventory software designed for full and quick-service restaurants, coffee shops, bars, bakeries, and food trucks.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0624562
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/MarketMan/",
+       "page_sha256": "b8d922fb947edb5b52dbd7ffe02e0d426ea1cf586d46c2b171073648389bd595",
+       "page_chars": 17650,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Pricing Details: Operator – $127 per location/per month USD",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.030911800000000003
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "How much does MarketMan cost? Pricing for MarketMan starts at $127/month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0619962
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Hostme",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://hostmeapp.com/",
+       "page_sha256": "3f04a581d6cf7ab04c0d55dcb40a08ada018b9fd79a6a558471ede06158a35ad",
+       "page_chars": 8008,
+       "menu_chars": 34,
+       "answer": "yes",
+       "quote": "Restaurant reservation and table management software. Online bookings from every channel, a live floor plan, a waitlist, a guest book with CRM",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0212298
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Restaurant reservation and table management software. Online bookings from every channel, a live floor plan, a waitlist, a guest book with CRM, and email, SMS and WhatsApp campaigns, all in one place.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0395762
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://hostmeapp.com/pricing",
+       "page_sha256": "59bcd146347c23f8a07f4b22c79dc2bb8a93382685c77645e654cf15d7c54189",
+       "page_chars": 6913,
+       "menu_chars": 34,
+       "answer": "yes",
+       "quote": "Mezzo Reservation Management, CRM & analytics for a busy single venue. $98 $109 per location / month billed yearly billed monthly",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.018075800000000003
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Reservation Management, CRM & analytics for a busy single venue. $98 $109 per location / month billed yearly billed monthly",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.036000199999999996
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TareKit",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.tarekit.com/",
+       "page_sha256": "246d775e40c0ba6f5f9ae5f563e32f0045ef81fc4bcfe91ea4ffa8a461e35cd9",
+       "page_chars": 9315,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Kitchen types Cafés & bistros → Drinks and plates, costed to the gram",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0268518
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Kitchen types Cafés & bistros → Drinks and plates, costed to the gram",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0479482
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.tarekit.com/",
+       "page_sha256": "246d775e40c0ba6f5f9ae5f563e32f0045ef81fc4bcfe91ea4ffa8a461e35cd9",
+       "page_chars": 9315,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Year-end sale: up to 27 % off Pro from US$ 10.95 /mo, billed yearly",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0227498
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pro is US$19 a month for unlimited recipes and your whole team. Ops is US$39 a month for stock, stocktake, purchase orders and waste.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.043960200000000005
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Chef Pauly",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://chefpauly.com/",
+       "page_sha256": "c5e35d580ea742870031afb11485b0d0cdb28cfb0b08fe9635335b9f981f66ab",
+       "page_chars": 10300,
+       "menu_chars": 454,
+       "answer": "yes",
+       "quote": "Most popular Pro Single-venue restaurants and mid-size caterers.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0300418
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Single-venue restaurants and mid-size caterers.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0547362
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://chefpauly.com/",
+       "page_sha256": "c5e35d580ea742870031afb11485b0d0cdb28cfb0b08fe9635335b9f981f66ab",
+       "page_chars": 10300,
+       "menu_chars": 454,
+       "answer": "yes",
+       "quote": "Solo Pizza shops, cafés, food trucks, private chefs. $ 89 / month ✓ 1 user ✓ Up to 50 dishes",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0239938
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Solo Pizza shops, cafés, food trucks, private chefs. $ 89 / month ✓ 1 user ✓ Up to 50 dishes",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0479682
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}
