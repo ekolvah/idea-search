@@ -40,7 +40,7 @@ repos:
         entry: python -X utf8 -m detect_secrets.pre_commit_hook
         language: python
         additional_dependencies: [detect-secrets==1.5.0]
-        exclude: ^(data|evidence)/  # контрольные суммы файлов, которые пишет программа, похожи на ключи
+        exclude: ^data/  # контрольные суммы файлов, которые пишет программа, похожи на ключи
         stages: [pre-commit, manual]
   - repo: https://github.com/pypa/pip-audit
     rev: v2.10.0

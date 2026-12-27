@@ -12,7 +12,7 @@ import time
 import urllib.error
 
 import pytest
-from conftest import HOME, NAMES, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, opened, product, rows_of, trace
+from conftest import HOME, NAMES, Memory, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, opened, product, rows_of, trace
 
 import decide
 import run
@@ -70,6 +70,7 @@ def test_only_main_on_github_counts(tmp_path, monkeypatch):
     for name in run.PROGRAM:
         shutil.copy(HOME / name, work)
     monkeypatch.setattr(run, "ROOT", work)
+    monkeypatch.setattr(run, "store", lambda: Memory(work / "evidence"), raising=False)
     git("checkout", "-q", "-b", "main")
     git("add", ".")
     git("commit", "-q", "-m", "правила")
