@@ -1,6 +1,7 @@
 """Общие для тестов выдуманные данные: список отраслей, агент, который отвечает по сценарию, и человек, нажавший Merge."""
 import csv
 import hashlib
+import re
 import shutil
 import sys
 import zipfile
@@ -57,6 +58,7 @@ def project(tmp_path, monkeypatch):
     memory = Memory(tmp_path / "evidence")
     monkeypatch.setattr(run, "store", lambda: memory, raising=False)
     shutil.copytree(HOME / "rules", tmp_path / "rules")
+    choose(tmp_path, None)  # выбранной отрасли в выдуманном списке нет
     # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
     alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")
     alter(tmp_path / "rules/questions.yaml", "traps:\n  value: 60", "traps:\n  value: 0")  # ловушкам нужны свои сервисы: test_traps.py
@@ -159,6 +161,13 @@ NAMES = ("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
 def product(name, site="example.com", **answers):
     facts = {"customers": "yes", "price": "yes", "small_team": "unknown", "complaint": "unknown", **answers}
     return {"name": name, "facts": {f: {"answer": a, "pages": [{"url": f"https://{site}/{f}"}]} for f, a in facts.items()}}
+
+
+def choose(project, code):
+    """Записать выбранную отрасль в правила страны; None — убрать запись. Действует после merge."""
+    path = project / "rules/countries/us.yaml"
+    text = re.sub(r"(?m)^chosen:\n(?:(?: .*)?\n)+", "", path.read_text("utf8"))
+    path.write_text(text + (f'\nchosen:\n  code: "{code}"\n  why: проверка\n' if code else ""), "utf8", newline="\n")
 
 
 def limits(project, control=0, drop="yes"):

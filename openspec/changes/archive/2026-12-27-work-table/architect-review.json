@@ -1,0 +1,41 @@
+{
+  "verdict": "approve",
+  "round": 2,
+  "reviewer": "architect-reviewer",
+  "reasoning": "Все шесть замечаний первого круга сняты в плане: откат больше не роняет прежний код, сдвиг меры полноты назван и виден в состоянии, цена и сбои прохода записываются. Новых замечаний, которые мешают начать, нет.",
+  "classes": {
+    "simpler": {
+      "evidence": "Рассмотрено проще: без сопоставителя — отвергают Work is named differently и мера полноты; `open: 1` вместо `chosen` — отвергнуто в design §2. Граница модулей решена: reason и industry приходят в works.py аргументами (§1), импорта run нет. Отдельная папка проходов убрала правило о совпадении id.",
+      "result": "ok"
+    },
+    "map": {
+      "evidence": "Все 35 сценариев (10 и 25) в карте с именами тестов; три прежних сценария названы test_bad_probe_stops_the_collection[control], [stop] и test_status_asks_for_traps. test_quote_without_a_number_proves_nothing добавлен в проверку 2.4.",
+      "result": "ok"
+    },
+    "red": {
+      "evidence": "1.1 — перенос отдельным коммитом по исключению §I, прежний METHOD_SOURCE подтверждён пробным переносом в первом круге. 1.2 — заглушки works.py с NotImplementedError и запись в run.PROGRAM, затем check_red.",
+      "result": "ok"
+    },
+    "platform": {
+      "evidence": "Откат: в первом круге нынешние check_evidence(True) и cells() запущены на evidence/us/48411/works/day.json — нарушений нет, клетка не видна; уровнем выше был KeyError('answer'). Design §6 и Migration теперь опираются на это наблюдение. Цены §8 сверены с записанными ответами: $3,08 за 48411, $0,039 за вызов судьи, $0,51–0,70 за сборщика.",
+      "result": "ok"
+    },
+    "replaced": {
+      "evidence": "Подсказка об open остаётся, когда chosen нет (Open industries are collected). is_named для работ не действует: §3 называет причину и замену — обе модели судят связь по вопросу, несогласие видно в столбце why.",
+      "result": "ok"
+    },
+    "catcher": {
+      "evidence": "Цена прохода — в THEN сценария One pass per run, в выводе и в reasons (2.4). Неполный ответ сопоставителя отклонит fits(): ответ — объект с обязательными полями, а fits сверяет набор полей. Сбой любого из трёх агентов записан с ценой всего прохода (Pass fails, 2.4). Опечатку в chosen ловит run.py check в .github/workflows/check.yml. При исполнении: цену в reasons проверить в test_one_pass_per_run, отдельного теста на неё карта не называет.",
+      "result": "ok"
+    },
+    "length": {
+      "evidence": "Предложения дельт — от 6 до 37 слов, самое длинное прежнее. Задания проходов: оба оставшихся MUST проверяют test_task_differs_only_by_industry и test_matched_work_is_one_row. Непроверяемый запрет называть отрасль убран; повтор задания и least меньше 1 — в Work rules make no sense. Слова «при сомнении работа MUST считаться новой» — указание модели, тест видит только переданный текст.",
+      "result": "ok"
+    },
+    "bespoke": {
+      "evidence": "Standard approach есть, источники подходят. Отход от порога 5% назван и объяснён (proposal, design §5), сдвиг доли — в Risks с примером, число недоказанных новых работ — в THEN сценария Last pass brings little new. WORKS_SOURCE — принятый в проекте приём METHOD_SOURCE, причина отдельного набора в §6.",
+      "result": "ok"
+    }
+  },
+  "scenario_coverage": []
+}

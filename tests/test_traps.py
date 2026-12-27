@@ -7,6 +7,7 @@ from conftest import (HOME, QUOTE, RECHECKER, alter, empty_cells, merge, open_on
 from test_table import edit, two_countries
 
 import decide
+import pages
 import run
 
 RULES = "rules/questions.yaml"
@@ -51,7 +52,7 @@ class Judges:
         self.read.append(url)
         if self.dead:
             self.dead -= 1
-            raise run.Unreadable(run.CLOSED, "код 403")
+            raise run.Unreadable(pages.CLOSED, "код 403")
         return f"{QUOTE} {url.rsplit('/', 1)[1]}"
 
     def pairs(self):
@@ -203,7 +204,7 @@ def test_unreadable_page_takes_the_next_trap(judges, counted):
     judges.dead = 1
     assert run.main(["traps"]) == 0
     first, *rest = records(counted)
-    assert first["page"]["problem"] == run.CLOSED and len(rest) == WANTED and "ловушек задано 4 из 4" in run.status()
+    assert first["page"]["problem"] == pages.CLOSED and len(rest) == WANTED and "ловушек задано 4 из 4" in run.status()
     want(counted, EVERY)
     assert run.main(["traps"]) == 0  # остальные пары кончились, и страницу пробуем снова
     assert len(records(counted)) == EVERY and not any("problem" in t["page"] for t in records(counted))
