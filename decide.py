@@ -184,9 +184,11 @@ def trial(name, agreed, rows, full, cells):
     collected = all(r in full for r in control) and sum(r in full for r in others) >= first
     checked = [(question, proof) for (country, _, question), cell in cells.items() if country == name
                for *_, proof in proofs(cell) if proof.get("recheck")]
-    missed = [(question, claimed(proof)) for question, proof in checked if settled(proof)[0] != claimed(proof)]
+    missed = [(question, claimed(proof)) for question, proof in checked if proof["recheck"]["answer"] != claimed(proof)]
+    unproven = sum(settled(proof)[0] != claimed(proof) for _, proof in checked)
     out = {"control": len(control), "live": sum(enough(r, agreed) for r in control),
            "wanted": agreed["control_pass"]["value"], "checked": len(checked), "missed": len(missed),
+           "unquoted": unproven - len(missed),  # сверяющий согласен, но его цитата не прошла проверку программы
            "limit": max(agreed["misses_allowed"]["value"], len(checked) // agreed["facts_per_miss"]["value"]),
            "stops": sum(answer in rejecting(agreed) for answer in missed),
            "stop_limit": agreed["stop_misses_allowed"]["value"]}
@@ -226,7 +228,7 @@ def next_step(name, found, empty, outside):
     if found["problem"]:
         return shown + advice(name, found)
     if empty:
-        return shown + f"Пустых клеток: {empty}. Дальше: python run.py collect"
+        return shown + f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py collect"
     if len(full) < len(made):
         return shown + (f"Проба принята: {measured(found)}. Дальше: открыть следующие — PR с новым числом open в "
                         f"{COUNTRIES}{name}.yaml")
@@ -234,7 +236,8 @@ def next_step(name, found, empty, outside):
 
 
 def measured(found):
-    return f"сверено ответов {found['checked']}, расхождений {found['missed']}, предел {found['limit']}"
+    return (f"сверено ответов {found['checked']}, расхождений {found['missed']}, предел {found['limit']}, "
+            f"согласен без цитаты {found['unquoted']}")
 
 
 def enough(row, agreed):
