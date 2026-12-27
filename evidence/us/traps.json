@@ -1,0 +1,1831 @@
+[
+ {
+  "product": "TutorCruncher",
+  "made_for": "611",
+  "asked_about": "56179",
+  "at": "2026-12-27T13:35:39+00:00",
+  "version": "c36328a7376bd113b4006a30e5f7ed973080c4bdf945b4c1ff122f2a7a0349e8",
+  "page": {
+   "url": "https://tutorcruncher.com/solutions/payg",
+   "page_sha256": "d1a20f98a743310df3bd2803aa2f5d85cb9396d013763fbd572e728b4df3d164",
+   "page_chars": 8625,
+   "menu_chars": 1291
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "TutorCruncher's Pay As You Go plan is designed specifically for tutoring businesses in their early stages",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.030861899999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "The most comprehensive software for tutoring companies",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.057048
+  }
+ },
+ {
+  "product": "DriveScout",
+  "made_for": "611",
+  "asked_about": "56172",
+  "at": "2026-12-27T13:35:52+00:00",
+  "version": "c829f624c4a7afb562e1f2998f4ec4f7549efb1b657c4d3bf3711abeb03154aa",
+  "page": {
+   "url": "https://www.drivescout.com/pricing",
+   "page_sha256": "142bfbdd8f9a8d207f8574687551d9b67b7b3bb28314190aa812e3b5504151b5",
+   "page_chars": 11786,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Our sole mission is to help your driving school be more profitable and easier to manage.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.025777
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "This form is for driving schools interested in reviewing and purchasing software for their business.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0505934
+  }
+ },
+ {
+  "product": "Vent & Duct Pro",
+  "made_for": "56179",
+  "asked_about": "611",
+  "at": "2026-12-27T13:36:02+00:00",
+  "version": "ae8585c185b9256b0044aa6e30279c5edd4a927eff8e9baf4b0bdde84fec7957",
+  "page": {
+   "url": "https://ventductpro.com/",
+   "page_sha256": "e2a0a6f8403f49ce6b355b7e0546d8fe4408c283562eab05023c625222ce38fb",
+   "page_chars": 6735,
+   "menu_chars": 623
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Generic field-service software wasn’t made for vents. Most tools treat a dryer-vent clean like any other work order. Vent & Duct Pro is built around airflow proof and the Safety Report",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0200969
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "The operating system for duct & vent cleaning. Run every job. Prove every job.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0338522
+  }
+ },
+ {
+  "product": "getSoapy",
+  "made_for": "56172",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:36:14+00:00",
+  "version": "8091270581041b6ec8ad129895f10935490d7a234bac51a0567001ca3d844137",
+  "page": {
+   "url": "https://getsoapy.com/about",
+   "page_sha256": "480c7d1f23a0d8485ee9c82d167528da374c1c1fd9efb3dcb2f6e2bc0eb78224",
+   "page_chars": 4256,
+   "menu_chars": 66
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "It gives window cleaners , gardeners , cleaners , dog walkers, and other local service businesses the tools to plan work, look after customers, and get paid.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.016641399999999997
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "It gives window cleaners , gardeners , cleaners , dog walkers, and other local service businesses the tools to plan work, look after customers, and get paid.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0267603
+  }
+ },
+ {
+  "product": "Arborgold",
+  "made_for": "56173",
+  "asked_about": "611",
+  "at": "2026-12-27T13:36:29+00:00",
+  "version": "ab9be82d96db230002fd0f3b53d63ce0590a88ee3a34c69ae38252d5b8b4a584",
+  "page": {
+   "url": "https://www.arborgold.com/pricing/",
+   "page_sha256": "ddfc96f46c35b2cbcd230ff570113230fbb13b161bc5a3148c2006fb1f6833a8",
+   "page_chars": 10923,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Industries Tree Care & Arborist Landscaping Plant Health Care Lawn Care Pest Control Snow Removal",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0236279
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Industries Tree Care & Arborist Landscaping Plant Health Care Lawn Care Pest Control Snow Removal",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.04502930000000001
+  }
+ },
+ {
+  "product": "PowerWashOffice",
+  "made_for": "56179",
+  "asked_about": "722511",
+  "at": "2026-12-27T13:36:42+00:00",
+  "version": "78c504579c6ffa42713105b763d9dc63eac95980ceee220f5aba1962f02611fa",
+  "page": {
+   "url": "https://www.sourceforge.net/software/product/PowerWashOffice",
+   "page_sha256": "0a84fcaffe20ac913f251a4509e658bab5411634290fcf15f3036a7e51e0bc28",
+   "page_chars": 14267,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Our software and websites are designed specifically for commercial pressure-washing service businesses.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0271681
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Our software and websites are designed specifically for commercial pressure-washing service businesses.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0507345
+  }
+ },
+ {
+  "product": "Chef Pauly",
+  "made_for": "722511",
+  "asked_about": "56172",
+  "at": "2026-12-27T13:36:56+00:00",
+  "version": "ef4047fc25d6991e1bd1e6de609a9231a08c89f2bb6a0b99af0a2f4cb2a8503e",
+  "page": {
+   "url": "https://chefpauly.com/",
+   "page_sha256": "c5e35d580ea742870031afb11485b0d0cdb28cfb0b08fe9635335b9f981f66ab",
+   "page_chars": 10300,
+   "menu_chars": 454
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Recipe costing, CRM, proposals, deposit payments, stocktake, purchase orders, Xero sync, and AI forecasting — built for Australian kitchens.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.025620300000000002
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "One platform for costing, quoting, stocktake, CRM, purchase orders, and AI forecasting — built specifically for Australian kitchens.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0461042
+  }
+ },
+ {
+  "product": "Dance Studio Manager",
+  "made_for": "611",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:37:08+00:00",
+  "version": "d096f7d4edca3375f870a1a97b43684adf6c69fb801f5237ed5a4726b97879d4",
+  "page": {
+   "url": "https://www.dancestudiomanager.com/",
+   "page_sha256": "3debbab97a97f3eece31a30c9566e000a0c0f9caa443ff2a05a6f0e237930c5f",
+   "page_chars": 10895,
+   "menu_chars": 57
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Practical software for the people who keep dance studios moving. Serving studios since 2003.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.023282999999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Practical software for the people who keep dance studios moving.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0436829
+  }
+ },
+ {
+  "product": "Coggo",
+  "made_for": "54194",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:37:19+00:00",
+  "version": "19cdae68cc3758253fd3441225d1c2e8925616d70dc18def3e83c185c8edf942",
+  "page": {
+   "url": "https://www.coggo.ai/pricing",
+   "page_sha256": "860e7384eee9ad487bdb592cb1a046b1472c47add8b2c8802ce3925d8b4005da",
+   "page_chars": 6891,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "The AI scribe built for veterinarians. Available in 10 languages, with 150 specialty templates.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.017238500000000004
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "The AI scribe built for veterinarians. Available in 10 languages, with 150 specialty templates.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.031512200000000004
+  }
+ },
+ {
+  "product": "Jackrabbit Class",
+  "made_for": "611",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:37:31+00:00",
+  "version": "e8f440b11636a8636fefe9839f01ae765555e34b4351239d95d034cee0aeb70e",
+  "page": {
+   "url": "https://www.jackrabbitclass.com/pricing/",
+   "page_sha256": "64039eb56a11548e8338ae2a0dafae4818f519e994a5feddf42948e8353ea983",
+   "page_chars": 10293,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Looking for Theater, Horse Riding, Art, Martial Arts, Ninja or Other Youth Activity Management Software? We Have It!",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.022316799999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Jackrabbit Class is class management software to help you run your youth activity center with everything from class schedules, registration and enrollment, automated billing, and much more.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0417447
+  }
+ },
+ {
+  "product": "7shifts",
+  "made_for": "722511",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:37:42+00:00",
+  "version": "ed5611c6e515c2f797ec4184f359195013212fbb81a39a73953e9e340991c4d9",
+  "page": {
+   "url": "https://sourceforge.net/software/product/7shifts-Restaurant-Scheduling/",
+   "page_sha256": "aaf572890c2fe359b7ac863b1ce8eabae1975b76afa5e507beca41230d26909f",
+   "page_chars": 19569,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "7shifts is an easy to use employee scheduling, communication, and time tracking tool built specifically for restaurants.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0348942
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "7shifts is an easy to use employee scheduling, communication, and time tracking tool built specifically for restaurants.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.06613619999999999
+  }
+ },
+ {
+  "product": "Lawnager",
+  "made_for": "56173",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:37:53+00:00",
+  "version": "38e650ada24499a1b0fe5445d3bc6b3dcff97af9cfe3473ad8a52d3731c0490a",
+  "page": {
+   "url": "https://lawnager.com/",
+   "page_sha256": "a71aacb9e914abfd117e843c8494b2a15adbbafa7a25e839f28a6f973303b990",
+   "page_chars": 17984,
+   "menu_chars": 1569
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Lawnager is purpose-built for lawn care operators — not generic field service.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0385644
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Lawnager is purpose-built for lawn care operators — not generic field service.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.07327030000000001
+  }
+ },
+ {
+  "product": "StopTask Pool",
+  "made_for": "56179",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:38:05+00:00",
+  "version": "711724907c461aad66b41da9ed78da1dc85916eebe67b09244462c3ccf5a3f63",
+  "page": {
+   "url": "https://stoptask.com/pool/",
+   "page_sha256": "ee80f540d912e76855e6c793a376b8341fd22d13498e93bcf0e20512196f63b4",
+   "page_chars": 6911,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "We are onboarding 25 pool service companies directly so we can help import your customer list, set up your chemical targets, and make sure your first route week runs smoothly.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0172474
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "We are onboarding 25 pool service companies directly so we can help import your customer list, set up your chemical targets, and make sure your first route week runs smoothly.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0308202
+  }
+ },
+ {
+  "product": "PRO Landscape",
+  "made_for": "56173",
+  "asked_about": "722511",
+  "at": "2026-12-27T13:38:18+00:00",
+  "version": "ab31e9d85ad3975897051e7d1b6beed0173651a3213a7e0d2cb71425d1f0a965",
+  "page": {
+   "url": "https://prolandscape.com/",
+   "page_sha256": "c76ab30eafa62f0422770691a851a94a2720d4679587f6d7bbe39e4600b15108",
+   "page_chars": 5177,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "PRO Landscape+ is professional landscape design software for contractors and designers — with powerful AI tools to design faster, present smarter, and win more jobs.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.015504399999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "PRO Landscape+ is used by contractors, designers, garden centers, and schools to create professional landscape designs and presentations.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0284478
+  }
+ },
+ {
+  "product": "Mowbius",
+  "made_for": "56173",
+  "asked_about": "611",
+  "at": "2026-12-27T13:38:30+00:00",
+  "version": "0d06fb72d54889fb98402e5ae9a0b602fef6c2f188f82c386cd51f308b448adf",
+  "page": {
+   "url": "https://getmowbius.com/",
+   "page_sha256": "e986a13be4832e2f088a73ddc20d182014b40c5fcd8b9c7abad7666da4497347",
+   "page_chars": 5826,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Mowbius is the CRM for solo lawn care and landscaping pros.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0144098
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Mowbius is the CRM for solo lawn care and landscaping pros.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.028464200000000002
+  }
+ },
+ {
+  "product": "Akada",
+  "made_for": "611",
+  "asked_about": "722511",
+  "at": "2026-12-27T13:38:42+00:00",
+  "version": "04f19b6a8a36c57e0028d4add100f1d87ab3bce5e6a9c0ad6f207f94e3c63971",
+  "page": {
+   "url": "https://www.akadasoftware.com/pricing",
+   "page_sha256": "28009801f7803456930c61a1f498b4710a230e56a8efb95ec0fa6dff4299986b",
+   "page_chars": 2494,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "A full-featured solution for studios large and small. Just $60 per month.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0093612
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Product Features Built for the Unique Needs of Dance Studios",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.018422600000000004
+  }
+ },
+ {
+  "product": "VetDoze",
+  "made_for": "54194",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:38:53+00:00",
+  "version": "f4e488b4cb0e945a177b08b58146ab38fcef6b9b11798979fc8f1a5e32111507",
+  "page": {
+   "url": "https://www.vetdoze.com/veterinary-software-for-solo-vets",
+   "page_sha256": "17424f35c628e52dfbe535d05929618e59ed61119bdfccf230cabb4e82dde601",
+   "page_chars": 6262,
+   "menu_chars": 62
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Veterinary software for solo and mobile vets Notes drafted while you talk, doses worked out from a verified formulary",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0144518
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "VetDoze is the veterinary clinic operating system. It writes SOAP notes from your consult, fills the plan with weight-based drug doses and fluid rates (verified, not guessed), and lets your clients book online.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0287562
+  }
+ },
+ {
+  "product": "Sweep Certificates",
+  "made_for": "56179",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:39:03+00:00",
+  "version": "8c7c82e1c5278fec330bae56670065746ca08c5ca76dddfb599ad62d06fadea1",
+  "page": {
+   "url": "https://sweepcertificates.co.uk/",
+   "page_sha256": "4fb1e94b11c2dbb373ca0db1a3813332d8c1e19cccbf7e6b82e25f71ade7e6ef",
+   "page_chars": 17547,
+   "menu_chars": 261
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Chimney sweep software for UK & Ireland sweeps and stove installers Issue the certificate and invoice on the job, and quote for future work.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0309519
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Chimney sweep software for UK & Ireland sweeps and stove installers",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0574002
+  }
+ },
+ {
+  "product": "Chef's Helper",
+  "made_for": "722511",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:39:16+00:00",
+  "version": "5a9f67142191292d2cdcd76be9fb9518f3020239efa38c11eb54d6951e18b478",
+  "page": {
+   "url": "https://www.chefshelper.app/",
+   "page_sha256": "a1a2c8477cf93bd8f21faeb2a5bb5bf62d441a4c91a5e9914619aa950227b9ca",
+   "page_chars": 7373,
+   "menu_chars": 88
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "For head chefs, cafés, pubs and caterers · Built by a working head chef in Glasgow.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0186348
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "All built into one shared kitchen app for UK head chefs and independent kitchens ready to replace clipboards and scattered spreadsheets.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0346187
+  }
+ },
+ {
+  "product": "TMSEZ",
+  "made_for": "48411",
+  "asked_about": "722511",
+  "at": "2026-12-27T13:39:28+00:00",
+  "version": "cc880d86f1e6d3d545db3ad2e84d8f2af769c3345370b29d258c318fbde2912f",
+  "page": {
+   "url": "https://www.tmsez.com/",
+   "page_sha256": "f5d3521271a8f23e1b2085ced9281e607c2aeba036c7751b577dd110e5931e38",
+   "page_chars": 12004,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Web based Dray TMS for Intermodal and Truckload Carriers and Mobile App for Drivers.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0253292
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Best-in-class Drayage Software for Intermodal Carriers & Brokers",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.04536659999999999
+  }
+ },
+ {
+  "product": "LawnBook",
+  "made_for": "56173",
+  "asked_about": "611",
+  "at": "2026-12-27T13:39:39+00:00",
+  "version": "b64db8d4c3f9a84403592316978aa9230fae8a80cbd6e727d15343cdd2b03c64",
+  "page": {
+   "url": "https://www.lawnbook.app/",
+   "page_sha256": "02e9dda8788cfceca0af76767f2be7da9cbeb7cfa8b8f79035ccb942e37fa767",
+   "page_chars": 17458,
+   "menu_chars": 31
+  },
+  "verifier": {
+   "answer": "yes",
+   "quote": "The all-in-one toolkit for lawn care professionals. Clients, jobs, invoices, routes, expenses and taxes in one app, with on-device AI insights.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0332818
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "The all-in-one app for lawn care businesses. Clients, jobs, invoices, expenses and taxes, on your phone and on the web.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.06718560000000001
+  }
+ },
+ {
+  "product": "DaySmart Vet",
+  "made_for": "54194",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:39:49+00:00",
+  "version": "1674e213bb1e757e0595ddbd273fb971d3f96846d845e0d3eeb8ac82022d3c8e",
+  "page": {
+   "url": "https://www.daysmart.com/vet/pricing/",
+   "page_sha256": "2bb8942f81e40b245f91e19c10561e9c3ee0ea741e720c6cecf570f331af57ac",
+   "page_chars": 5811,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Since 2011, DaySmart Vet has supported veterinary practices with reliable, easy to use, cloud-based software built for real clinic workflows.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0147838
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Since 2011, DaySmart Vet has supported veterinary practices with reliable, easy to use, cloud-based software built for real clinic workflows.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.028356799999999998
+  }
+ },
+ {
+  "product": "Tailwind TMS",
+  "made_for": "48411",
+  "asked_about": "611",
+  "at": "2026-12-27T13:40:01+00:00",
+  "version": "c9d003e634531a2b08de6f2d1e85611ef17b959297c7761e98762ba8602f20c9",
+  "page": {
+   "url": "https://sourceforge.net/software/product/Tailwind-TMS/",
+   "page_sha256": "62d83349c573e0262853b7e1036d7687ebcef29fffbc04b1ce8ef3eba9c5fd71",
+   "page_chars": 20019,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "the industry’s leading, cloud-based TMS for trucking companies, freight brokerages, and hybrid companies.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0361463
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "the industry’s leading, cloud-based TMS for trucking companies, freight brokerages, and hybrid companies",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0692887
+  }
+ },
+ {
+  "product": "VetBadger",
+  "made_for": "54194",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:40:13+00:00",
+  "version": "c456ba598533aeb908ebabd0921a060abf8b1cd5e8253f6bf27b30c192bb5375",
+  "page": {
+   "url": "https://www.vetbadger.com/",
+   "page_sha256": "f23e1c1a012f3a01730f55cd9f81c3bf6467ca4221d5b7f6a76d73e3976195ba",
+   "page_chars": 10722,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "yes",
+   "quote": "VetBadger is a veterinary practice management software platform that helps independent veterinary clinics strengthen client relationships",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0203954
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "VetBadger is a veterinary practice management software platform that helps independent veterinary clinics strengthen client relationships, streamline team communication, and run a more profitable practice.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0405708
+  }
+ },
+ {
+  "product": "TutorBird",
+  "made_for": "611",
+  "asked_about": "56172",
+  "at": "2026-12-27T13:40:23+00:00",
+  "version": "60e9bac14757884a5e636b33eded1b49c1cb1814815d2cd801e359386c846b08",
+  "page": {
+   "url": "https://www.tutorbird.com/pricing/",
+   "page_sha256": "5a027a9ba78e1b0c79a488fe731f0457ba616ea08c98cffdde76f74cce8b94cc",
+   "page_chars": 6746,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Tutor management software for tutors, tutoring centers & test prep centers.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0166407
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Tutor management software for tutors, tutoring centers & test prep centers.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0295391
+  }
+ },
+ {
+  "product": "Cassadol",
+  "made_for": "54194",
+  "asked_about": "611",
+  "at": "2026-12-27T13:40:33+00:00",
+  "version": "09b9a2f79d14a40e81b984a06d273647c1a00a793109c2fad4656f31171a5dc0",
+  "page": {
+   "url": "https://sourceforge.net/software/product/Cassadol/",
+   "page_sha256": "075f7c18240a386468d5d024379401257c402891bef0f1821e91a934fe74af25",
+   "page_chars": 13721,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Cassadol Equine was established in 2020, based on direct feedback from veterinarians looking for a simple cloud-based program to manage their solo-doctor equine practices.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.025983299999999997
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Cassadol Equine was established in 2020, based on direct feedback from veterinarians looking for a simple cloud-based program to manage their solo-doctor equine practices.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.049212700000000005
+  }
+ },
+ {
+  "product": "SingleOps",
+  "made_for": "56173",
+  "asked_about": "611",
+  "at": "2026-12-27T13:40:44+00:00",
+  "version": "68deb3908214be42744dd3e2df81addefd8492dbd4a78142f95ce0fccc94184c",
+  "page": {
+   "url": "https://granum.com/singleops/pricing/",
+   "page_sha256": "42c6b29a4c814c099c8b085454a2bc5b2b4076e259f0819d642d6a0db2888040",
+   "page_chars": 16129,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "SingleOps Tree Care Business Management Software SingleOps Overview SingleOps helps arborists get organized, exceed client expectations, and see measurable results.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0306816
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "We chose SingleOps because it was designed specifically for the green industry.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.056911500000000004
+  }
+ },
+ {
+  "product": "meez",
+  "made_for": "722511",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:40:56+00:00",
+  "version": "e3054587b5fb92afdcb71bd44352111eb7a488039a6537f748749d2ad9597f01",
+  "page": {
+   "url": "https://getmeez.com/pricing",
+   "page_sha256": "809588eab4ce80ab8d552fe3d4ed4a5e3918c98f4525259d95af1c5d188f81a3",
+   "page_chars": 13454,
+   "menu_chars": 83
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "meez is the recipe software that helps chefs create, organize, and execute profitable recipes with precision.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0262923
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "For restaurant and foodservice kitchens managing recipes, nutrition & allergen compliance, and menu engineering at scale",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0497247
+  }
+ },
+ {
+  "product": "Lightspeed Restaurant",
+  "made_for": "722511",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:41:07+00:00",
+  "version": "8c947f9e6dee12aa7b54bc95173e7c6cfa0a9baab17f527cd0b3cdb87c56e269",
+  "page": {
+   "url": "https://sourceforge.net/software/product/Lightspeed-Restaurant/",
+   "page_sha256": "6a99a3518b76db52bba938ecbbfa84dafa7a23ff1b93548e627e48bea12f6c01",
+   "page_chars": 19729,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Lightspeed Restaurant restaurant management software is your all-in-one solution to successfully run your restaurant.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0356157
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Lightspeed Restaurant restaurant management software is your all-in-one solution to successfully run your restaurant.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0686101
+  }
+ },
+ {
+  "product": "DispatchMVP",
+  "made_for": "48411",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:41:20+00:00",
+  "version": "7daf27bb525fe770b4b0b26d9e9e82ad51b0465a332097a21cbb8bfd59eec16c",
+  "page": {
+   "url": "https://dispatchmvp.ai/pricing",
+   "page_sha256": "014ef9f6697f94a8055c043b2910784d0b873a149b0d8d88a3ba213f009eff67",
+   "page_chars": 1874,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "AI-powered logistics software. Automate dispatching, manage carriers, track assets and handle compliance from one intelligent platform.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.010675800000000001
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "AI-powered logistics software. Automate dispatching, manage carriers, track assets and handle compliance from one intelligent platform.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.018323700000000002
+  }
+ },
+ {
+  "product": "Trucking365 TMS",
+  "made_for": "48411",
+  "asked_about": "611",
+  "at": "2026-12-27T13:41:34+00:00",
+  "version": "09f9effb55d2c936b2c8e05360a6b66db154b029a0f0616ca827229a934d4dd4",
+  "page": {
+   "url": "https://trucking365.io/en/tms-for-owner-operators",
+   "page_sha256": "e27d700627d9c9e5c98ceb9b68cbc1ee6d7ed35030aa147f389a530a5cbaff52",
+   "page_chars": 27636,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Trucking365 TMS is the best cloud-based trucking management software for dispatchers and trucking companies of any size, from single owner operators only to large trucking corporations.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0408558
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Trucking365 TMS is the best cloud-based trucking management software for dispatchers and trucking companies of any size, from single owner operators only to large trucking corporations.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0786282
+  }
+ },
+ {
+  "product": "TareKit",
+  "made_for": "722511",
+  "asked_about": "56179",
+  "at": "2026-12-27T13:41:48+00:00",
+  "version": "c9a520719139e83d1c0f95cdb38a83b4b680f089f5ce8360508fd05ca9c2a83e",
+  "page": {
+   "url": "https://www.tarekit.com/",
+   "page_sha256": "246d775e40c0ba6f5f9ae5f563e32f0045ef81fc4bcfe91ea4ffa8a461e35cd9",
+   "page_chars": 9315,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "TareKit is recipe costing software for cafés, bakeries, cloud kitchens and central kitchens.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.022029100000000003
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "TareKit is recipe costing software for cafés, bakeries, cloud kitchens and central kitchens.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.04185799999999999
+  }
+ },
+ {
+  "product": "DrayMate",
+  "made_for": "48411",
+  "asked_about": "56179",
+  "at": "2026-12-27T13:41:59+00:00",
+  "version": "1ab406ec09f0ed797c2f52fed805e4ac037d94275b6946db53be69d25af324a5",
+  "page": {
+   "url": "https://sourceforge.net/software/product/DrayMate/",
+   "page_sha256": "072593cba5f2df9a52d3e8b35f8314f0ab06948138a2858413b75ef32143e053",
+   "page_chars": 14299,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "DrayMate offers a complete solution for ocean and rail drayage services and container transport carriers.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.027280499999999996
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "DrayMate offers a complete solution for ocean and rail drayage services and container transport carriers.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0505122
+  }
+ },
+ {
+  "product": "The Cleaning Software",
+  "made_for": "56172",
+  "asked_about": "611",
+  "at": "2026-12-27T13:42:13+00:00",
+  "version": "1c555a4093df78294a12c2e841f58aa44e297a940dbaffd4a88c58455d366715",
+  "page": {
+   "url": "https://thecleaningsoftware.com/pricing/",
+   "page_sha256": "3d9e4eeee72e1e9dd61253854cdb5e30dbaaa0cb69435368a99b907375146a4a",
+   "page_chars": 6934,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Everything we create is shaped by real experience, a deep respect for the industry, and a drive to make things easier for cleaning businesses.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0161038
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Everything we create is shaped by real experience, a deep respect for the industry, and a drive to make things easier for cleaning businesses.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0325889
+  }
+ },
+ {
+  "product": "Shepherd",
+  "made_for": "54194",
+  "asked_about": "611",
+  "at": "2026-12-27T13:42:23+00:00",
+  "version": "e92ef564ecb30e26af9b20aa9b4fabcfe48b9998425f52db11047c9ef59a3abe",
+  "page": {
+   "url": "https://www.shepherd.vet/pricing/",
+   "page_sha256": "bcb6fe8493f9c06cc39327be9c2fb2b81a783ecc55639669b28e2829205a4f18",
+   "page_chars": 6237,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Resources Ideas, tools and events for veterinary teams.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.027308400000000004
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Custom pricing for veterinary organizations with five or more hospitals.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0353728
+  }
+ },
+ {
+  "product": "TableLink",
+  "made_for": "722511",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:42:43+00:00",
+  "version": "f9cd01e645a5733d5457d360bec5e6e87f46f4da8c79ba9b88a8d424eb37fce7",
+  "page": {
+   "url": "https://sourceforge.net/software/product/TableLink/",
+   "page_sha256": "e4be2bd8fab5cf695c9cf8d643e2b70d1131bb8219a661618bded7c418aade4f",
+   "page_chars": 15056,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "TableLink is reservation, waitlist and floor plan software for independent restaurants and small groups.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.027959
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "TableLink is reservation, waitlist and floor plan software for independent restaurants and small groups.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0527442
+  }
+ },
+ {
+  "product": "CleanGuru",
+  "made_for": "56172",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:42:54+00:00",
+  "version": "30097dd4b1df618b8116f0639842fdbe428ea9488f2cc3e44bdea922183b3678",
+  "page": {
+   "url": "https://www.cleanguru.com/",
+   "page_sha256": "28ca79f2e8063864e1c533014b25ec851f893d807c13aa48cc5e7e141758b37d",
+   "page_chars": 16353,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "CleanGuru is all-in-one janitorial and cleaning business software, designed specifically for commercial cleaning companies.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.03257500000000001
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "CleanGuru is all-in-one janitorial and cleaning business software, designed specifically for commercial cleaning companies.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0617722
+  }
+ },
+ {
+  "product": "TouchBistro",
+  "made_for": "722511",
+  "asked_about": "56172",
+  "at": "2026-12-27T13:43:06+00:00",
+  "version": "a59524c9894627ad9597408e06890951c11e6f9aa9c7aa785a1bebe4642de1a6",
+  "page": {
+   "url": "https://sourceforge.net/software/product/TouchBistro/",
+   "page_sha256": "10c8fd50d85e25e41b4befd560c5a496e6a3a793ed1145bcc4a8ac2f1adea05b",
+   "page_chars": 28119,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Built to meet the unique needs of the restaurant industry, TouchBistro is fast, reliable, and easy to use, and has all of the features restaurateurs need",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.048719099999999994
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Built to meet the unique needs of the restaurant industry, TouchBistro is fast, reliable, and easy to use",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.09282950000000001
+  }
+ },
+ {
+  "product": "EarthaPro",
+  "made_for": "56173",
+  "asked_about": "722511",
+  "at": "2026-12-27T13:43:17+00:00",
+  "version": "0ed60ba96d44cb3e57e7f3bf3bcbe331a47f9ede3661599e23ba2b6bc0d02d5e",
+  "page": {
+   "url": "https://earthapro.com/",
+   "page_sha256": "bf8ec24339af77941e489f8f2ca44e4a84b1e23b4527ffd18b5a7bac5e5cc1dc",
+   "page_chars": 8721,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "EarthaPro Lawn Care • Pest Control • Landscaping You Run the Outside Work, We Run the Back Office. Built for the solo operator and small team.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.023457699999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "EarthaPro is directed towards outdoor professionals who don’t want to deal with paperwork.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0422682
+  }
+ },
+ {
+  "product": "Punchpass",
+  "made_for": "611",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:43:27+00:00",
+  "version": "2f11c04368bb11b4e3706d318ad5db901db735b9cceff2058f5330ce44b1e7fa",
+  "page": {
+   "url": "https://punchpass.com/pricing/",
+   "page_sha256": "7562f4e0a5196ee47496e22cb477ceb1b515149a717ad1ec70fce4b0d28b1027",
+   "page_chars": 7432,
+   "menu_chars": 33
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Used By Yoga Studios Pilates Studios Fitness Studios Dance Studios Pole Studios Aerial Studios Arts & Crafts Studios",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0186005
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Used By Yoga Studios Pilates Studios Fitness Studios Dance Studios Pole Studios Aerial Studios Arts & Crafts Studios",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0323849
+  }
+ },
+ {
+  "product": "iScape",
+  "made_for": "56173",
+  "asked_about": "611",
+  "at": "2026-12-27T13:43:40+00:00",
+  "version": "761ec00e2e2f3742024b96d3307c77079b6a994dd45b3d189cf51f01bab29414",
+  "page": {
+   "url": "https://iscapeit.com/faqs-page",
+   "page_sha256": "805a14a509d52882256a124218954f8148d6305b80bc798061ba45bd13b777c1",
+   "page_chars": 3809,
+   "menu_chars": 34
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Yes, we have thousands of landscape professionals using iScape to help grow their businesses.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.013610400000000002
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Yes, we have thousands of landscape professionals using iScape to help grow their businesses.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.023775300000000003
+  }
+ },
+ {
+  "product": "RovexOne",
+  "made_for": "48411",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:43:53+00:00",
+  "version": "51f50f07ac160fe32688e38743b2f1e44ffa70f386033849a620d9b5198f06c6",
+  "page": {
+   "url": "https://rovexone.com/about",
+   "page_sha256": "005063e9c5778816698a70a56843b70708c91e88a6098f25d807460a543f144d",
+   "page_chars": 7119,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Dispatch, invoicing, settlements, compliance, and IFTA for small to midsize trucking companies.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0153118
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Dispatch, invoicing, settlements, compliance, and IFTA for small to midsize trucking companies.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.030260500000000003
+  }
+ },
+ {
+  "product": "Maidily",
+  "made_for": "56172",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:44:04+00:00",
+  "version": "22566d6811894130af84af83ce1d7cac97dbc151a54021e31bf67036a9ef3f49",
+  "page": {
+   "url": "https://www.maidily.com/about",
+   "page_sha256": "f9d3318bd0ad60c576435682c8f6cfc837ec4da08f976993902570194c31cdf5",
+   "page_chars": 2656,
+   "menu_chars": 33
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "We're not a generic tool adapted for cleaning. Every feature is built specifically for cleaning businesses.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.010459399999999999
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "We're not a generic tool adapted for cleaning. Every feature is built specifically for cleaning businesses.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0192002
+  }
+ },
+ {
+  "product": "Trucker Path",
+  "made_for": "48411",
+  "asked_about": "56179",
+  "at": "2026-12-27T13:44:15+00:00",
+  "version": "1cf1ca69e81fc113db36d661d923a213f75a4efc241553020c1197484a220562",
+  "page": {
+   "url": "https://apps.apple.com/us/app/trucker-path-loadboard/id1007287939",
+   "page_sha256": "644b0fee5da80ac290a73a46ffd81eb783b3b710daabc68a5e985fd1b58d99be",
+   "page_chars": 21150,
+   "menu_chars": 115
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Truckloads is a great solution for finding freight to haul for owner-operators and dispatchers of small fleets looking to move freight now.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0402394
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Truckloads is a great solution for finding freight to haul for owner-operators and dispatchers of small fleets looking to move freight now.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0769042
+  }
+ },
+ {
+  "product": "ZenMaid",
+  "made_for": "56172",
+  "asked_about": "611",
+  "at": "2026-12-27T13:44:26+00:00",
+  "version": "27382c5ed93924368959291a3dbb56ecd21d19b1f665dd90ba11da14e8372aee",
+  "page": {
+   "url": "https://get.zenmaid.com/pricing",
+   "page_sha256": "0fa49e706643257f518d89bf8fef0c3840c43b4d7df5f8025ea01844415bb661",
+   "page_chars": 26951,
+   "menu_chars": 92
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "We exist to help maid service owners simplify, automate, and grow their cleaning business.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.05299109999999999
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "We exist to help maid service owners simplify, automate, and grow their cleaning business.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.10300900000000002
+  }
+ },
+ {
+  "product": "SoloOp",
+  "made_for": "56173",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:44:36+00:00",
+  "version": "63dbfa0990cb14ac8f7bb7a175431c543cfb050c78a2ede5732744076e9f85c3",
+  "page": {
+   "url": "https://solo-op.com/about",
+   "page_sha256": "418bb0b0e0afc945810d95da2d0fbf0143f15d5f23f24f6eab59ebe54520064c",
+   "page_chars": 5999,
+   "menu_chars": 89
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Landscaping App Field Service App Pool Cleaning App House Cleaning App Pressure Washing App Air Conditioning Service App Handyman App",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0167102
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Lawn Care Invoicing Landscaping App Field Service App Pool Cleaning App House Cleaning App Pressure Washing App Air Conditioning Service App Handyman App",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0322551
+  }
+ },
+ {
+  "product": "Patrono",
+  "made_for": "722511",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:44:49+00:00",
+  "version": "2579f4d46f84422993c18aef9553177c4378cd9c65cd3ad193977493393ed450",
+  "page": {
+   "url": "https://getpatrono.com/us/about",
+   "page_sha256": "0bc88cfe801ae262a49be36095411134bac34008cd9f9c078fb6380abeb00998",
+   "page_chars": 11716,
+   "menu_chars": 4111
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Patrono is for independent restaurants: one location, or a small group of 3 to 5.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0296438
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Patrono is for independent restaurants: one location, or a small group of 3 to 5.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0575642
+  }
+ },
+ {
+  "product": "Clean Smarts",
+  "made_for": "56172",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:44:59+00:00",
+  "version": "9db559f57660952987396e2588fc42f378dc4cfdb50147bb602dcc2904a236e2",
+  "page": {
+   "url": "https://sourceforge.net/software/product/Clean-Smarts/",
+   "page_sha256": "2e27e44b8b1679a20d02fd453eed36b5df71153e487178f778b789e7114a7bbb",
+   "page_chars": 13757,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Clean Smarts is a janitorial management software for commercial cleaning teams in need of a high-efficiency operations system to support growth.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.026947899999999997
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Clean Smarts is a janitorial management software for commercial cleaning teams in need of a high-efficiency operations system to support growth.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.05127979999999999
+  }
+ },
+ {
+  "product": "Trio",
+  "made_for": "611",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:45:10+00:00",
+  "version": "dba5f49261e50ef3fa77ef6b534b2a9468ddc15f04b7bad8886e029cace4a9ec",
+  "page": {
+   "url": "https://www.musicaltrio.com/pricing",
+   "page_sha256": "bcb5396feab3b00ca47f1517a459224bbc5bd33232cbb6051ac8365ece08bb26",
+   "page_chars": 3498,
+   "menu_chars": 633
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Pricing: Free, Pro, and Max Plans for Music Studios - Trio",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0121642
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Pricing: Free, Pro, and Max Plans for Music Studios - Trio",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.025640600000000003
+  }
+ },
+ {
+  "product": "CoVet",
+  "made_for": "54194",
+  "asked_about": "56172",
+  "at": "2026-12-27T13:45:21+00:00",
+  "version": "40149001b9317428cdc89b05e411b6fc7db9fcba3a973eb9b3b0e289727bf663",
+  "page": {
+   "url": "https://co.vet/pricing",
+   "page_sha256": "33325a278d633c47ba6deb29ae8f2f95c2b0be949b1f0afd17f76948fe765b67",
+   "page_chars": 7906,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Preferred Pricing for Every Path in Veterinary Medicine Students Start your career with confidence",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0187278
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "CoVet Pricing – Flexible Plans for Veterinary AI Scribe Solutions",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0365242
+  }
+ },
+ {
+  "product": "ReadyTMS",
+  "made_for": "48411",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:45:31+00:00",
+  "version": "2ea6a6b9b8dca629c17c55b9f98b28c124ce996f72d9f11601007144fec32f4f",
+  "page": {
+   "url": "https://readytms.com/trucking-tms-software",
+   "page_sha256": "44ae59f8c28a47bb495a615ebe5086f813ab56d9bb03a87ee1bc8f16ff010447",
+   "page_chars": 4939,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "ReadyTMS is a trucking management system built specifically for carriers with 1 to 20 trucks who need real tools, not enterprise bloatware at enterprise prices.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.013930300000000001
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "ReadyTMS is a trucking management system built specifically for carriers with 1 to 20 trucks who need real tools, not enterprise bloatware at enterprise prices.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.026618199999999998
+  }
+ },
+ {
+  "product": "VizTerra",
+  "made_for": "56173",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:45:42+00:00",
+  "version": "e5cac46e409b7b56b8f2c457499dbc35adeb49d214d9e51305d0222c77f143f2",
+  "page": {
+   "url": "https://www.structurestudios.com/blog/how-much-does-professional-landscape-design-software-cost",
+   "page_sha256": "aed35783bf3439164b6b420f05f4a1ab303662d72805c862e7bc5912835d732e",
+   "page_chars": 17575,
+   "menu_chars": 62
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "With VizTerra, landscape designers can bring together the many elements of an outdoor living space in one project",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0286773
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "With VizTerra, landscape designers can bring together the many elements of an outdoor living space in one project, working in both 2D and 3D throughout the design process",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0537212
+  }
+ },
+ {
+  "product": "MarketMan",
+  "made_for": "722511",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:45:53+00:00",
+  "version": "945d361e41d3fc6c35c5be619a4d36f652ff3f31c7afa70b4abc602776be2a87",
+  "page": {
+   "url": "https://sourceforge.net/software/product/MarketMan/",
+   "page_sha256": "06396e171dbe81f8d145d900ba74ea0b01f15a79ce6175761b7cbfc31b73c226",
+   "page_chars": 17671,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "MarketMan is a web-based restaurant inventory software designed for full and quick-service restaurants, coffee shops, bars, bakeries, and food trucks.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0316692
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "MarketMan is a web-based restaurant inventory software designed for full and quick-service restaurants, coffee shops, bars, bakeries, and food trucks.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.060791599999999994
+  }
+ },
+ {
+  "product": "The Sweeps App",
+  "made_for": "56179",
+  "asked_about": "54194",
+  "at": "2026-12-27T13:46:04+00:00",
+  "version": "3a618875f03cf870378e7a76daa6a5ca8e142c78bdddc36033a90320ac9bda85",
+  "page": {
+   "url": "https://www.method.me/resources/best-chimney-sweep-software/",
+   "page_sha256": "89cdf85d0b6d6b7dc961c4df76c23d4acdb082c267cd94b4c8585ff2b4db6c30",
+   "page_chars": 15347,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "UK-based The Sweeps App is a chimney sweep software solution, making it great for business owners looking for specialized software.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0268958
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "UK-based The Sweeps App is a chimney sweep software solution, making it great for business owners looking for specialized software.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0538202
+  }
+ },
+ {
+  "product": "Yardbook",
+  "made_for": "56173",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:46:15+00:00",
+  "version": "ef9c664b3f6dc64b098e721fc1132fffc68bd4416bcda7a527bc6e42ba57d437",
+  "page": {
+   "url": "https://connecteam.com/reviews/yardbook/",
+   "page_sha256": "bb2f9792c52d22d49f41986c8151ed03cebc0cd27cf58ce2c58d260ff5ba866b",
+   "page_chars": 48633,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Yardbook is a landscaping business software solution built primarily for small landscaping and lawn care teams in the United States and Canada.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0712495
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Yardbook is a landscaping business software solution built primarily for small landscaping and lawn care teams in the United States and Canada.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.13600020000000002
+  }
+ },
+ {
+  "product": "Clinic HQ",
+  "made_for": "54194",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:46:27+00:00",
+  "version": "d422eb4ceb4818f8ca1ce35989551ec38108e709b774d04aa966e43517842e69",
+  "page": {
+   "url": "https://sourceforge.net/software/product/Clinic-HQ/",
+   "page_sha256": "91288bf48409408491fa8f2b98935076f4dc79630e81a26e9908f4228087868a",
+   "page_chars": 17576,
+   "menu_chars": 38
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Built for Spay/Neuter Clinics. Flexible, Reliable and Easy to Use. It’s about making your life easier.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0314664
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Veterinarian clinics looking for a modern software for spay, neuter and animal and pet wellness",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0608123
+  }
+ },
+ {
+  "product": "HappyDoc",
+  "made_for": "54194",
+  "asked_about": "611",
+  "at": "2026-12-27T13:46:38+00:00",
+  "version": "0364a205281b820431f5e1ccef092e6fa4761cb2b416774842e3585334f68679",
+  "page": {
+   "url": "https://www.happydoc.ai/pricing",
+   "page_sha256": "3e914b05b89d20e29f75b719a3feab1128040afca6c3255464eabada97bf76af",
+   "page_chars": 1615,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Trusted by thousands of veterinary clinics Top Rated Vet AI Scribe 96% satisfaction across 2 million+ appointments",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.010153899999999999
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Trusted by thousands of veterinary clinics Top Rated Vet AI Scribe",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.020896300000000003
+  }
+ },
+ {
+  "product": "LMN",
+  "made_for": "56173",
+  "asked_about": "48411",
+  "at": "2026-12-27T13:46:51+00:00",
+  "version": "dbd94515d738e95999c20210738a4ebddf20ee1c5bf120f8eaba52c4f8594260",
+  "page": {
+   "url": "https://granum.com/lmn/pricing/",
+   "page_sha256": "ebeee05d17504174443c5ecbe12c391b67c9c2616f259fa209acddc54096f7e0",
+   "page_chars": 17611,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Our products keep operations running smoothly for landscapers and arborists.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.030795799999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "LMN helps landscapers get organized, optimize daily processes, and impress clients to keep them coming back.",
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.0595642
+  }
+ },
+ {
+  "product": "PoolDial",
+  "made_for": "56179",
+  "asked_about": "722511",
+  "at": "2026-12-27T13:47:01+00:00",
+  "version": "fca148fb7fa04ea0e4a96439db72e3e3753e6aa2600674ca9f8d2494bddf0cac",
+  "page": {
+   "url": "https://pooldial.com/compare/",
+   "page_sha256": "e52aac75627ae0a3df2e0f4a7312bcf7f49a522ce706dcd41f975886c37faa32",
+   "page_chars": 7321,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "Pool service software for single polers. Plans start at $40 a month. Made for pool pros",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.017515799999999998
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "Pool service software for single polers. Plans start at $40 a month. Made for pool pros",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.033475500000000005
+  }
+ },
+ {
+  "product": "ThoroVet",
+  "made_for": "54194",
+  "asked_about": "56173",
+  "at": "2026-12-27T13:47:15+00:00",
+  "version": "f931d3bc0e56b02ffc958362291ffa951436657b3b47fd3a687b0512348155e9",
+  "page": {
+   "url": "https://www.thorovet.com/pricing",
+   "page_sha256": "07bba9667bd08a124e7eef9ab86282fa2051842ebd1eb34ca4271cc71c34676d",
+   "page_chars": 5726,
+   "menu_chars": 0
+  },
+  "verifier": {
+   "answer": "no",
+   "quote": "our expert support staff understands the unique demands of equine veterinary practices and is available to help you maximize your investment in veterinary computer software.",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0151296
+  },
+  "recheck": {
+   "answer": "no",
+   "quote": "our expert support staff understands the unique demands of equine veterinary practices and is available to help you maximize your investment in veterinary computer software",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-opus-5-6"
+   ],
+   "cost_usd": 0.027777
+  }
+ }
+]
