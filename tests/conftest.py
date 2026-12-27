@@ -32,7 +32,7 @@ def project(tmp_path, monkeypatch):
     shutil.copytree(HOME / "rules", tmp_path / "rules")
     # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
     alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")
-    for name in ("decide.py", "run.py"):
+    for name in run.PROGRAM:
         shutil.copy(HOME / name, tmp_path)
     monkeypatch.setattr(run, "refresh", lambda: None)
     monkeypatch.setattr(run, "in_main", lambda name: (tmp_path / "main" / name).read_bytes()
@@ -65,7 +65,7 @@ def merge(project):
     (project / "main").mkdir(exist_ok=True)
     shutil.rmtree(project / "main/rules", ignore_errors=True)
     shutil.copytree(project / "rules", project / "main/rules")
-    for name in ("decide.py", "run.py"):
+    for name in run.PROGRAM:
         shutil.copy(project / name, project / "main")
 
 

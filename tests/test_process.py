@@ -67,7 +67,7 @@ def test_only_main_on_github_counts(tmp_path, monkeypatch):
     git("clone", "-q", "github", "work", cwd=tmp_path)
     work = tmp_path / "work"
     shutil.copytree(HOME / "rules", work / "rules")
-    for name in ("decide.py", "run.py"):
+    for name in run.PROGRAM:
         shutil.copy(HOME / name, work)
     monkeypatch.setattr(run, "ROOT", work)
     git("checkout", "-q", "-b", "main")

@@ -5,7 +5,7 @@
 
 ## 1. RED
 
-- [ ] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `loaders.py` — `Stop`, `official_codes` … `not_covered`,
+- [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `loaders.py` — `Stop`, `official_codes` … `not_covered`,
   `Loader`, `US_FILES`, `LOADERS`; `run.PROGRAM` — единственный список файлов программы для `proposed` и `check`; `tests/conftest.py` копирует и
   сливает файлы по нему (решение 6). Отдельный коммит. Проверка: прежние тесты зелёные
 - [ ] 1.2 `rules/questions.yaml`: поля `traps` и `traps_allowed` (лишнее поле прежний код не замечает); в тестовых правилах `traps` 0.
