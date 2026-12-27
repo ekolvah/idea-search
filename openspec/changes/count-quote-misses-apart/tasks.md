@@ -5,13 +5,13 @@
 
 ## 1. RED
 
-- [ ] 1.1 `tests/test_table.py`: `test_probe_is_accepted_by_misses` получает число ответов «согласен без цитаты», в том числе в
+- [x] 1.1 `tests/test_table.py`: `test_probe_is_accepted_by_misses` получает число ответов «согласен без цитаты», в том числе в
   отсеивающем ответе, и проверяет строку `decide.measured`; ответ наоборот без годной цитаты там — расхождение;
   `test_status_counts_by_country` ждёт числа сверки при пустых клетках; в `test_collected_open_industries_ask_to_open_more` ожидание дополнено
   новым числом. `tests/test_process.py`: в `test_rechecker_decides_the_cell` случай `no-quote` больше не ждёт остановки сбора — ответ
   прежний, «неизвестно», но отсеивающим расхождением он не считается; проверка: `agent-process check_red` на эти тесты завершился
   с кодом 0
-- [ ] 1.2 Закоммитить RED с отметками группы
+- [x] 1.2 Закоммитить RED с отметками группы
 
 ## 2. Счёт
 

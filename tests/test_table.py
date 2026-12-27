@@ -555,6 +555,7 @@ def test_status_counts_by_country(counted, monkeypatch):
     run.collect(9)  # четыре карточки, четыре первых вопроса и один второй: готова одна отрасль
     shown = run.status()
     assert "us: в списке 5, вне списка 1, открыто 1 и контрольных 3, собрано 1" in shown
+    assert "сверено ответов 85, расхождений 0, предел 2, согласен без цитаты 0" in shown
     assert "python run.py collect" in shown
 
 
@@ -562,7 +563,7 @@ def test_collected_open_industries_ask_to_open_more(counted, monkeypatch):
     open_only(counted, 1)
     finished(counted, monkeypatch)
     shown = run.status()
-    assert "сверено ответов 88, расхождений 0" in shown  # 4 отрасли, в каждой 5 сервисов по 4 факта и 2 вопроса
+    assert "сверено ответов 88, расхождений 0, предел 2, согласен без цитаты 0" in shown  # 4 отрасли, в каждой 5 сервисов по 4 факта и 2 вопроса
     assert "открыть следующие" in shown and US in shown and "человек сверяет" not in shown
 
 
@@ -586,22 +587,30 @@ def test_probe_opens_the_rest(counted, monkeypatch):
     assert others() == ["711"]  # новый способ снова начинает с пробы
 
 
-def judged(claimed, said, **more):
-    return {"answer": claimed, "verifier": claimed, "pages": [], **more, "recheck": {"answer": said}}
+def judged(said, problem=None, **more):
+    """Сборщик и проверяющий ответили «да», сверяющий — said; problem — что не так с его цитатой."""
+    recheck = {"answer": said, **({"problem": problem} if problem else {})}
+    return {"answer": "yes", "verifier": "yes", "pages": [], **more, "recheck": recheck}
 
 
-@pytest.mark.parametrize("misses, stops, allowed, accepted", [
-    (1, 0, 0, True), (2, 0, 0, True), (4, 0, 0, True), (5, 0, 0, False), (1, 1, 0, False), (1, 1, 1, True)])
-def test_probe_is_accepted_by_misses(counted, misses, stops, allowed, accepted):
-    """179 сверенных ответов: предел 4, а в отсеивающем ответе свой."""
+@pytest.mark.parametrize("misses, unquoted, rejecting, allowed, accepted", [
+    (1, 0, ("yes",), 0, True), (4, 0, ("yes",), 0, True), (5, 0, ("yes",), 0, False),
+    (4, 9, ("yes",), 0, True), (0, 9, ("yes", run.SHORT_QUOTE), 0, True), (0, 1, ("yes", run.NO_QUOTE), 0, True),
+    (1, 0, ("no",), 0, False), (1, 0, ("no", run.NO_QUOTE), 0, False), (1, 0, ("unknown",), 0, False),
+    (1, 0, ("no",), 1, True)])
+def test_probe_is_accepted_by_misses(counted, misses, unquoted, rejecting, allowed, accepted):
+    """179 сверенных ответов: предел 4, а в отсеивающем ответе свой. Согласие без годной цитаты считается отдельно."""
     agreed = run.rules()
     agreed["stop_misses_allowed"]["value"] = allowed
     rows = [{"country": "us", "code": str(n), "control": n < 3, "products": 5, "enough_products": "yes"} for n in range(6)]
-    facts = {str(n): judged("yes", "no" if n < misses - stops else "yes") for n in range(178)}
+    other = [("no", run.NO_QUOTE), *[("no",)] * 4][:misses - (rejecting[0] != "yes")]  # наоборот — всегда расхождение
+    agrees = [("yes", run.INCOMPLETE)] * (unquoted - (rejecting[0] == "yes" and len(rejecting) > 1))
+    answers = [*other, *agrees, *[("yes",)] * (178 - len(other) - len(agrees))]
+    facts = {str(n): judged(*answer) for n, answer in enumerate(answers)}
     ours = {("us", "0", "products"): {"products": [{"name": "Alpha", "facts": facts}]},
-            ("us", "0", "vendor_needs_approval"): judged("yes", "no" if stops else "yes", collected={"answer": "yes"})}
+            ("us", "0", "vendor_needs_approval"): judged(*rejecting, collected={"answer": "yes"})}
     trial = decide.trial("us", agreed, rows, rows, ours)
-    assert (trial["checked"], trial["missed"], trial["limit"]) == (179, misses, 4)
+    assert decide.measured(trial) == f"сверено ответов 179, расхождений {misses}, предел 4, согласен без цитаты {unquoted}"
     assert (trial["problem"] is None) is accepted
 
 

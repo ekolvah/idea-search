@@ -1,4 +1,5 @@
 """Подстроенные нарушения на выдуманных данных. Каждый тест — обход, который система обязана заметить."""
+import contextlib
 import email.message
 import importlib.util
 import io
@@ -164,7 +165,8 @@ def test_rechecker_decides_the_cell(counted, questions_first, monkeypatch, said,
     monkeypatch.setattr(run, "agent", lambda prompt, tools, schema, model: (
         {"answer": said, "quote": quote}, trace(searches=())) if model == RECHECKER else inner(prompt, tools, schema, model))
     monkeypatch.setattr(run, "page_text", lambda url: QUOTE)
-    with pytest.raises(run.Stop, match="отсеивающих"):  # «да» здесь отсеяло бы отрасль, поэтому сбор стоит
+    # «да» здесь отсеяло бы отрасль, поэтому расхождение останавливает сбор, а согласие без годной цитаты — нет
+    with contextlib.nullcontext() if said == "yes" else pytest.raises(run.Stop, match="отсеивающих"):
         run.collect(1)
     (key, cell), = run.cells().items()
     assert (cell["answer"], run.reason(cell)) == expected
