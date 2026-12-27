@@ -1,0 +1,91 @@
+{
+ "country": "us",
+ "code": "54194",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-26T21:26:56+00:00",
+ "version": "c5d5f0e30ca03214c12821aab776b7dce8518451b4d4b9cf15ea3c1055644766",
+ "collected": {
+  "answer": "no",
+  "urls": [
+   "https://pawfectnotes.com/blog/veterinary-ai-scribe-hipaa-privacy-compliance/",
+   "https://www.hipaajournal.com/does-hipaa-apply-to-veterinarians/",
+   "https://noverica.com/vet-ai-scribe-recording-consent/"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1064627,
+  "searches": [
+   {
+    "query": "veterinary practice management software HIPAA does not apply to veterinary records vendor",
+    "ok": true
+   },
+   {
+    "query": "\"veterinary software\" \"HIPAA does not apply\" we as a software provider veterinary practice management vendor security page",
+    "ok": true
+   },
+   {
+    "query": "veterinary AI scribe FAQ \"are you HIPAA compliant\" \"HIPAA does not apply to veterinary\" our platform",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.hipaajournal.com/does-hipaa-apply-to-veterinarians/",
+    "code": 200
+   },
+   {
+    "url": "https://www.vetsoftwarehub.com/article/veterinary-compliance-software-2026-soc-2-hipaa-and-boards",
+    "code": 429
+   },
+   {
+    "url": "https://www.getvetscribe.com/blog/veterinary-ai-scribe-data-privacy",
+    "code": 200
+   },
+   {
+    "url": "https://kapacyber.com/insights/does-hipaa-apply-to-veterinarians",
+    "code": 200
+   },
+   {
+    "url": "https://pawfectnotes.com/blog/veterinary-ai-scribe-hipaa-privacy-compliance/",
+    "code": 200
+   },
+   {
+    "url": "https://vetrec.io/blog/is-chatgpt-hipaa-compliant-veterinary",
+    "code": 200
+   },
+   {
+    "url": "https://noverica.com/vet-ai-scribe-recording-consent/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [
+  {
+   "url": "https://pawfectnotes.com/blog/veterinary-ai-scribe-hipaa-privacy-compliance/",
+   "page_sha256": "5c8e365efa6658cd74eeec82bde1ab0f7eac91c84bda5f25bde7707c6a9f997d",
+   "page_chars": 12259,
+   "menu_chars": 0,
+   "answer": "no",
+   "quote": "HIPAA doesn't apply to veterinary records, but we apply equivalent standards to protect sensitive information",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.028173800000000002
+  }
+ ],
+ "verifier": "no",
+ "recheck": {
+  "answer": "no",
+  "quote": "HIPAA doesn't apply to veterinary records, but we apply equivalent standards to protect sensitive information",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 0.0516602
+ },
+ "answer": "no"
+}
