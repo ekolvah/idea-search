@@ -32,6 +32,7 @@ def project(tmp_path, monkeypatch):
     shutil.copytree(HOME / "rules", tmp_path / "rules")
     # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
     alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")
+    alter(tmp_path / "rules/questions.yaml", "traps:\n  value: 60", "traps:\n  value: 0")  # ловушкам нужны свои сервисы: test_traps.py
     for name in run.PROGRAM:
         shutil.copy(HOME / name, tmp_path)
     monkeypatch.setattr(run, "refresh", lambda: None)
@@ -157,6 +158,23 @@ def opened(agreed=None):
     """Отрасли, открытые правилами и собранными ответами."""
     agreed = agreed or run.rules()
     return run.opened(agreed, run.trials(agreed, run.current_cells(agreed)))
+
+
+def empty_cells():
+    agreed = run.rules()
+    ours = run.current_cells(agreed)
+    return set(run.unfilled(agreed, ours, run.trials(agreed, ours)))
+
+
+def open_only(project, number, probe=3):
+    alter(project / "rules/countries/us.yaml", "open:\n  value: 3", f"open:\n  value: {number}")
+    alter(project / "rules/questions.yaml", "probe:\n  value: 3", f"probe:\n  value: {probe}")
+    merge(project)
+
+
+def others(agreed=None):
+    """Открытые отрасли, кроме контрольных."""
+    return [r["code"] for r in opened(agreed) if not r["control"]]
 
 
 def rows_of(project, name):

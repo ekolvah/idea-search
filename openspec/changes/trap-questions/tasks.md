@@ -8,11 +8,11 @@
 - [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `loaders.py` — `Stop`, `official_codes` … `not_covered`,
   `Loader`, `US_FILES`, `LOADERS`; `run.PROGRAM` — единственный список файлов программы для `proposed` и `check`; `tests/conftest.py` копирует и
   сливает файлы по нему (решение 6). Отдельный коммит. Проверка: прежние тесты зелёные
-- [ ] 1.2 `rules/questions.yaml`: поля `traps` и `traps_allowed` (лишнее поле прежний код не замечает); в тестовых правилах `traps` 0.
+- [x] 1.2 `rules/questions.yaml`: поля `traps` и `traps_allowed` (лишнее поле прежний код не замечает); в тестовых правилах `traps` 0.
   `tests/test_traps.py`: тесты из карты сценариев. В `tests/test_table.py` тесты приёмки ждут предупреждения вместо остановки. Проверка:
   `agent-process check_red` на новые и изменённые случаи завершился с кодом 0; охранные, зелёные с начала
   (`test_answer_version_is_unchanged`, `test_every_program_file_is_listed`, прежние случаи параметров), в него не идут
-- [ ] 1.3 Закоммитить RED с отметками группы
+- [x] 1.3 Закоммитить RED с отметками группы
 
 ## 2. Ловушки
 
