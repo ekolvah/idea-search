@@ -116,7 +116,7 @@ def ready():
     store().receive()
 
 
-def store():
+def store() -> storage.Storage:
     return storage.Branch(ROOT)
 
 
@@ -975,7 +975,7 @@ def check():
             return None
 
     attempt("правила в папке", lambda: rules(here=True))
-    attempt("ответы", lambda: store().receive())
+    attempt("ответы", store().receive)
     waits = proposed()
     if waits:
         print(f"ещё не действует: {', '.join(waits)}")
@@ -998,8 +998,9 @@ def check():
     problems += check_evidence(same_math)
     # с новым кодом сбора прежние ответы могут считаться устаревшими
     if agreed and same_math and not differs("run.py"):
-        written = any((ROOT / "results").glob("*.csv"))  # на GitHub таблицы нет, но посчитаться по ответам она должна
-        attempt("таблица", lambda: compare(files) if (files := table_files(agreed)) and written else None)
+        files = attempt("таблица", lambda: table_files(agreed))  # на GitHub таблицы нет, но посчитаться по ответам она должна
+        if files and any((ROOT / "results").glob("*.csv")):
+            attempt("таблица", lambda: compare(files))
     return problems
 
 

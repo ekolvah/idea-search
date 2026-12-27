@@ -23,17 +23,17 @@
 
 ## 3. Переезд
 
-- [ ] 3.1 Создать ветку `evidence` (план переезда, шаги 1–2, решение 7); проверка: `git diff` между `origin/main:evidence` и веткой показывает только
+- [x] 3.1 Создать ветку `evidence` (план переезда, шаги 1–2, решение 7); проверка: `git diff` между `origin/main:evidence` и веткой показывает только
   три служебных файла
-- [ ] 3.2 Убрать `evidence/` и `results/` из `main`, дополнить `.gitignore` (`/evidence/`, `/results/`, `/evidence.lock*`), убрать исключение из `.pre-commit-config.yaml`; проверка:
+- [x] 3.2 Убрать `evidence/` и `results/` из `main`, дополнить `.gitignore` (`/evidence/`, `/results/`, `/evidence.lock*`), убрать исключение из `.pre-commit-config.yaml`; проверка:
   `git ls-files evidence results` пуст
-- [ ] 3.3 `README.md`, `CLAUDE.md`, `docs/28-agent-architecture.md`: где лежат ответы и таблица, порядок сбора, что не защищено, чем заменена
+- [x] 3.3 `README.md`, `CLAUDE.md`, `docs/28-agent-architecture.md`: где лежат ответы и таблица, порядок сбора, что не защищено, чем заменена
   история `results/` (`README.md`, раздел «Папки»), решение 2026-12-27 с причиной; проверка: `git grep -n "storage.py\|ветк[аеиу] .evidence" -- README.md CLAUDE.md docs`
-- [ ] 3.4 Закоммитить группу с отметками
+- [x] 3.4 Закоммитить группу с отметками
 
 ## 4. Verify
 
-- [ ] 4.1 `/simplify` без аргумента, закоммитить правки
+- [x] 4.1 Проход по четырём темам `/simplify` (без субагентов), закоммитить правки
 - [ ] 4.2 `openspec validate --strict --all`; проверка: код 0
 - [ ] 4.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
 - [ ] 4.4 `python run.py check` с настоящей веткой; проверка: код 0

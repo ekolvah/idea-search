@@ -3,4 +3,8 @@ __pycache__/
 .idea/
 .pytest_cache/
 data/raw/
+# ответы лежат в ветке evidence, таблицу программа считает по ним
+/evidence/
+/evidence.lock*
+/results/
 .claude/settings.local.json
