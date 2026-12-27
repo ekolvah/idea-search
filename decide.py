@@ -62,7 +62,12 @@ def queue(rows, filters, seed):
     Внутри порядок случайный, но подобрать его под ответ нельзя: он следует из записанного в правилах слова.
     """
     return sorted(rows, key=lambda r: (ORDER.index(by_statistics(r, filters)),
-                                       hashlib.sha256(f"{seed}/{r['code']}".encode()).hexdigest()))
+                                       drawn(seed, r["code"])))
+
+
+def drawn(seed, *names):
+    """Место в случайном порядке, который каждый раз один и тот же."""
+    return hashlib.sha256("/".join((seed, *names)).encode()).hexdigest()
 
 
 def table(rows, answers, filters, first=()):
@@ -161,22 +166,70 @@ def sites(product):
             for f in product["facts"].values() for page in f.get("pages", [])}
 
 
+# ---------- ловушки ----------
+
+TRAP_FACT = "customers"  # факт «сервис сделан для этой отрасли»: о нём и спрашивает ловушка
+
+
+def trap_pairs(cards, seed):
+    """Ловушки: сервис, доказанный для одной отрасли, и далёкая отрасль, где его искали и не назвали.
+
+    cards — сервисы по коду отрасли. Сначала по одной паре на каждый сервис, потом вторые.
+    """
+    named, out = [(code, p) for code in sorted(cards) for p in cards[code]], []
+    for code, product in named:
+        fact = product["facts"].get(TRAP_FACT, {})
+        if fact.get("answer") != YES or any(same_product(product, p) for _, p in named if p is not product):
+            continue
+        # первые две цифры те же — отрасли соседние, один сервис может честно обслуживать обе
+        far = sorted((drawn(seed, product["name"], other), other) for other in cards if other[:2] != code[:2])
+        out += [(turn, place, {"product": product["name"], "made_for": code, "asked_about": other, "url": fact["pages"][-1]["url"]})
+                for turn, (place, other) in enumerate(far)]
+    return [pair for *_, pair in sorted(out, key=lambda item: item[:2])]
+
+
+def trapped(asked, agreed):
+    """Сколько ловушек задано и сколько раз им поверили. Способ поверил, если «да» ответили оба, даже без годной цитаты."""
+    said = [(t["verifier"]["answer"], t["recheck"]["answer"]) for t in asked if "recheck" in t]
+    return {"traps": agreed["traps"]["value"], "traps_allowed": agreed["traps_allowed"]["value"], "asked": len(said),
+            "fooled": said.count((YES, YES)), "fooled_verifier": sum(first == YES for first, _ in said),
+            "fooled_recheck": sum(second == YES for _, second in said)}
+
+
+def believed(asked):
+    """Кто и чему поверил. По цитатам видно, ошиблись судьи или сервис честно обслуживает обе отрасли."""
+    return [f"{t['product']} и {t['asked_about']}, поверил {who}: «{t[role]['quote']}» {t['page']['url']}"
+            for t in asked for role, who in (("verifier", "проверяющий"), ("recheck", "сверяющий"))
+            if t.get(role, {}).get("answer") == YES]
+
+
 # ---------- что дальше ----------
 
-def trials(agreed, made, cells):
+def opened(everyone, agreed, judged):
+    """Отрасли, по которым разрешён сбор: контрольные и первые из очереди каждой страны. judged — итог trials."""
+    out = []
+    for name, found in judged.items():
+        ours = [r for r in everyone if r["country"] == name]
+        waiting = queue([r for r in ours if not r["control"]], agreed["filters"], agreed["order_seed"]["value"])
+        out += [r for r in ours if r["control"]] + waiting[: found["open"]]
+    return out
+
+
+def trials(agreed, made, cells, traps):
     """Итог trial по каждой стране и её строки таблицы: все (rows) и те, где собраны ответы на все вопросы (full)."""
     out = {}
     for name in agreed["countries"]:
         rows = [r for r in made if r["country"] == name]
         full = [r for r in rows if ABSENT not in r.values()]
-        out[name] = {**trial(name, agreed, rows, full, cells), "rows": rows, "full": full}
+        out[name] = {**trial(name, agreed, rows, full, cells, traps[name]), "rows": rows, "full": full}
     return out
 
 
-def trial(name, agreed, rows, full, cells):
+def trial(name, agreed, rows, full, cells, traps=((), 0)):
     """Годен ли способ по ответам одной страны: числа, причина остановки и сколько отраслей открыто сверх контрольных.
 
-    rows — строки таблицы, full — те из них, где собрано всё, cells[(страна, код, вопрос)] — действующие ответы.
+    rows — строки таблицы, full — те из них, где собрано всё, cells[(страна, код, вопрос)] — действующие ответы,
+    traps — действующие ловушки и число пар, о которых ещё не спрашивали.
     """
     control, others = [r for r in rows if r["control"]], [r for r in rows if not r["control"]]
     allowed = min(agreed["countries"][name]["open"]["value"], len(others))
@@ -191,22 +244,24 @@ def trial(name, agreed, rows, full, cells):
            "unquoted": unproven - len(missed),  # сверяющий согласен, но его цитата не прошла проверку программы
            "limit": max(agreed["misses_allowed"]["value"], len(checked) // agreed["facts_per_miss"]["value"]),
            "stops": sum(answer in rejecting(agreed) for answer in missed),
-           "stop_limit": agreed["stop_misses_allowed"]["value"]}
+           "stop_limit": agreed["stop_misses_allowed"]["value"], **trapped(traps[0], agreed)}
+    out["possible"] = out["asked"] + traps[1]
     # отрасль без карточки сервисов ещё может оказаться живой
     hope = sum(r["products"] == ABSENT for r in control)
-    problem = broken(out, hope, collected)
-    return {**out, "problem": problem, "open": allowed if collected and not problem else first}
+    problem = broken(out, hope)
+    accepted = collected and not problem and out["asked"] >= out["traps"]
+    return {**out, "problem": problem, "open": allowed if accepted else first}
 
 
-def broken(found, hope, collected):
-    """Почему способ не годен; None — причин нет. Общую долю расхождений судим, только когда проба собрана."""
+def broken(found, hope):
+    """Почему способ не годен; None — причин нет. Общее число расхождений больше предела — предупреждение, оно в measured."""
     if found["live"] + hope < found["wanted"]:
         return (f"контрольных отраслей с нужным числом сервисов не больше {found['live'] + hope}, надо {found['wanted']}: "
                 "сбор не узнаёт живой рынок")
     if found["stops"] > found["stop_limit"]:
         return f"расхождений в отсеивающих ответах {found['stops']}, предел {found['stop_limit']}"
-    if collected and found["missed"] > found["limit"]:
-        return f"расхождений {found['missed']} из {found['checked']}, предел {found['limit']}"
+    if found["fooled"] > found["traps_allowed"]:
+        return f"способ поверил ловушкам {found['fooled']} из {found['asked']}, предел {found['traps_allowed']}"
     return None
 
 
@@ -227,17 +282,38 @@ def next_step(name, found, empty, outside):
              f"{found['control']}, собрано {len(full)}. ")
     if found["problem"]:
         return shown + advice(name, found)
+    short = found["asked"] < found["traps"]
+    if short and found["possible"] >= found["traps"]:  # раньше пустых клеток: негодных судей узнаём до оплаты пробы
+        return shown + f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py traps"
     if empty:
         return shown + f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py collect"
+    if short:
+        return shown + too_few(name, found, empty)
     if len(full) < len(made):
         return shown + (f"Проба принята: {measured(found)}. Дальше: открыть следующие — PR с новым числом open в "
                         f"{COUNTRIES}{name}.yaml")
-    return shown + "Собрано всё. Отрасли для следующего шага выбирает человек: results/industries.csv"
+    return shown + (f"Собрано всё: {measured(found)}. Отрасли для следующего шага выбирает человек: "
+                    "results/industries.csv")
+
+
+def too_few(name, found, empty):
+    """Что делать, если пар на все ловушки не хватает. Новые пары дают только новые карточки."""
+    more = "python run.py collect" if empty else (
+        f"PR, где больше и probe в {RULES[0]}, и open в {COUNTRIES}{name}.yaml или где traps меньше")
+    return f"ловушек {found['possible']}, надо {found['traps']}. Дальше: {more}"
 
 
 def measured(found):
-    return (f"сверено ответов {found['checked']}, расхождений {found['missed']}, предел {found['limit']}, "
-            f"согласен без цитаты {found['unquoted']}")
+    over = " превышен" if found["missed"] > found["limit"] else ""
+    traps = (f"; ловушек задано {found['asked']} из {found['traps']}, поверили: способ {found['fooled']} "
+             f"(предел {found['traps_allowed']}), проверяющий {found['fooled_verifier']}, "
+             f"сверяющий {found['fooled_recheck']}") if found["traps"] else ""
+    return (f"сверено ответов {found['checked']}, расхождений {found['missed']}, предел {found['limit']}{over}, "
+            f"согласен без цитаты {found['unquoted']}{traps}")
+
+
+def cost(traces):
+    return sum(t.get("cost_usd") or 0 for t in traces)
 
 
 def enough(row, agreed):
@@ -259,7 +335,8 @@ CARD_COLUMNS = {  # столбцы карточки сервисов: вид и 
     "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
     "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
 OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
-LEAST = {"probe": 1, "misses_allowed": 0, "facts_per_miss": 1, "stop_misses_allowed": 0}  # меньше нельзя
+LEAST = {"probe": 1, "misses_allowed": 0, "facts_per_miss": 1, "stop_misses_allowed": 0, "traps": 0,
+         "traps_allowed": 0}  # меньше нельзя
 VALUES = {**dict.fromkeys(("model", "recheck_model", "order_seed"), TEXT),
           **dict.fromkeys(("control_pass", *LEAST, "searches_per_cell"), NUMBER)}
 SETTINGS = {
@@ -299,6 +376,7 @@ def validated(found, countries):
                                  (f"{RULES[0]}, questions", asked["questions"], QUESTION)):
         for item in items:
             need(place, item, fields)
+    trap_rules(asked)
     extra, questions = extras(asked), [q["id"] for q in asked["questions"]]
     unique(f"{RULES[0]}, products.facts", "id", [f["id"] for f in card["facts"]])
     unique(RULES[0], "id", [*OWN_COLUMNS, *extra, *questions])
@@ -322,6 +400,15 @@ def validated(found, countries):
         if len(value["control"]) < asked["control_pass"]["value"]:
             raise ValueError(f"{name}: control короче, чем требует control_pass в {RULES[0]}")
     return {**asked, **filters, "countries": {code_of(name): value for name, value in found.items()}}
+
+
+def trap_rules(asked):
+    """Включённые ловушки должны уметь остановить сбор, и факт, о котором они спрашивают, должен быть доказан у каждого сервиса."""
+    number, allowed = asked["traps"]["value"], asked["traps_allowed"]["value"]
+    if number and allowed >= number:
+        raise ValueError(f"{RULES[0]}: в поле traps_allowed.value число {allowed}, а должно быть меньше traps.value: {number}")
+    if number and TRAP_FACT not in required(asked):
+        raise ValueError(f"{RULES[0]}, products.facts: ловушкам нужен обязательный факт {TRAP_FACT}")
 
 
 def code_of(name):

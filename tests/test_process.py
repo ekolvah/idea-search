@@ -642,7 +642,7 @@ def test_one_slip_of_verifier_does_not_lose_the_card(counted, monkeypatch, capsy
     else:
         with pytest.raises(run.Stop, match=f"{who}: сеть"):
             run.collect(1)
-        assert run.cost(run.failures()[0]["spent"]) == spent
+        assert decide.cost(run.failures()[0]["spent"]) == spent
     assert len(run.cells()) == (who is None)
 
 

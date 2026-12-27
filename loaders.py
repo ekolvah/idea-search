@@ -6,6 +6,14 @@ import re
 import zipfile
 
 
+def as_csv(rows, columns=None):
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=columns or list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
 class Stop(Exception):
     """Нарушено правило процесса. Текст видит человек."""
 

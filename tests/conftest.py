@@ -12,6 +12,7 @@ import yaml
 
 HOME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOME))
+import decide  # noqa: E402
 import run  # noqa: E402
 
 HEAD = "ST,NAICS,LFO,RCPTOT_SIZE,ESTAB_F,ESTAB,RCPTOT_N_F,RCPTOT_F,RCPTOT"
@@ -157,7 +158,7 @@ def finished(project, monkeypatch, names=NAMES, control=2, drop="no"):
 def opened(agreed=None):
     """Отрасли, открытые правилами и собранными ответами."""
     agreed = agreed or run.rules()
-    return run.opened(agreed, run.trials(agreed, run.current_cells(agreed)))
+    return decide.opened(run.universe(agreed), agreed, run.trials(agreed, run.current_cells(agreed)))
 
 
 def empty_cells():

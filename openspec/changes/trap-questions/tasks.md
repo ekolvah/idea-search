@@ -16,19 +16,19 @@
 
 ## 2. Ловушки
 
-- [ ] 2.1 `rules/questions.yaml` и `decide.py`: `traps` 60, `traps_allowed` 1 с «почему», проверка при чтении; «почему» у
+- [x] 2.1 `rules/questions.yaml` и `decide.py`: `traps` 60, `traps_allowed` 1 с «почему», проверка при чтении; «почему» у
   `misses_allowed` и `facts_per_miss` говорит о предупреждении (решение 3); проверка: `test_trap_settings_are_validated`
-- [ ] 2.2 `decide.trap_pairs`: отбор и порядок пар; карточки отраслей вне списка не берутся (решение 1); проверка: `test_trap_pairs`,
+- [x] 2.2 `decide.trap_pairs`: отбор и порядок пар; карточки отраслей вне списка не берутся (решение 1); проверка: `test_trap_pairs`,
   `test_industry_outside_the_list_is_skipped`
-- [ ] 2.3 `run.judging`, `run.trap_version`, `TRAPS_VERSION`; заданная ловушка об отрасли вне списка не считается (решение 4); проверка:
+- [x] 2.3 `run.judging`, `run.trap_version`, `TRAPS_VERSION`; заданная ловушка об отрасли вне списка не считается (решение 4); проверка:
   `test_answer_version_is_unchanged`, `test_changed_judge_expires_traps`, `test_industry_outside_the_list_is_skipped`
-- [ ] 2.4 `run.traps`: вопросы обоим судьям, запись после каждой ловушки, сбои, продолжение; цена в `reasons` (решения 2, 4); проверка: `tests/test_traps.py`
-- [ ] 2.5 `run.check`: отпечаток `traps.json` (решение 4); проверка: `test_edited_trap_record_is_reported`
-- [ ] 2.6 `decide.trial`, `broken`, `measured`, `next_step`: приёмка и порядок шагов (решение 5); проверка: `tests/test_table.py`,
+- [x] 2.4 `run.traps`: вопросы обоим судьям, запись после каждой ловушки, сбои, продолжение; цена в `reasons` (решения 2, 4); проверка: `tests/test_traps.py`
+- [x] 2.5 `run.check`: отпечаток `traps.json` (решение 4); проверка: `test_edited_trap_record_is_reported`
+- [x] 2.6 `decide.trial`, `broken`, `measured`, `next_step`: приёмка и порядок шагов (решение 5); проверка: `tests/test_table.py`,
   `test_status_asks_for_traps`
-- [ ] 2.7 `README.md`: команда в таблице этапов, порядок сбора, что записано; `docs/28-agent-architecture.md`: раздел «Решение 2026-12-27:
+- [x] 2.7 `README.md`: команда в таблице этапов, порядок сбора, что записано; `docs/28-agent-architecture.md`: раздел «Решение 2026-12-27:
   ловушки» — зачем, чего не доказывают; проверка: `git grep -n "run.py traps" -- README.md docs run.py` находит все три места
-- [ ] 2.8 Закоммитить группу с отметками
+- [x] 2.8 Закоммитить группу с отметками
 
 ## 3. Verify
 

@@ -273,7 +273,9 @@ def test_changed_judge_expires_traps(judges, counted, monkeypatch, change):
         name = {"method": "METHOD_VERSION", "pairs": "TRAPS_VERSION"}[change]
         monkeypatch.setattr(run, name, getattr(run, name) + 1)
     merge(counted)
-    assert run.current_cells(run.rules()) == (answers if change == "pairs" else {})
+    # сменился вопрос о сервисах — ответы на остальные вопросы остаются в силе
+    alive = {"pairs": answers, "question": {k: c for k, c in answers.items() if k[2] != "products"}}
+    assert run.current_cells(run.rules()) == alive.get(change, {})
     assert others() == ["711"] and "ловушек задано 0 из 4" in steps() and "Дальше: python run.py traps" in steps()
     judges.asked.clear()
     run.traps()  # по уже записанным карточкам, до новой пробы
