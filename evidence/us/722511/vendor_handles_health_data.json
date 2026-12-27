@@ -1,0 +1,42 @@
+{
+ "country": "us",
+ "code": "722511",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-26T21:27:35+00:00",
+ "version": "642f901de8efc2642fadec7978df2982bfd9ca051414fd5f3b952d694b433eec",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.0909836,
+  "searches": [
+   {
+    "query": "restaurant POS software HIPAA compliance does HIPAA apply to restaurant point of sale vendor",
+    "ok": true
+   },
+   {
+    "query": "\"HIPAA\" restaurant software \"does not apply\" restaurants POS vendor not a covered entity",
+    "ok": true
+   },
+   {
+    "query": "restaurant management software privacy policy \"HIPAA\" \"not subject to\" OR \"not a business associate\" restaurant POS terms health information",
+    "ok": true
+   },
+   {
+    "query": "Is Toast POS HIPAA compliant? restaurant POS HIPAA not required",
+    "ok": true
+   }
+  ],
+  "opened": []
+ },
+ "over_limit": false,
+ "pages": [],
+ "verifier": null,
+ "recheck": null,
+ "answer": "unknown"
+}

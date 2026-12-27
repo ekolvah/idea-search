@@ -1,0 +1,119 @@
+{
+ "country": "us",
+ "code": "611",
+ "question": "vendor_handles_health_data",
+ "at": "2026-12-26T21:25:16+00:00",
+ "version": "7b810da60e38d786390924f86c5c224ff14cfaa087e4ae14f804d00c45a4e14a",
+ "collected": {
+  "answer": "no",
+  "urls": [
+   "https://www.accountablehq.com/post/does-a-student-health-portal-need-a-baa-hipaa-vs-ferpa-explained",
+   "https://www.accountablehq.com/post/hipaa-compliance-for-college-health-centers-what-universities-need-to-know"
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.1866116,
+  "searches": [
+   {
+    "query": "student information system vendor \"HIPAA does not apply\" FERPA student health records software",
+    "ok": true
+   },
+   {
+    "query": "school management software company \"HIPAA compliant\" student information system health records module vendor",
+    "ok": true
+   },
+   {
+    "query": "\"we are not a business associate\" OR \"HIPAA does not apply to\" school software vendor FERPA learning management OR student information system HIPAA FAQ",
+    "ok": true
+   },
+   {
+    "query": "is our SIS vendor a HIPAA business associate? schools FERPA software vendors not subject to HIPAA",
+    "ok": true
+   },
+   {
+    "query": "student information system company \"not a covered entity or business associate\" HIPAA school health records vendor statement FERPA",
+    "ok": true
+   },
+   {
+    "query": "\"student information system vendor is governed by FERPA\" school officials district contract not by a BAA",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://oneguyconsulting.com/blog/hipaa-vs-ferpa-school-health-records",
+    "code": 200
+   },
+   {
+    "url": "https://www.accountablehq.com/post/does-a-student-health-portal-need-a-baa-hipaa-vs-ferpa-explained",
+    "code": 200
+   },
+   {
+    "url": "https://www.hipaakit.co/blog/who-does-hipaa-apply-to",
+    "code": 429
+   },
+   {
+    "url": "https://skyward.com/blogs/ak12/2021/september/record-health-data-using-your-sis",
+    "code": null
+   },
+   {
+    "url": "https://womtmg.com/compliance/ferpa",
+    "code": 200
+   },
+   {
+    "url": "https://www.accountablehq.com/post/hipaa-compliance-for-college-health-centers-what-universities-need-to-know",
+    "code": 200
+   },
+   {
+    "url": "https://www.hipaavault.com/resources/ferpa-vs-hipaa/",
+    "code": 200
+   },
+   {
+    "url": "https://www.mindbowser.com/ferpa-vs-hipaa/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": true,
+ "pages": [
+  {
+   "url": "https://www.accountablehq.com/post/does-a-student-health-portal-need-a-baa-hipaa-vs-ferpa-explained",
+   "page_sha256": "24504e0ab49f9665fc8dcebaf1caefc827832c8d45526fac57b65abcc7f72c7b",
+   "page_chars": 21346,
+   "menu_chars": 68,
+   "answer": "unknown",
+   "quote": "",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0415438,
+   "problem": "страница не отвечает на вопрос"
+  },
+  {
+   "url": "https://www.accountablehq.com/post/hipaa-compliance-for-college-health-centers-what-universities-need-to-know",
+   "page_sha256": "86dfda48dffe8b3bffe73c7fa4b5dd885c42b38f769c847212891519411c616b",
+   "page_chars": 22663,
+   "menu_chars": 68,
+   "answer": "no",
+   "quote": "Vendors handling only FERPA-protected education records can be treated as school officials under FERPA, not business associates under HIPAA.",
+   "models": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.0415478
+  }
+ ],
+ "verifier": "no",
+ "recheck": {
+  "answer": "no",
+  "quote": "Vendors handling only FERPA-protected education records can be treated as school officials under FERPA, not business associates under HIPAA.",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 0.0801362
+ },
+ "answer": "no"
+}

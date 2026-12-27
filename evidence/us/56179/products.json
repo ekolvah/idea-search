@@ -1,0 +1,1226 @@
+{
+ "country": "us",
+ "code": "56179",
+ "question": "products",
+ "at": "2026-12-26T20:43:23+00:00",
+ "version": "59870ed5a8c165c9323f56b72a815e1cf68fda5d0adb204724c337d84674f575",
+ "collected": {
+  "products": [
+   {
+    "name": "Squeegee",
+    "customers": [
+     "https://apps.apple.com/us/app/squeegee-work-planner/id1223407652",
+     "https://www.squeeg.ee/"
+    ],
+    "price": [
+     "https://www.squeeg.ee/pricing"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://softwarefinder.com/field-service/squeegee/reviews",
+     "https://apps.apple.com/us/app/squeegee-work-planner/id1223407652"
+    ]
+   },
+   {
+    "name": "CleanerPlanner",
+    "customers": [
+     "https://www.cleanerplanner.com/pricing",
+     "https://www.cleanerplanner.com/"
+    ],
+    "price": [
+     "https://www.cleanerplanner.com/pricing",
+     "https://www.sourceforge.net/software/product/CleanerPlanner"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Skimmer",
+    "customers": [
+     "https://apps.apple.com/us/app/id1249069756",
+     "https://www.getskimmer.com/pricing"
+    ],
+    "price": [
+     "https://www.getskimmer.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/id1249069756"
+    ]
+   },
+   {
+    "name": "Pool Brain",
+    "customers": [
+     "https://apps.apple.com/us/app/pool-brain/id1477150635",
+     "https://www.poolbrain.com/pricing"
+    ],
+    "price": [
+     "https://www.poolbrain.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": [
+     "https://apps.apple.com/us/app/pool-brain/id1477150635"
+    ]
+   },
+   {
+    "name": "Pool Office Manager",
+    "customers": [
+     "https://www.poolofficemanager.com/pricing"
+    ],
+    "price": [
+     "https://www.poolofficemanager.com/pricing"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "PoolDial",
+    "customers": [
+     "https://pooldial.com/compare/",
+     "https://pooldial.com/about"
+    ],
+    "price": [
+     "https://pooldial.com/compare/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Pool Founder",
+    "customers": [
+     "https://www.poolfounder.com/pool-route-software"
+    ],
+    "price": [
+     "https://www.poolfounder.com/pool-route-software"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "TadPool",
+    "customers": [
+     "https://tadpool.app/"
+    ],
+    "price": [
+     "https://tadpool.app/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "StopTask Pool",
+    "customers": [
+     "https://stoptask.com/pool/"
+    ],
+    "price": [
+     "https://stoptask.com/pool/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Vent & Duct Pro",
+    "customers": [
+     "https://ventductpro.com/"
+    ],
+    "price": [
+     "https://ventductpro.com/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "Sweep Certificates",
+    "customers": [
+     "https://sweepcertificates.co.uk/",
+     "https://sweepcertificates.co.uk/about"
+    ],
+    "price": [
+     "https://sweepcertificates.co.uk/pricing.md"
+    ],
+    "small_team": [
+     "https://sweepcertificates.co.uk/about"
+    ],
+    "complaint": []
+   },
+   {
+    "name": "The Sweeps App",
+    "customers": [
+     "https://www.method.me/resources/best-chimney-sweep-software/"
+    ],
+    "price": [
+     "https://www.method.me/resources/best-chimney-sweep-software/"
+    ],
+    "small_team": [],
+    "complaint": []
+   },
+   {
+    "name": "PowerWashOffice",
+    "customers": [
+     "https://www.sourceforge.net/software/product/PowerWashOffice"
+    ],
+    "price": [
+     "https://www.sourceforge.net/software/product/PowerWashOffice"
+    ],
+    "small_team": [],
+    "complaint": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.6287885999999998,
+  "searches": [
+   {
+    "query": "window cleaning business software pricing per month solo window cleaners",
+    "ok": true
+   },
+   {
+    "query": "pressure washing software pricing per month built for pressure washing businesses",
+    "ok": true
+   },
+   {
+    "query": "pool service software for pool cleaners pricing per month",
+    "ok": true
+   },
+   {
+    "query": "chimney sweep software pricing per month",
+    "ok": true
+   },
+   {
+    "query": "gutter cleaning OR roof cleaning OR soft washing estimating software monthly price",
+    "ok": true
+   },
+   {
+    "query": "air duct cleaning software pricing monthly; dryer vent cleaning business software",
+    "ok": true
+   },
+   {
+    "query": "window cleaning round software \"solo\" developer built by a window cleaner monthly subscription Squeegee CleanerPlanner Aworka George",
+    "ok": true
+   },
+   {
+    "query": "pool route software built by a pool guy solo founder bootstrapped monthly price",
+    "ok": true
+   },
+   {
+    "query": "chimney sweep app built by a chimney sweep $ per month software only for chimney sweeps",
+    "ok": true
+   },
+   {
+    "query": "Sweeps App chimney sweep software $39 per month",
+    "ok": true
+   },
+   {
+    "query": "\"Vent & Duct Pro\" software pricing per month air duct dryer vent cleaners",
+    "ok": true
+   },
+   {
+    "query": "play.google.com window cleaning round app reviews subscription George OR Aworka OR \"Cleaner Planner\" OR Squeegee",
+    "ok": true
+   },
+   {
+    "query": "Sweeps App for chimney sweeps thesweepsapp pricing",
+    "ok": true
+   },
+   {
+    "query": "Skimmer pool software app reviews complaint play.google.com com.getskimmer; Pool Brain reviews complaint",
+    "ok": true
+   },
+   {
+    "query": "\"one-man\" OR \"solo developer\" window cleaning app OR pool service app indiehackers bootstrapped window cleaners subscription",
+    "ok": true
+   },
+   {
+    "query": "George window cleaning round software pricing per month; Aworka window cleaners pricing",
+    "ok": true
+   },
+   {
+    "query": "pressure washing OR soft wash software only, solo founder, $ per month \"built for pressure washers\" -QuoteIQ",
+    "ok": true
+   },
+   {
+    "query": "The Sweeps App chimney sweeps software UK certificates monthly subscription official site",
+    "ok": true
+   },
+   {
+    "query": "Squeegee app reviews complaint window cleaner sourceforge OR softwaresuggest OR forum \"Squeegee\" support problems subscription",
+    "ok": true
+   },
+   {
+    "query": "gutter cleaning OR drain OR pool cleaning app \"I'm a solo founder\" OR \"two-person team\" software for pool cleaners monthly",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.sourceforge.net/software/window-cleaning",
+    "code": 200
+   },
+   {
+    "url": "https://www.squeeg.ee/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.cleanerplanner.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.getskimmer.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.poolofficemanager.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://pooldial.com/compare/",
+    "code": 200
+   },
+   {
+    "url": "https://clearroutepool.com/",
+    "code": 301
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.squeegee",
+    "code": 200
+   },
+   {
+    "url": "https://stoptask.com/pool/",
+    "code": 200
+   },
+   {
+    "url": "https://www.poolfounder.com/try",
+    "code": 200
+   },
+   {
+    "url": "https://www.sourceforge.net/software/product/Window-Cleaner-Pro",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/pool-brain/id1477150635",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/id1249069756",
+    "code": 200
+   },
+   {
+    "url": "https://www.poolbrain.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://thesweepsapp.com/",
+    "code": null
+   },
+   {
+    "url": "https://ventductpro.com/",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/app/id1147146782",
+    "code": 404
+   },
+   {
+    "url": "https://www.squeeg.ee/",
+    "code": 200
+   },
+   {
+    "url": "https://www.cleanerplanner.com/about/",
+    "code": 404
+   },
+   {
+    "url": "https://www.sourceforge.net/software/product/CleanerPlanner",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/gb/app/squeegee/id1208475262",
+    "code": 404
+   },
+   {
+    "url": "https://pooldial.com/about",
+    "code": 200
+   },
+   {
+    "url": "https://www.poolfounder.com/about",
+    "code": 200
+   },
+   {
+    "url": "https://www.poolfounder.com/pool-route-software",
+    "code": 200
+   },
+   {
+    "url": "https://pooldial.com/about",
+    "code": 200
+   },
+   {
+    "url": "https://www.workplanner.co.uk/",
+    "code": 307
+   },
+   {
+    "url": "https://sweepcertificates.co.uk/",
+    "code": 200
+   },
+   {
+    "url": "https://we-sweep.co.uk/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://www.poolops.io/pricing",
+    "code": 404
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.cleanerplanner.app",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/chimney-sweep-certs/id6504809589",
+    "code": 200
+   },
+   {
+    "url": "https://sweepcertificates.co.uk/pricing.md",
+    "code": 200
+   },
+   {
+    "url": "https://sweepcertificates.co.uk/team",
+    "code": 404
+   },
+   {
+    "url": "https://justuseapp.com/en/app/1223407652/squeegee-work-planner/reviews",
+    "code": 403
+   },
+   {
+    "url": "https://softwarefinder.com/field-service/squeegee/reviews",
+    "code": 200
+   },
+   {
+    "url": "https://www.cleanerplanner.com/",
+    "code": 200
+   },
+   {
+    "url": "https://apps.apple.com/us/app/squeegee-work-planner/id1223407652",
+    "code": 200
+   },
+   {
+    "url": "https://poolops.io/",
+    "code": 200
+   },
+   {
+    "url": "https://tadpool.app/",
+    "code": 200
+   },
+   {
+    "url": "https://www.sourceforge.net/software/product/PowerWashOffice",
+    "code": 200
+   },
+   {
+    "url": "https://www.method.me/resources/best-chimney-sweep-software/",
+    "code": 200
+   },
+   {
+    "url": "https://play.google.com/store/apps/details?id=com.getskimmer.skimmer",
+    "code": 404
+   },
+   {
+    "url": "https://sweepcertificates.co.uk/about",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "products": [
+  {
+   "name": "Squeegee",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/squeegee-work-planner/id1223407652",
+       "page_sha256": "5c414d3e0fcfffc9343af3c4463fa0ffdd0351165b7aae066071fcbdedeb0a0d",
+       "page_chars": 18099,
+       "menu_chars": 111,
+       "answer": "no",
+       "quote": "Squeegee helps window cleaners and mobile service businesses manage their customers, jobs, schedules, routes, quotes, invoicing and payments",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0379278
+      }
+     ],
+     "verifier": "no",
+     "recheck": null,
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "CleanerPlanner",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.cleanerplanner.com/pricing",
+       "page_sha256": "938417f52d20efbfe713ac4d9d71df8418ce51efb26852f4f97878eb9c12a12a",
+       "page_chars": 2902,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0183478,
+       "problem": "страница не отвечает на вопрос"
+      },
+      {
+       "url": "https://www.cleanerplanner.com/",
+       "page_sha256": "767e70e922ea06903585e526c556742e17db34240e533bba57cb27a0a0ddf1d2",
+       "page_chars": 2518,
+       "menu_chars": 0,
+       "answer": "no",
+       "quote": "Trusted with managing more than 3 million jobs for over 1,000 window cleaning businesses",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.018457800000000003
+      }
+     ],
+     "verifier": "no",
+     "recheck": null,
+     "answer": "disputed"
+    }
+   }
+  },
+  {
+   "name": "Skimmer",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/id1249069756",
+       "page_sha256": "2b4350353ee2e3313b1868b1575c3abc0bbfd114c4176ccefaa86c2c8b715578",
+       "page_chars": 20564,
+       "menu_chars": 105,
+       "answer": "yes",
+       "quote": "Pool service software for the modern pool pro. Everything you need to run your pool service business, all in one app.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0382618
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pool service software for the modern pool pro. Everything you need to run your pool service business, all in one app.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0723202
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.getskimmer.com/pricing",
+       "page_sha256": "d6b5bb5b4415c2e7aa321e43f7297a8b91f9142ea7e73342bd83a73fe60564f9",
+       "page_chars": 9851,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Getting Started Essential features for businesses servicing between 0 and 49 pools/month $ 1.00 /month per serviced location Starts at $49/month",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0211298
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "After the free trial, standard pricing applies: $98/month base + $2/month per additional location.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0418442
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/id1249069756",
+       "page_sha256": "2b4350353ee2e3313b1868b1575c3abc0bbfd114c4176ccefaa86c2c8b715578",
+       "page_chars": 20564,
+       "menu_chars": 105,
+       "answer": "yes",
+       "quote": "My one big wish is the day we can export all data to Excel. That would be priceless!",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0364538
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "My one big wish is the day we can export all data to Excel. That would be priceless!",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0716682
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Pool Brain",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://apps.apple.com/us/app/pool-brain/id1477150635",
+       "problem": "сайт закрыт",
+       "detail": "код 429"
+      },
+      {
+       "url": "https://www.poolbrain.com/pricing",
+       "page_sha256": "5057286d0fdad7b9ff7cb02cf75368b3d4c894034f9f44f1b03f9199da7543aa",
+       "page_chars": 1698,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0131778,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Pool Office Manager",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.poolofficemanager.com/pricing",
+       "page_sha256": "4b816baae73b5e512b6c0f75099e5ead9c611009064501f82d465b402d3d9b73",
+       "page_chars": 12161,
+       "menu_chars": 282,
+       "answer": "yes",
+       "quote": "Built by pool pros for pool service companies",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.024811800000000002
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Just one plan with everything you need to run your pool service company.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.047240199999999996
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.poolofficemanager.com/pricing",
+       "page_sha256": "4b816baae73b5e512b6c0f75099e5ead9c611009064501f82d465b402d3d9b73",
+       "page_chars": 12161,
+       "menu_chars": 282,
+       "answer": "yes",
+       "quote": "Pool Office Manager costs $125/month for the first user and $25/month for each additional active user, as of October 2026.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0238078
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pool Office Manager costs $125/month for the first user and $25/month for each additional active user, as of October 2026.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0475802
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "PoolDial",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://pooldial.com/compare/",
+       "page_sha256": "3be495a80ffdcb7bb7c0123a819a5e3f52a6ad63b52b75fb93e91133fc864002",
+       "page_chars": 7251,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Pool service software for single polers. Plans start at $40 a month. Made for pool pros",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0186078
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pool service software for single polers. Plans start at $40 a month. Made for pool pros",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.037276199999999995
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://pooldial.com/compare/",
+       "page_sha256": "3be495a80ffdcb7bb7c0123a819a5e3f52a6ad63b52b75fb93e91133fc864002",
+       "page_chars": 7251,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "PoolDial charges $2 per pool per month with a $40 minimum, while Skimmer's comparable plan starts at $2 per pool",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0171518
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "PoolDial charges $2 per pool per month with a $40 minimum",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0338522
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Pool Founder",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.poolfounder.com/pool-route-software",
+       "page_sha256": "c30318d11de4701828b96da85caee8c0b6968a66c19afe566163aaf7f3021932",
+       "page_chars": 10533,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Pool route software builds and runs the weekly routes of a pool service company",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.022307800000000003
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pool route software builds and runs the weekly routes of a pool service company: which tech services each pool on which day",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0436762
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.poolfounder.com/pool-route-software",
+       "page_sha256": "c30318d11de4701828b96da85caee8c0b6968a66c19afe566163aaf7f3021932",
+       "page_chars": 10533,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Pool Founder has one price: $45 a month per tech, with unlimited pools and routes.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0207378
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pool Founder has one price: $45 a month per tech, with unlimited pools and routes.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0414642
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "TadPool",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://tadpool.app/",
+       "page_sha256": "22cc30c9bd00ca0bcedfadb753ea7cc4b6ac05a6cd9d081d87faded69d2fcbdd",
+       "page_chars": 6065,
+       "menu_chars": 128,
+       "answer": "yes",
+       "quote": "Scheduling, payments, service reports, and customer communication for independent pool service pros — built for the field, not the office.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0162658
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Scheduling, payments, service reports, and customer communication for independent pool service pros — built for the field, not the office.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0301922
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://tadpool.app/",
+       "page_sha256": "22cc30c9bd00ca0bcedfadb753ea7cc4b6ac05a6cd9d081d87faded69d2fcbdd",
+       "page_chars": 6065,
+       "menu_chars": 128,
+       "answer": "yes",
+       "quote": "Pro $39.99 /mo Up to 3 technicians Or $399.99 a year, save $79.89",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0150638
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pro $39.99 /mo Up to 3 technicians Or $399.99 a year, save $79.89",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0301242
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "StopTask Pool",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://stoptask.com/pool/",
+       "page_sha256": "ee80f540d912e76855e6c793a376b8341fd22d13498e93bcf0e20512196f63b4",
+       "page_chars": 6911,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "We are onboarding 25 pool service companies directly so we can help import your customer list, set up your chemical targets",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0183058
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "We are onboarding 25 pool service companies directly so we can help import your customer list, set up your chemical targets, and make sure your first route week runs smoothly.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0353482
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://stoptask.com/pool/",
+       "page_sha256": "ee80f540d912e76855e6c793a376b8341fd22d13498e93bcf0e20512196f63b4",
+       "page_chars": 6911,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Solo $99 /month For the owner-operator running their own route. 1 tech Every feature included Unlimited pools & customers",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0164978
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Solo $99 /month For the owner-operator running their own route.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0325922
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Vent & Duct Pro",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://ventductpro.com/",
+       "page_sha256": "e2a0a6f8403f49ce6b355b7e0546d8fe4408c283562eab05023c625222ce38fb",
+       "page_chars": 6735,
+       "menu_chars": 623,
+       "answer": "yes",
+       "quote": "Vent & Duct Pro Software purpose-built for vent pros",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0204458
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "The operating system for duct & vent cleaning.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0361082
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://ventductpro.com/",
+       "page_sha256": "e2a0a6f8403f49ce6b355b7e0546d8fe4408c283562eab05023c625222ce38fb",
+       "page_chars": 6735,
+       "menu_chars": 623,
+       "answer": "yes",
+       "quote": "Solo For the owner-operator $49 /mo 1 tech seat Scheduling & jobs Airflow proof + photos",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0182918
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Solo For the owner-operator $49 /mo 1 tech seat Scheduling & jobs",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0363442
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Sweep Certificates",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://sweepcertificates.co.uk/",
+       "page_sha256": "26b118c4a8aab6ae44daebda8b875d3e5534aa5af9c8982f044fbc7601b518c7",
+       "page_chars": 17516,
+       "menu_chars": 261,
+       "answer": "yes",
+       "quote": "Chimney sweep software for UK & Ireland sweeps and stove installers",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0324078
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Chimney sweep software for UK & Ireland sweeps and stove installers",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.059708199999999996
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://sweepcertificates.co.uk/pricing.md",
+       "page_sha256": "d779323fc7b2e8ae05d2657f730eb2cecf2566125d206fe5690872e7f09d9e53",
+       "page_chars": 2719,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "## Standard - **Price:** £18.50/month (including VAT) - **Users:** 1 user",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0110138
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "**Price:** £18.50/month (including VAT)",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0216602,
+      "problem": "цитата слишком короткая"
+     },
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "The Sweeps App",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.method.me/resources/best-chimney-sweep-software/",
+       "page_sha256": "89cdf85d0b6d6b7dc961c4df76c23d4acdb082c267cd94b4c8585ff2b4db6c30",
+       "page_chars": 15347,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "UK-based The Sweeps App is a chimney sweep software solution, making it great for business owners looking for specialized software.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0289258
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "UK-based The Sweeps App is a chimney sweep software solution, making it great for business owners looking for specialized software.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0543922
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.method.me/resources/best-chimney-sweep-software/",
+       "page_sha256": "89cdf85d0b6d6b7dc961c4df76c23d4acdb082c267cd94b4c8585ff2b4db6c30",
+       "page_chars": 15347,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "The Sweeps App offers a free trial. Once the trial ends, the paid plan costs $39 per month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0271558
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "The Sweeps App offers a free trial. Once the trial ends, the paid plan costs $39 per month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0543082
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "PowerWashOffice",
+   "facts": {
+    "customers": {
+     "pages": [
+      {
+       "url": "https://www.sourceforge.net/software/product/PowerWashOffice",
+       "page_sha256": "5452ebe8a84f6e840af414a70af0a20043a0bddca63100e68d4c953260e5978c",
+       "page_chars": 13819,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "Our software and websites are designed specifically for commercial pressure-washing service businesses.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.027381799999999998
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Our software and websites are designed specifically for commercial pressure-washing service businesses.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0512762
+     },
+     "answer": "yes"
+    },
+    "price": {
+     "pages": [
+      {
+       "url": "https://www.sourceforge.net/software/product/PowerWashOffice",
+       "page_sha256": "5736e09762c2f0e9078ce7ac265297fa9a8bf307fcedfdd6cd7e1d1f3bad9317",
+       "page_chars": 13914,
+       "menu_chars": 38,
+       "answer": "yes",
+       "quote": "How much does PowerWashOffice cost? Pricing for PowerWashOffice starts at $30 per month.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0258818
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pricing for PowerWashOffice starts at $30 per month.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0514722
+     },
+     "answer": "yes"
+    },
+    "small_team": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "complaint": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}

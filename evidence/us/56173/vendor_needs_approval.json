@@ -1,0 +1,55 @@
+{
+ "country": "us",
+ "code": "56173",
+ "question": "vendor_needs_approval",
+ "at": "2026-12-26T21:16:42+00:00",
+ "version": "aa8b062589a4d377c89ac7c91fdd4b24664173af8f98bbdbd576f903141638aa",
+ "collected": {
+  "answer": "unknown",
+  "urls": []
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.130767,
+  "searches": [
+   {
+    "query": "landscaping business software pricing scheduling invoicing for lawn care companies",
+    "ok": true
+   },
+   {
+    "query": "National Association of Landscape Professionals software for landscape companies scheduling invoicing supplier members",
+    "ok": true
+   },
+   {
+    "query": "do you need a license to sell software in the United States no federal license required to sell invoicing scheduling software",
+    "ok": true
+   },
+   {
+    "query": "landscaping software anyone can build and sell to lawn care businesses indie founder no certification required scheduling app",
+    "ok": true
+   },
+   {
+    "query": "sourceforge landscaping software free open for small landscapers scheduling invoicing independent developer",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://blog.landscapeprofessionals.org/nalp-members-in-the-news-siteone-landscape-supply-aspire-software-greenius-landone/",
+    "code": 200
+   },
+   {
+    "url": "https://www.yardbook.com/",
+    "code": 403
+   }
+  ]
+ },
+ "over_limit": false,
+ "pages": [],
+ "verifier": null,
+ "recheck": null,
+ "answer": "unknown"
+}
