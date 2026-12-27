@@ -41,7 +41,7 @@
 
 ## 4. Deliver
 
-- [ ] 4.1 `agent-process archive_change trap-questions`
+- [x] 4.1 `agent-process archive_change trap-questions`
 - [ ] 4.2 `gh pr create --title "feat: trap-questions" --body-file <отчёт>`: ссылка на issue без `Closes`, карта сценариев, что изменится в
   отборе, что перестаёт доказываться, порядок слияния 27 → 30 → этот, кто и когда запускает ловушки
 - [ ] 4.3 `agent-process wait_for_pr <PR>`; замечания — не больше трёх кругов. Слияние включает `auto-merge.yml` после Approve
