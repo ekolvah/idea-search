@@ -15,24 +15,24 @@
 
 ## 2. Этап 4
 
-- [ ] 2.1 `works.validated`, `decide.country`, `run.check`: проверка правил и кода выбранной отрасли (решение 2); проверка:
+- [x] 2.1 `works.validated`, `decide.country`, `run.check`: проверка правил и кода выбранной отрасли (решение 2); проверка:
   `test_work_rules_are_validated`, `test_chosen_is_validated`, `test_chosen_code_must_be_listed`
-- [ ] 2.2 `decide.next_step`, `run.chosen_step`: подсказка о выбранной отрасли (решение 2); проверка: `test_status_names_the_chosen_industry`,
+- [x] 2.2 `decide.next_step`, `run.chosen_step`: подсказка о выбранной отрасли (решение 2); проверка: `test_status_names_the_chosen_industry`,
   `test_unusable_choice_is_visible`
-- [ ] 2.3 `works.py`: задания, форма ответа, вопрос о факте (решения 3, 4); проверка: `test_task_differs_only_by_industry`
-- [ ] 2.4 `run.works`: команда, сборщик, сопоставитель, доказательства, запись, сбои (решение 3); проверка: `test_one_pass_per_run`,
+- [x] 2.3 `works.py`: задания, форма ответа, вопрос о факте (решения 3, 4); проверка: `test_task_differs_only_by_industry`
+- [x] 2.4 `run.works`: команда, сборщик, сопоставитель, доказательства, запись, сбои (решение 3); проверка: `test_one_pass_per_run`,
   `test_collection_needs_a_usable_industry`, `test_failed_pass_is_recorded`, `test_matched_work_is_one_row`, `test_equal_names_need_no_model`,
   `test_proven_fact_is_not_asked_again`, `test_quote_without_a_number_proves_nothing`. Цена прохода — в выводе и в `reasons`; сбой каждого из трёх
   агентов записан с ценой всего прохода
-- [ ] 2.5 Метка прохода и отпечаток шагов (решение 6); проверка: `test_changed_task_expires_its_pass`, `test_recollected_pass_expires_the_next`,
+- [x] 2.5 Метка прохода и отпечаток шагов (решение 6); проверка: `test_changed_task_expires_its_pass`, `test_recollected_pass_expires_the_next`,
   `test_industry_answers_stay`, `test_work_method_edit_is_declared`
-- [ ] 2.6 Полнота и следующий шаг (решение 5); проверка: `test_completeness`, `test_enough_passes_stop`
-- [ ] 2.7 Таблица, происхождение столбцов, `decide.proofs`, сверка (решение 7); проверка: `test_every_named_work_is_in_the_table`,
+- [x] 2.6 Полнота и следующий шаг (решение 5); проверка: `test_completeness`, `test_enough_passes_stop`
+- [x] 2.7 Таблица, происхождение столбцов, `decide.proofs`, сверка (решение 7); проверка: `test_every_named_work_is_in_the_table`,
   `test_empty_work_table_has_a_header`, `test_edited_work_answer_is_reported`, `test_work_column_needs_an_origin`
-- [ ] 2.8 `README.md` (таблица этапов, что в таблице работ, порядок, чего мера полноты не доказывает, файлы программы, подсказка `status`),
+- [x] 2.8 `README.md` (таблица этапов, что в таблице работ, порядок, чего мера полноты не доказывает, файлы программы, подсказка `status`),
   `docs/28-agent-architecture.md` (этап 4 построен, раздел решения, строка о подсказке), `docs/README.md`, `CLAUDE.md`; проверка:
   `git grep -n "хотя .status. это\|пока предлагает открыть" -- README.md docs CLAUDE.md` ничего не находит
-- [ ] 2.9 Закоммитить группу с отметками
+- [x] 2.9 Закоммитить группу с отметками
 
 ## 3. Verify
 

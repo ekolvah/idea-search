@@ -4,6 +4,7 @@
   python run.py load            загрузить официальный список и цифры
   python run.py table           пересчитать таблицу отраслей в results/
   python run.py collect [N]     собрать следующие N клеток и пересчитать таблицу
+  python run.py works           собрать следующий проход: работы внутри выбранной отрасли
   python run.py traps           проверить судей вопросами, где верный ответ всегда «нет»
   python run.py reasons         что стоит за ответами: доказательство, его отсутствие или закрытый сайт
   python run.py control         узнают ли правила отрасли, где одиночки уже зарабатывают
@@ -32,9 +33,11 @@ import yaml
 
 import decide
 import storage
+import works
+from decide import bills, reason, unclear_number
 from loaders import LOADERS, Stop, as_csv
 from pages import (
-    BARRIERS, BROKEN, CUT, INCOMPLETE, MENU, NO_QUOTE, NOT_NAMED, PAGE_BYTES, PROBLEMS, QUOTE_WORDS, ROBOT, ROBOT_PAGE,
+    BROKEN, CUT, INCOMPLETE, MENU, NO_QUOTE, NOT_NAMED, PAGE_BYTES, QUOTE_WORDS, ROBOT, ROBOT_PAGE,
     SHORT_PAGE, SHORT_QUOTE, SILENT, Unreadable, has_quote, is_named, page_text, plain, readable, script_links, squash)
 from storage import git_failed, read_json, sha, write, write_json
 
@@ -89,7 +92,7 @@ def rules(here=False):
         except yaml.YAMLError as error:
             raise Stop(f"{name}: не читается как YAML: {error}") from None
     try:
-        return decide.validated(found, LOADERS)
+        return works.validated(decide.validated(found, LOADERS))
     except ValueError as error:
         raise Stop(str(error)) from None
 
@@ -494,7 +497,11 @@ METHOD_SOURCE = "43edc1e213b9d493cd9dc29365919898372165bf2304512ae244df8d730e496
 
 
 def method_source():
-    return sha("".join(inspect.getsource(step) for step in METHOD_STEPS).encode())
+    return source_of(METHOD_STEPS)
+
+
+def source_of(steps):
+    return sha("".join(inspect.getsource(step) for step in steps).encode())
 
 
 def cells():
@@ -698,29 +705,115 @@ def ask_trap(pair, row, agreed):
             "recheck": judge(text, row, question, ("сверяющий", agreed["recheck_model"]["value"]), spent)}
 
 
+# ---------- работы внутри выбранной отрасли ----------
+
+def collect_works():
+    """По одному проходу на страну: следующий запуск человек оплачивает, увидев, что дал этот."""
+    with storage.only_one(ROOT / LOCK):
+        agreed = begin()
+        passes, rows, bad, written = current_passes(agreed), listed(agreed), [], []
+        with (storage.afterwards(lambda: write_table(agreed) if written else None, "таблица не пересчитана: {}. Дальше: python run.py table"),
+              storage.afterwards(store().send, "{}")):
+            for country, found, empty in standing(agreed):
+                code, why = chosen(country, found, agreed)
+                why = decide.unready(country, found, empty) or why
+                done = passes.get((country, code), [])
+                step = None if why else works.next_pass(agreed["works"], done)
+                if why:
+                    bad.append(f"{country}: {why}")
+                if step is None:
+                    continue
+                key = (country, code, f"works/{step['id']}")
+                name = "/".join(key)
+                try:
+                    cell = collect_pass(rows[country, code], step, agreed, done)
+                except AgentFailed as error:
+                    lose(key, str(error), error.spent)
+                    bad.append(f"{name}: сбой, проход не записан: {error}")
+                    continue
+                keep(name, cell)
+                written.append(name)
+                print(f"{name}: работ названо {len(cell['works'])}, цена ${decide.cost(bills(cell)):.2f}"
+                      + ("; поисков больше предела" if cell["over_limit"] else ""))
+    if bad:
+        raise Stop("; ".join(bad))
+    print(next_steps(agreed))
+
+
+def chosen(country, found, agreed):
+    """(код выбранной отрасли, почему её работы собирать нельзя)."""
+    choice = agreed["countries"][country].get("chosen")
+    if choice is None:
+        return None, f"отрасль не выбрана. Дальше: PR с полем chosen в {decide.COUNTRIES}{country}.yaml"
+    return choice["code"], decide.unusable(country, choice["code"], found, agreed)
+
+
+def collect_pass(row, step, agreed, done):
+    """Сборщик ищет работы, не зная найденных раньше. Одинаковые сводит сопоставитель, факты судят как у отрасли."""
+    task, model, second = agreed["works"], agreed["model"]["value"], agreed["recheck_model"]["value"]
+    collected, trace = agent(works.task_text(industry(row), task, step) + row["search_sites"], "WebSearch,WebFetch",
+                             works.schema(task), model)
+    spent, match, known = [trace], None, works.merged(done)
+    named = works.grouped(collected["works"], known)
+    job = works.match_task(named, known)
+    if job:
+        try:
+            answers, seen = agent(job[0], "", job[1], second)
+        except AgentFailed as error:
+            raise AgentFailed(f"сопоставитель: {error}", spent + error.spent) from None
+        match = {"answers": answers, "models": seen["models"], "cost_usd": seen["cost_usd"]}
+        spent.append(match)
+    proven, found = {r["name"]: works.proven(r) for r in known}, []
+    for work in works.matched(named, known, match and match["answers"]):
+        facts = {f["id"]: prove(decide.YES, work[f["id"]], row, works.about(f, work["known"] or work["name"]),
+                                (("проверяющий", model), ("сверяющий", second)), spent)
+                 for f in task["facts"] if f["id"] not in proven.get(work["known"], [])}  # доказанное второй раз не оплачиваем
+        found.append({"name": work["name"], "names": work["names"], "known": work["known"], "facts": facts})
+    return {"country": row["country"], "code": row["code"], "question": step["id"], "at": now(),
+            "version": pass_version(row, step, agreed, done), "collected": collected, "trace": trace,
+            "over_limit": len(trace["searches"]) > task["searches"], "match": match, "works": found}
+
+
+def pass_version(row, step, agreed, done):
+    """Метка прохода. Работы, известные до него, в ней тоже: от них зависит, что сочтено новым и что не проверяли."""
+    task = agreed["works"]
+    known = sorted([r["name"], sorted(r["names"]), sorted(works.proven(r))] for r in works.merged(done))
+    return label([works.task_text(industry(row), task, step), row["search_sites"], [agent_sees(f) for f in task["facts"]],
+                  works.schema(task), works.MATCH, agreed["model"]["value"], agreed["recheck_model"]["value"], known,
+                  *judging(), WORKS_VERSION])
+
+
+# Код, от которого зависят работы, сверх METHOD_STEPS. Правила те же: WORKS_VERSION поднять, если прежние проходы устарели,
+# WORKS_SOURCE обновить всегда.
+WORKS_STEPS = (works.task_text, works.schema, works.about, works.grouped, works.join, works.match_task, works.matched,
+               works.merged, works.weight, works.proven, collect_pass)
+WORKS_VERSION = 1
+WORKS_SOURCE = "bfdb0073735ac6fa6db910d773a923a90293a475b65f6f4e4f2a049df1a49a9f"  # pragma: allowlist secret
+
+
+def works_source():
+    return source_of(WORKS_STEPS)
+
+
+def current_passes(agreed):
+    """Действующие проходы отраслей по порядку. Проход опирается на прежние: без одного из них следующие не действуют."""
+    out = {}
+    for (country, code), row in listed(agreed).items():
+        done = []
+        for step in agreed["works"]["passes"]:
+            cell = read_json(ROOT / f"evidence/{country}/{code}/works/{step['id']}.json", {})
+            if cell.get("version") != pass_version(row, step, agreed, done):
+                break
+            done.append(cell)
+        if done:
+            out[country, code] = done
+    return out
+
+
 def said(cell, agreed):
     if "products" in cell:
         return f"сервисов названо {len(cell['products'])}, доказано {len(decide.counted(cell['products'], agreed))}"
     return f"{cell['answer']} — {reason(cell)}"
-
-
-def reason(cell):
-    """Почему такой ответ. Преграда важнее остального: на закрытой странице доказательство могло быть."""
-    judged = decide.settled(cell)[1]
-    if judged:
-        return judged
-    if cell.get("products") == [] or decide.claimed(cell) == decide.UNKNOWN:
-        searches, opened = cell["trace"]["searches"], cell["trace"]["opened"]
-        if not searches:
-            return "агент не искал"
-        if not all(s["ok"] for s in searches):
-            return "не нашли, но часть поисков сорвалась"
-        if not opened:
-            return "агент искал, но страниц не открывал"
-        # переадресацию на другой сайт (3xx) агенту не открывают: страницу он не видел
-        read = all(200 <= (o["code"] or 0) < 300 for o in opened)
-        return "искали, не нашли" if read else "не нашли, но часть страниц агенту не открылась"
-    return min((p["problem"] for p in cell["pages"]), key=PROBLEMS.index, default="ответ без ссылок")
 
 
 def reasons():
@@ -742,12 +835,11 @@ def reasons():
         for (answer, why), number in found.most_common():
             print(f"  {number:3} {answer} — {why}")
     lost = failures()
-    judged = [record for c in ours.values() for *_, fact in decide.proofs(c)
-              for record in (*fact["pages"], fact["recheck"] or {})]
-    judged += [t[role] for asked in asked_traps(agreed).values() for t in asked for role in ("verifier", "recheck") if role in t]
-    kept = decide.cost([*(c["trace"] for c in ours.values()), *judged, *(t for r in judged for t in r.get("lost", []))])
+    collected = [*ours.values(), *(c for done in current_passes(agreed).values() for c in done)]
+    judged = [t[role] for asked in asked_traps(agreed).values() for t in asked for role in ("verifier", "recheck") if role in t]
+    kept = decide.cost([*(b for c in collected for b in bills(c)), *judged, *(t for r in judged for t in r.get("lost", []))])
     print(f"цена: ${kept:.2f} и ещё ${decide.cost(t for f in lost for t in f['spent']):.2f} на сбои; "
-          f"поисков больше предела в клетках: {sum(c['over_limit'] for c in ours.values())}; "
+          f"поисков больше предела в клетках: {sum(c['over_limit'] for c in collected)}; "
           f"сбоев за всё время: {len(lost)}")
 
 
@@ -783,26 +875,18 @@ def answers(row, ours, agreed):
     return {**out, **{q["id"]: ours.get((*key, q["id"]), {}).get("answer") for q in agreed["questions"]}}
 
 
-def unclear_number(products, agreed):
-    """Тариф уже засчитанного сервиса и повтор неясного рынка не добавляют."""
-    return len(decide.distinct([p for p in products if is_unclear(p, agreed)], decide.counted(products, agreed)))
-
-
-def is_unclear(product, agreed):
-    """Сервис не засчитан не потому, что не подходит: страница не открылась или на ней не нашлось цены."""
-    facts = [product["facts"][f] for f in decide.required(agreed) if f in product["facts"]]
-    return facts[-1]["answer"] == decide.UNKNOWN and (len(facts) > 1 or reason(facts[-1]) in BARRIERS)
-
-
 def table_files(agreed):
-    """Таблица отраслей, ответы с цитатами и откуда взят каждый столбец."""
-    ours, origins = current_cells(agreed), decide.columns(agreed)
-    made = industries(agreed, ours)
-    unknown = sorted(set(made[0]) - {c["column"] for c in origins})
-    if unknown:
-        raise Stop(f"не записано, откуда взяты столбцы таблицы: {', '.join(unknown)}")
+    """Таблицы отраслей и работ, ответы с цитатами и откуда взят каждый столбец."""
+    ours, origins, work_origins = current_cells(agreed), decide.columns(agreed), works.columns(agreed)
+    made, header, rows = industries(agreed, ours), works.header(agreed["works"]), listed(agreed)
+    work_rows = [r for key, done in current_passes(agreed).items() for r in works.rows(rows[key], done)]
+    for names, known in ((made[0], origins), (header, work_origins)):
+        unknown = sorted({*names} - {c["column"] for c in known})
+        if unknown:
+            raise Stop(f"не записано, откуда взяты столбцы таблицы: {', '.join(unknown)}")
     return {"results/industries.csv": as_csv(made), "results/columns.csv": as_csv(origins),
-            "results/answers.csv": as_csv(proof_rows(agreed, ours), PROOF_COLUMNS)}
+            "results/answers.csv": as_csv(proof_rows(agreed, ours), PROOF_COLUMNS),
+            "results/works.csv": as_csv(work_rows, header), "results/work_columns.csv": as_csv(work_origins)}
 
 
 PROOF_COLUMNS = ["country", "code", "industry", "product", "counted", "fact", "answer", "why", "quote", "url", "at"]
@@ -834,10 +918,13 @@ def standing(agreed):
 
 def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
-    out = []
+    out, passes = [], current_passes(agreed)
     for name, found, empty in standing(agreed):
+        code, why = chosen(name, found, agreed)
+        title = next((r["title"] for r in found["rows"] if r["code"] == code), "")
+        choice = code and f"Выбрана отрасль {code} {title}: {why or works.next_step(agreed['works'], passes.get((name, code), []))}"
         outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
-        out.append(decide.next_step(name, found, empty, outside))
+        out.append(decide.next_step(name, found, empty, outside, choice))
     return "\n".join(out)
 
 
@@ -879,7 +966,7 @@ def check():
             problems.append(f"{label}: {error}")
             return None
 
-    attempt("правила в папке", lambda: rules(here=True))
+    planned = attempt("правила в папке", lambda: rules(here=True))
     attempt("ответы", store().receive)
     waits = proposed()
     if waits:
@@ -897,12 +984,14 @@ def check():
         return problems
     for path in sorted((ROOT / "data").glob("*/universe.csv")):
         problems += check_sources(path.parent.name)
+        if planned:
+            attempt("правила в папке", lambda name=path.parent.name: check_chosen(name, planned))
         if agreed and not problems:
             attempt("список отраслей", lambda name=path.parent.name: check_universe(name, agreed))
     same_math = not differs("decide.py")  # новый расчёт из PR ещё не действует, прежние итоги им не проверить
     problems += check_evidence(same_math)
     # с новым кодом сбора прежние ответы могут считаться устаревшими
-    if agreed and same_math and not differs("run.py"):
+    if agreed and same_math and not any(differs(name) for name in ("run.py", "pages.py", "works.py")):
         files = attempt("таблица", lambda: table_files(agreed))  # на GitHub таблицы нет, но посчитаться по ответам она должна
         if files and any((ROOT / "results").glob("*.csv")):
             attempt("таблица", lambda: compare(files))
@@ -916,6 +1005,14 @@ def check_sources(name):
     local = [(file, ROOT / "data/raw" / name / file) for file in manifest]
     return [f"{name}: исходный файл {file} изменён" for file, path in local
             if path.exists() and not intact(path, manifest[file])]
+
+
+def check_chosen(name, agreed):
+    """Опечатку в коде выбранной отрасли видно в PR, а не после него."""
+    choice = agreed["countries"].get(name, {}).get("chosen")
+    rows = csv.DictReader((ROOT / f"data/{name}/universe.csv").read_text("utf8").splitlines())
+    if choice and choice["code"] not in {row["code"] for row in rows}:
+        raise Stop(f"{decide.COUNTRIES}{name}.yaml, chosen: отрасли {choice['code']} нет в списке страны {name}")
 
 
 def check_universe(name, agreed):
@@ -932,7 +1029,7 @@ def check_evidence(same_math):
     latest = {key: digest for digest, key in (line.split(" ", 1) for line in
               (ledger.read_text("utf8").splitlines() if ledger.exists() else []))}
     problems = [f"ответ {key} удалён" for key in latest if not (folder / f"{key}.json").exists()]
-    for path in sorted((*folder.glob("*/*/*.json"), *folder.glob("*/traps.json"))):
+    for path in sorted((*folder.glob("*/*/*.json"), *folder.glob("*/*/works/*.json"), *folder.glob("*/traps.json"))):
         key, c = path.relative_to(folder).with_suffix("").as_posix(), read_json(path)
         if latest.get(key) != sha(path.read_bytes()):
             problems.append(f"ответ {key} записан не программой")
@@ -982,6 +1079,8 @@ def main(argv):
             return bool(problems)
         elif command == "collect":
             collect(int(args[0]) if args else 1)
+        elif command == "works":
+            collect_works()
         elif command in ("load", "table", "traps", "reasons", "control"):
             globals()[command]()
         else:

@@ -7,6 +7,8 @@ import hashlib
 import re
 import urllib.parse
 
+from pages import BARRIERS, PROBLEMS
+
 YES, NO, UNKNOWN, DISPUTED = "yes", "no", "unknown", "disputed"
 ORDER = (YES, UNKNOWN, NO)
 ABSENT = "не собрано"  # клетку не собирали или ответ устарел; «unknown» — собирали, но не доказали
@@ -124,7 +126,9 @@ def settled(proof):
 
 
 def proofs(cell):
-    """Всё, что в клетке доказывали: каждый факт каждого сервиса или сам ответ — (сервис, факт, доказательство)."""
+    """Всё, что в клетке доказывали: каждый факт сервиса или работы или сам ответ — (сервис или работа, факт, доказательство)."""
+    if "works" in cell:
+        return [(w, name, fact) for w in cell["works"] for name, fact in w["facts"].items()]
     if "products" not in cell:
         return [(None, None, cell)]
     return [(p, name, fact) for p in cell["products"] for name, fact in p["facts"].items()]
@@ -275,25 +279,82 @@ def advice(name, found):
     return f"{name}: {found['problem']}. Дальше: чиним способ, новые отрасли не открываем"
 
 
-def next_step(name, found, empty, outside):
-    """Что собрано по стране и что дальше. found — итог trials, empty — число пустых клеток, outside — отраслей вне списка."""
+def reason(cell):
+    """Почему такой ответ. Преграда важнее остального: на закрытой странице доказательство могло быть."""
+    judged = settled(cell)[1]
+    if judged:
+        return judged
+    if cell.get("products") == [] or claimed(cell) == UNKNOWN:
+        searches, opened = cell["trace"]["searches"], cell["trace"]["opened"]
+        if not searches:
+            return "агент не искал"
+        if not all(s["ok"] for s in searches):
+            return "не нашли, но часть поисков сорвалась"
+        if not opened:
+            return "агент искал, но страниц не открывал"
+        # переадресацию на другой сайт (3xx) агенту не открывают: страницу он не видел
+        read = all(200 <= (o["code"] or 0) < 300 for o in opened)
+        return "искали, не нашли" if read else "не нашли, но часть страниц агенту не открылась"
+    return min((p["problem"] for p in cell["pages"]), key=PROBLEMS.index, default="ответ без ссылок")
+
+
+def bills(cell):
+    """Всё оплаченное в клетке: сборщик, сопоставитель, судьи и их осечки."""
+    judged = [record for *_, fact in proofs(cell) for record in (*fact["pages"], fact["recheck"] or {})]
+    return [cell["trace"], cell.get("match") or {}, *judged, *(t for r in judged for t in r.get("lost", []))]
+
+
+def unclear_number(products, agreed):
+    """Тариф уже засчитанного сервиса и повтор неясного рынка не добавляют."""
+    return len(distinct([p for p in products if is_unclear(p, agreed)], counted(products, agreed)))
+
+
+def is_unclear(product, agreed):
+    """Сервис не засчитан не потому, что не подходит: страница не открылась или на ней не нашлось цены."""
+    facts = [product["facts"][f] for f in required(agreed) if f in product["facts"]]
+    return facts[-1]["answer"] == UNKNOWN and (len(facts) > 1 or reason(facts[-1]) in BARRIERS)
+
+
+def next_step(name, found, empty, outside, chosen=None):
+    """Что собрано по стране и что дальше. found — итог trials, empty — число пустых клеток, outside — отраслей вне списка,
+    chosen — что делать с выбранной отраслью, если человек её выбрал."""
     made, full = found["rows"], found["full"]
     shown = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {found['open']} и контрольных "
              f"{found['control']}, собрано {len(full)}. ")
-    if found["problem"]:
-        return shown + advice(name, found)
-    short = found["asked"] < found["traps"]
-    if short and found["possible"] >= found["traps"]:  # раньше пустых клеток: негодных судей узнаём до оплаты пробы
-        return shown + f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py traps"
-    if empty:
-        return shown + f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py collect"
-    if short:
-        return shown + too_few(name, found, empty)
+    wait = unready(name, found, empty)
+    if wait:
+        return shown + wait
+    if chosen:
+        return shown + f"Проба принята: {measured(found)}. {chosen}"
     if len(full) < len(made):
         return shown + (f"Проба принята: {measured(found)}. Дальше: открыть следующие — PR с новым числом open в "
                         f"{COUNTRIES}{name}.yaml")
     return shown + (f"Собрано всё: {measured(found)}. Отрасли для следующего шага выбирает человек: "
                     "results/industries.csv")
+
+
+def unready(name, found, empty):
+    """Почему к следующему этапу рано и что сделать; None — открытые отрасли собраны и проба принята."""
+    if found["problem"]:
+        return advice(name, found)
+    short = found["asked"] < found["traps"]
+    if short and found["possible"] >= found["traps"]:  # раньше пустых клеток: негодных судей узнаём до оплаты пробы
+        return f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py traps"
+    if empty:
+        return f"Пустых клеток: {empty}, {measured(found)}. Дальше: python run.py collect"
+    return too_few(name, found, empty) if short else None
+
+
+def unusable(name, code, found, agreed):
+    """Почему работы выбранной отрасли собирать нельзя; None — можно."""
+    row = next((r for r in found["rows"] if r["code"] == code), None)
+    if row is None:
+        why = "её нет в списке отраслей"
+    elif row not in found["full"]:
+        why = "она не собрана"
+    else:
+        why = ", ".join(f"фильтр {f['id']} — {row[f['id']]}" for f in agreed["filters"] if row[f["id"]] != YES)
+    return f"{why}. Дальше: PR с другой отраслью в {COUNTRIES}{name}.yaml, chosen" if why else None
 
 
 def too_few(name, found, empty):
@@ -435,6 +496,8 @@ def country(name, agreed, countries):
     for item in agreed["control"]:
         need(f"{name}, control", item, dict.fromkeys(("code", "name", "product", "source"), TEXT))
     unique(f"{name}, control", "code", [item["code"] for item in agreed["control"]])
+    if "chosen" in agreed:
+        need(f"{name}, chosen", agreed["chosen"], {"code": TEXT, "why": TEXT})
 
 
 def need(place, item, fields):
