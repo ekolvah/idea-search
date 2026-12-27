@@ -4,3 +4,4 @@ pr,change,task_id,start,merged_at,hours,agent_hours,lines,plan_rounds,code_round
 24,fix-license-filter,issue-12,2026-12-26T08:20:58Z,2026-12-26T11:17:55Z,2.95,0.29,220,2,1,10.5343,107,1,0,3,
 25,recheck-by-agent,issue-11,2026-12-25T11:37:14Z,2026-12-26T20:05:12Z,32.47,1.40,1559,3,1,60.5195,470,5,3,27,
 30,count-quote-misses-apart,issue-29,2026-12-27T05:41:40Z,2026-12-27T07:30:35Z,1.82,0.76,393,2,2,18.5469,164,2,0,9,
+32,trap-questions,issue-31,2026-12-27T07:50:38Z,2026-12-27T13:33:58Z,5.72,0.63,1641,3,1,11.4827,59,0,0,7,
