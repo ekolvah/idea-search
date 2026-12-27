@@ -36,16 +36,16 @@
 
 ## 3. Verify
 
-- [ ] 3.1 `/simplify` без аргумента, закоммитить правки
-- [ ] 3.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 3.4 `python run.py check`; проверка: код 0
-- [ ] 3.5 На настоящих ответах, только чтение, без агентов: метки семи собранных отраслей прежние, `next_steps` с правилами ветки
+- [x] 3.1 `/simplify` без аргумента, закоммитить правки
+- [x] 3.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 3.4 `python run.py check`; проверка: код 0
+- [x] 3.5 На настоящих ответах, только чтение, без агентов: метки семи собранных отраслей прежние, `next_steps` с правилами ветки
   во временной копии называет 48411 и `python run.py works`
 
 ## 4. Deliver
 
-- [ ] 4.1 `agent-process archive_change work-table`
+- [x] 4.1 `agent-process archive_change work-table`
 - [ ] 4.2 `gh pr create --title "feat: work-table" --body-file <отчёт>`: ссылка на issue 15 без `Closes`, карта сценариев, что изменится в отборе,
   цена сбора, чего мера полноты не доказывает
 - [ ] 4.3 `agent-process wait_for_pr <PR>`; замечания — не больше трёх кругов. Слияние включает `auto-merge.yml` после Approve
