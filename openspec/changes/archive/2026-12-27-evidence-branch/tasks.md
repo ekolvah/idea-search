@@ -34,14 +34,14 @@
 ## 4. Verify
 
 - [x] 4.1 Проход по четырём темам `/simplify` (без субагентов), закоммитить правки
-- [ ] 4.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 4.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 4.4 `python run.py check` с настоящей веткой; проверка: код 0
-- [ ] 4.5 Чистая копия: таблица, посчитанная из ветки `evidence` кодом этой ветки, побайтно равна `origin/main:results`
+- [x] 4.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 4.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 4.4 `python run.py check` с настоящей веткой; проверка: код 0
+- [x] 4.5 Чистая копия: таблица, посчитанная из ветки `evidence` кодом этой ветки, побайтно равна `origin/main:results`
 
 ## 5. Deliver
 
-- [ ] 5.1 `agent-process archive_change evidence-branch`
+- [x] 5.1 `agent-process archive_change evidence-branch`
 - [ ] 5.2 `gh pr create --title "feat: evidence-branch" --body-file <отчёт>`: ссылка на issue без `Closes`, карта сценариев, что отбор не меняется,
   что перестаёт доказываться, «до слияния не собирать»
 - [ ] 5.3 `agent-process wait_for_pr <PR>`; замечания — не больше трёх кругов. Слияние включает `auto-merge.yml` после Approve
