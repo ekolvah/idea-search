@@ -16,10 +16,10 @@
 
 ## 2. Ветка ответов
 
-- [ ] 2.1 `storage.Storage`, `storage.Branch`: `receive`, `send` (решения 1, 2, 2а, 5, 6), `only_one` (решение 4а); `TimeoutExpired` при отправке — `Stop`; проверка: тесты `test_branch_*`
-- [ ] 2.2 `run.afterwards`, `run.store`, `run.begin`, блокировка, `ready`, `collect`, `traps`, `reasons` (решения 3, 4, 4а); проверка: `tests/test_storage.py`
-- [ ] 2.3 `run.check` получает ветку и всегда считает таблицу (решение 8); проверка: `test_check_reads_the_branch`, `test_check_always_calculates`, `test_check_without_the_branch_fails`
-- [ ] 2.4 Закоммитить группу с отметками
+- [x] 2.1 `storage.Storage`, `storage.Branch`: `receive`, `send` (решения 1, 2, 2а, 5, 6), `only_one` (решение 4а); `TimeoutExpired` при отправке — `Stop`; проверка: тесты `test_branch_*`
+- [x] 2.2 `storage.afterwards`, `run.store`, `run.begin`, блокировка, `ready`, `collect`, `traps`, `reasons` (решения 3, 4, 4а); проверка: `tests/test_storage.py`
+- [x] 2.3 `run.check` получает ветку и всегда считает таблицу (решение 8); проверка: `test_check_reads_the_branch`, `test_check_always_calculates`, `test_check_without_the_branch_fails`
+- [x] 2.4 Закоммитить группу с отметками
 
 ## 3. Переезд
 

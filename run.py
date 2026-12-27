@@ -42,6 +42,7 @@ from storage import git_failed, read_json, sha, write, write_json
 
 ROOT = Path(__file__).parent
 PROGRAM = ("run.py", "decide.py", "loaders.py", "storage.py")  # меняются только через main, как и правила
+LOCK = "evidence.lock"  # два сбора в одной папке взяли бы одну клетку
 
 
 # ---------- правила: действует только то, что человек слил в main на GitHub ----------
@@ -107,11 +108,26 @@ def proposed():
 
 
 def ready():
-    """Работа начинается, только если правила и программа здесь те же, что человек слил в main."""
+    """Работа начинается, только если правила и программа здесь те же, что человек слил в main, а ответы — из ветки."""
     refresh()
     names = proposed()
     if names:
         raise Stop(waiting(names))
+    store().receive()
+
+
+def store():
+    return storage.Branch(ROOT)
+
+
+def begin():
+    """Перед сбором: ответы здесь записаны программой, а остаток прошлого запуска уже отправлен. Вернуть правила."""
+    ready()
+    problems = check_evidence(True)
+    if problems:
+        raise Stop("; ".join(problems))
+    store().send("Остаток прошлого запуска")
+    return rules()
 
 
 def waiting(names):
@@ -634,20 +650,12 @@ def unfilled(agreed, ours, judged):
 
 
 def collect(count=1):
-    ready()
-    agreed = rules()
-    ours, written = current_cells(agreed), []
-    try:
-        fill(count, agreed, ours, written)
-    except BaseException:  # и Ctrl+C: таблица не должна отставать от записанных ответов
-        if written:
-            try:
-                write_table(agreed)
-            except Exception as error:  # причина остановки важнее: её и увидит человек
-                print(f"таблица не пересчитана: {error}. Дальше: python run.py table", file=sys.stderr)
-        raise
-    if written:
-        write_table(agreed)
+    with storage.only_one(ROOT / LOCK):
+        agreed = begin()
+        ours, written = current_cells(agreed), []
+        with (storage.afterwards(lambda: write_table(agreed) if written else None, "таблица не пересчитана: {}. Дальше: python run.py table"),
+              storage.afterwards(store().send, "{}")):
+            fill(count, agreed, ours, written)
     judged = trials(agreed, ours)
     left = unfilled(agreed, ours, judged)
     bad = [decide.advice(name, found) for name, found in judged.items() if found["problem"]]
@@ -725,14 +733,15 @@ def new_traps(name, agreed, asked):
 
 def traps():
     """Задать ловушки каждой стране. Код 1 — способ не годен или пар не хватает."""
-    ready()
-    agreed = rules()
-    judged = trials(agreed, current_cells(agreed))
-    for name, asked in asked_traps(agreed).items():
-        if not judged[name]["problem"]:
-            asked = ask_traps(name, agreed, asked)
-        for line in decide.believed(asked):
-            print(name, line)
+    with storage.only_one(ROOT / LOCK):
+        agreed = begin()
+        judged = trials(agreed, current_cells(agreed))
+        with storage.afterwards(store().send, "{}"):
+            for name, asked in asked_traps(agreed).items():
+                if not judged[name]["problem"]:
+                    asked = ask_traps(name, agreed, asked)
+                for line in decide.believed(asked):
+                    print(name, line)
     bad = []
     for name, found, empty in standing(agreed):
         if found["problem"]:
@@ -812,6 +821,7 @@ def reason(cell):
 def reasons():
     """Что стоит за ответами: доказательство, его отсутствие или закрытый сайт. На отбор не влияет."""
     refresh()
+    store().receive()
     agreed = rules()
     ours = current_cells(agreed)
     cards = [c for (*_, q), c in ours.items() if q == "products"]
@@ -965,6 +975,7 @@ def check():
             return None
 
     attempt("правила в папке", lambda: rules(here=True))
+    attempt("ответы", lambda: store().receive())
     waits = proposed()
     if waits:
         print(f"ещё не действует: {', '.join(waits)}")
@@ -986,8 +997,9 @@ def check():
     same_math = not differs("decide.py")  # новый расчёт из PR ещё не действует, прежние итоги им не проверить
     problems += check_evidence(same_math)
     # с новым кодом сбора прежние ответы могут считаться устаревшими
-    if agreed and same_math and not differs("run.py") and any((ROOT / "results").glob("*.csv")):
-        attempt("таблица", lambda: [same(name, text) for name, text in table_files(agreed).items()])
+    if agreed and same_math and not differs("run.py"):
+        written = any((ROOT / "results").glob("*.csv"))  # на GitHub таблицы нет, но посчитаться по ответам она должна
+        attempt("таблица", lambda: compare(files) if (files := table_files(agreed)) and written else None)
     return problems
 
 
@@ -1029,6 +1041,15 @@ def same(name, expected):
         raise Stop(f"{name} не совпадает с расчётом программы")
 
 
+def compare(files):
+    """Таблица на диске — та, что посчитана по нынешним ответам."""
+    try:
+        for name, text in files.items():
+            same(name, text)
+    except Stop as error:
+        raise Stop(f"{error}. Дальше: python run.py table") from None
+
+
 def status():
     try:
         ready()
@@ -1036,14 +1057,9 @@ def status():
     except Stop as error:
         return f"Сбор и расчёт стоят: {error}"
     try:
-        files = table_files(agreed)
+        compare(table_files(agreed))
     except Stop as error:
         return str(error)
-    try:
-        for name, text in files.items():
-            same(name, text)
-    except Stop as error:
-        return f"{error}. Дальше: python run.py table"
     return next_steps(agreed)
 
 
