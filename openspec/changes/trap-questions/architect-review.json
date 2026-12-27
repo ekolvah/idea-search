@@ -1,0 +1,41 @@
+{
+  "verdict": "approve",
+  "round": 3,
+  "reviewer": "architect-reviewer",
+  "reasoning": "Оба замечания второго круга сняты: совет при нехватке ловушек теперь правда открывает отрасли (probe вместе с open) и проверяется тестом, а смена отбора пар и отрасль вне списка получили сценарии и тесты. Новых замечаний нет.",
+  "classes": {
+    "simpler": {
+      "evidence": "С первого круга не изменилось: судить по прежним отказам нельзя (верный ответ неизвестен), одного судьи мало для «One judge believes», обычные клетки попали бы в таблицу, предел 1100 строк требует loaders.py. Добавленное (TRAPS_VERSION, запись негодных пар) закрывает замечания первого круга и лишним не является.",
+      "result": "ok"
+    },
+    "map": {
+      "evidence": "У каждого сценария в tasks.md назван тест. Добавлены «Changed pair selection expires only the traps» → test_changed_judge_expires_traps и «Industry left the list» → test_industry_outside_the_list_is_skipped (задачи 2.2, 2.3, карточка и заданная ловушка). REMOVED называет сценарии, которые изменились. openspec validate trap-questions --strict — valid.",
+      "result": "ok"
+    },
+    "red": {
+      "evidence": "Перенос в loaders.py и run.PROGRAM — задача 1.1, до RED и отдельным коммитом (§I разрешает перемещение). Поля правил добавлены в 1.2, до того как их меняет фикстура; decide.need лишних полей не проверяет, прежний код их прочтёт. Охранные тесты и прежние случаи параметров из check_red исключены. Обращения к ещё не написанным run.traps и decide.trap_pairs должны стоять в теле теста, не в фикстуре: ошибку фикстуры check_red не засчитает.",
+      "result": "ok"
+    },
+    "platform": {
+      "evidence": "Откат (design.md:118-119) совпадает с запуском check_evidence первого круга: файл и строка на месте — нарушений нет. Задача 3.5 зовёт run.next_steps во временной копии и ready() не задевает. 86 сервисов, 450 пар и 88/19/1% пересчитаны в первом круге. openspec validate trap-questions --strict — valid.",
+      "result": "ok"
+    },
+    "replaced": {
+      "evidence": "Таблица «Что перестаёт доказываться» в design.md перечисляет, что снято с остановки по общему числу расхождений. Замена current_cells() на cells() названа, отбор по текущему списку сохранён в решении 1 и проверяется сценарием «Industry left the list»; пересбор карточек метку не меняет — «Recollected cards keep the traps».",
+      "result": "ok"
+    },
+    "catcher": {
+      "evidence": "Прослежено: способ поверил ловушкам → decide.broken → unfilled пропускает страну (run.py:747) → collect завершается с ошибкой, если больше нечего собирать. Сбой судьи → failures.jsonl с question \"traps\" → Counter в unfilled (run.py:751) очередь не меняет. Сеть пропала → три сбоя подряд → остановка. Не хватает ловушек (действующие заданные плюс годные незаданные против traps) → есть пустые клетки: collect; нет: PR, где больше и probe, и open, или меньше traps. Совет согласован с decide.py:182-183, test_not_enough_traps проверяет, что такой PR открывает отрасли. Правка и удаление traps.json → check_evidence.",
+      "result": "ok"
+    },
+    "length": {
+      "evidence": "Слов в требованиях: Trap settings 41, Traps test the judges 90, Method is accepted 98, Status names 64; сценарии от 15 до 57, самый длинный — Not enough traps (57), в нём два разных совета. Новые: Changed pair selection 18, Industry left the list 26. Тестов ещё нет, число утверждаемых ими слов до RED не измерить.",
+      "result": "ok"
+    },
+    "bespoke": {
+      "evidence": "Standard approach есть, источники и отступление объяснены. loaders.py обоснован решением 6, своя проверка ловушками — решениями 1 и 2. Выход из ложной остановки назван: правка отбора и TRAPS_VERSION, ответы не устаревают (design.md:82-84). Забытое повышение TRAPS_VERSION видно: страна продолжает стоять. Риски честного «да» и лёгких ловушек записаны (design.md:104-109), второй скажут человеку.",
+      "result": "ok"
+    }
+  },
+  "scenario_coverage": []
+}
