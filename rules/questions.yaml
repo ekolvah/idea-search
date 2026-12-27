@@ -119,6 +119,68 @@ products:
       "yes": the page has a review or post by a customer of {product} with such a complaint.
       "no": the page states that customers have no such complaints.
 
+# ---------- этап 4: работы внутри выбранной отрасли ----------
+
+# Какая отрасль выбрана, сказано в rules/countries/, поле chosen. Задания одинаковы для любой отрасли. Работа — фраза
+# агента, поэтому на странице её дословно не ищем: связь страницы с работой судят обе модели. {work} — место для неё.
+works:
+  max: 15
+  searches: 20
+  new_allowed:
+    value: 25
+    why: >-
+      Столько процентов подтверждённых работ последнего прохода могут оказаться новыми. Не больше — работ собрано достаточно:
+      прежние проходы уже нашли около трёх четвертей. Нам нужно выбрать работу, а не перечислить все. Проходы делает одна
+      модель, поэтому настоящий охват ниже. Число — предположение.
+  least:
+    value: 5
+    why: Если последний проход подтвердил меньше работ, долю новых по ним не судят и полнота неизвестна. Число — предположение.
+  passes:
+    - id: day
+      why: Работы, которые видны по ходу обычного заказа.
+      ask: >-
+        Follow one ordinary order of a small firm of this industry from the first contact with the customer to the final
+        payment. Which tasks do the owner and the staff repeat for every order, before, during and after the main job? Use
+        job descriptions, guides for new owners, checklists and owners' accounts of a working day.
+    - id: money
+      why: Работы, за которые фирма платит деньги. По ходу заказа их может быть не видно.
+      ask: >-
+        What do small firms of this industry spend money on, apart from equipment, materials and rent? Which tasks do they
+        hand over to outside companies, freelancers, office staff or paid services? Use cost breakdowns, surveys of
+        expenses and price lists of those who do such tasks for this industry.
+    - id: pain
+      why: Работы, на которые жалуются. В описаниях порядка и расходов их часто пропускают.
+      ask: >-
+        Which tasks in small firms of this industry take too long, are put off, are done twice, go wrong, or end in fines,
+        disputes, late payments or lost customers? Use forums, reviews, surveys of owners and pages of regulators.
+  facts:
+    - id: pays
+      quote_has: >-
+        (?ix)
+        (?: [$€£] | \b(?:USD|EUR|GBP) ) \s? (?=[\d.,]*[1-9]) \d
+        | (?=[\d.,]*[1-9]) \d[\d.,]* \s? (?: % | [€£¢] | (?: percent | per\s?cent | USD | EUR | GBP | dollars | euros | pounds | cents )\b )
+      ask: "How much do firms of this industry pay for this work: {work}?"
+      "yes": >-
+        the page states a sum of money, or a share of revenue, that a firm of this industry or of one trade inside it pays
+        to have this work done by an employee, an outside company, a freelancer or a paid service. A published price for doing
+        this work for such firms counts. The work is: {work}. What customers pay to the firm for the main job, a fine, and a
+        price for a wider set of tasks do not count.
+      "no": "the page states that firms of this industry pay nothing for this work: {work}."
+    - id: time
+      quote_has: >-
+        (?ix)
+        (?: \d | \b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half\s(?:an?|the))\b ) [\d.,+]*
+        [\s-]* (?: (?:full|whole|working|business|extra|more|additional) [\s-] )? (?: minute | min | hour | hr | day | week | month )s?\b
+        | \d \s? (?: % | (?: percent | per\s?cent )\b )
+      ask: "How much time do firms of this industry spend on this work: {work}?"
+      "yes": >-
+        the page states how many minutes, hours or days, or what share of working time, a firm of this industry or of one
+        trade inside it, its owner or an employee spends on this work: {work}. Waiting for someone else, a legal deadline and
+        time that a product promises to save do not count.
+      "no": "the page states that this work takes firms of this industry no time: {work}."
+
+# ---------- вопросы об отрасли ----------
+
 # criteria — номера из списка 64 критериев. Какой ответ отсеивает отрасль, сказано в rules/filters.yaml.
 searches_per_cell:
   value: 5

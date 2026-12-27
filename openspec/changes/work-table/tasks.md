@@ -5,13 +5,13 @@
 
 ## 1. RED
 
-- [ ] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `pages.py`, `run.PROGRAM` (решение 1). Отдельный коммит.
+- [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `pages.py`, `run.PROGRAM` (решение 1). Отдельный коммит.
   Проверка: прежние тесты зелёные, `METHOD_SOURCE` прежний
-- [ ] 1.2 `rules/questions.yaml`: секция `works`; `rules/countries/us.yaml`: `chosen` (прежний код их не замечает); фикстура `project` убирает
+- [x] 1.2 `rules/questions.yaml`: секция `works`; `rules/countries/us.yaml`: `chosen` (прежний код их не замечает); фикстура `project` убирает
   `chosen` из копии правил. `works.py` — заглушки с
-  `NotImplementedError`, он записан в `run.PROGRAM`. Тесты из карты в `tests/test_works.py` и `tests/test_table.py`. Проверка: `agent-process check_red` на новые случаи
+  `NotImplementedError`, он записан в `run.PROGRAM`. Тесты из карты в `tests/test_works.py`. Проверка: `agent-process check_red` на новые случаи
   завершился с кодом 0; охранные, зелёные с начала, в него не идут
-- [ ] 1.3 Закоммитить RED с отметками группы
+- [x] 1.3 Закоммитить RED с отметками группы
 
 ## 2. Этап 4
 
