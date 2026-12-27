@@ -27,9 +27,35 @@ def solo_zip(path, totals, hidden=()):
         archive.writestr("nonemp.txt", "\n".join(lines) + "\n")
 
 
+class Memory:
+    """Ветка evidence без git: помнит, какие файлы каждый запуск отправил. closed — не читается, refused — не принимает."""
+
+    def __init__(self, folder):
+        self.folder, self.closed, self.refused = folder, False, False
+        self.sent, self.titles, self.received, self.known = [], [], 0, {}
+
+    def receive(self):
+        if self.closed:
+            raise run.Stop("ветка закрыта")
+        self.received += 1
+
+    def send(self, title="Ответы"):
+        here = {p.relative_to(self.folder).as_posix(): p.read_bytes() for p in self.folder.rglob("*") if p.is_file()}
+        fresh = sorted(name for name, text in here.items() if self.known.get(name) != text)
+        if not fresh:
+            return
+        if self.refused:
+            raise run.Stop("не принято")
+        self.known = here
+        self.sent.append(fresh)
+        self.titles.append(title)
+
+
 @pytest.fixture
 def project(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "ROOT", tmp_path)
+    memory = Memory(tmp_path / "evidence")
+    monkeypatch.setattr(run, "store", lambda: memory, raising=False)
     shutil.copytree(HOME / "rules", tmp_path / "rules")
     # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
     alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")

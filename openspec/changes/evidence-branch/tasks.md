@@ -7,12 +7,12 @@
 
 - [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `storage.py` — `sha`, `read_json`, `write`, `write_json`, `git`
   (папка — параметром), `git_failed`; `run.PROGRAM` дополнен. Отдельный коммит. Проверка: прежние тесты зелёные
-- [ ] 1.2 `tests/conftest.py`: хранилище в памяти для `project`, подмена с `raising=False`: `run.store` ещё нет. В `test_only_main_on_github_counts` — тоже
+- [x] 1.2 `tests/conftest.py`: хранилище в памяти для `project`, подмена с `raising=False`: `run.store` ещё нет. В `test_only_main_on_github_counts` — тоже
   хранилище в памяти. `tests/test_storage.py`: тесты из карты сценариев, ветка — на временном
   репозитории. Тесты, которые иначе зелёные ещё до кода, сначала требуют нового поведения:
   `test_nothing_collected_sends_nothing` — что ветка получена, `test_killed_run_does_not_block` — что при живом процессе второй сбор остановлен.
   `test_branch_refused_push_keeps_answers` — два случая: GitHub недоступен и истекло время отправки. Проверка: `agent-process check_red` завершился с кодом 0
-- [ ] 1.3 Закоммитить RED с отметками группы
+- [x] 1.3 Закоммитить RED с отметками группы
 
 ## 2. Ветка ответов
 
