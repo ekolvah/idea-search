@@ -15,6 +15,7 @@ import pytest
 from conftest import HOME, NAMES, Memory, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, opened, product, rows_of, trace
 
 import decide
+import pages
 import run
 
 
@@ -246,13 +247,16 @@ def test_changed_industry_name_makes_answers_stale(answered):
     ("Question: ", "Q: "), (">= QUOTE_WORDS", "> QUOTE_WORDS"), ("(script|style", "(style"),
     ('get("structured_output")', 'get("structured_output", {})'),
     ("page[:PAGE_CHARS]", "page"), ("urlopen(request, timeout=30)", "urlopen(request, timeout=31)")])
-def test_changed_step_changes_method(tmp_path, old, new):
+def test_changed_step_changes_method(tmp_path, monkeypatch, old, new):
     """Правку способа чтения и сверки видно: без решения о версии в том же PR тесты не пройдут."""
-    shutil.copy(HOME / "run.py", tmp_path / "changed.py")
-    alter(tmp_path / "changed.py", old, new)
-    spec = importlib.util.spec_from_file_location("changed", tmp_path / "changed.py")
-    changed = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(changed)
+    for name in ("pages", "run"):
+        shutil.copy(HOME / f"{name}.py", tmp_path / f"{name}.py")
+        if old in (HOME / f"{name}.py").read_text("utf8"):
+            alter(tmp_path / f"{name}.py", old, new)
+        spec = importlib.util.spec_from_file_location(name, tmp_path / f"{name}.py")
+        changed = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, name, changed)  # копия run возьмёт копию pages
+        spec.loader.exec_module(changed)
     assert changed.method_source() != run.method_source()
 
 
@@ -373,9 +377,8 @@ def test_short_quote_is_not_called_absent(counted, questions_first, monkeypatch)
 
 
 def test_barrier_outweighs_silent_page():
-    pages = [{"problem": run.SILENT}, {"problem": run.CLOSED}]
-    cell = {"collected": {"answer": "yes"}, "pages": pages}
-    assert run.reason(cell) == run.CLOSED
+    cell = {"collected": {"answer": "yes"}, "pages": [{"problem": run.SILENT}, {"problem": pages.CLOSED}]}
+    assert run.reason(cell) == pages.CLOSED
     assert run.reason({**cell, "pages": []}) == "ответ без ссылок"
 
 
@@ -385,25 +388,25 @@ def test_long_page_without_answer_is_marked_as_cut(counted, questions_first, mon
     assert run.reason(only_cell()) == run.CUT
 
 
-@pytest.mark.parametrize("code, why", [(403, run.CLOSED), (429, run.CLOSED), (404, run.MISSING),
-                                       (410, run.MISSING), (500, run.BROKEN)])
+@pytest.mark.parametrize("code, why", [(403, pages.CLOSED), (429, pages.CLOSED), (404, pages.MISSING),
+                                       (410, pages.MISSING), (500, run.BROKEN)])
 def test_site_refusal(monkeypatch, code, why):
     def refuse(request, timeout):
         raise urllib.error.HTTPError(request.full_url, code, "no", email.message.Message(), None)
-    monkeypatch.setattr(run.socket, "getaddrinfo", lambda *a: [(0, 0, 0, "", ("93.184.216.34", 0))])
+    monkeypatch.setattr(pages.socket, "getaddrinfo", lambda *a: [(0, 0, 0, "", ("93.184.216.34", 0))])
     monkeypatch.setattr(run.urllib.request, "urlopen", refuse)
     text, page = run.read_page("https://example.com/a", {})
     assert (page["problem"], page["detail"], text) == (why, f"код {code}", None)
 
 
 @pytest.mark.parametrize("kind, body, why", [
-    ("text/html", b"<html><script>render()</script>Please enable JavaScript</html>", run.EMPTY),
-    ("application/pdf", b"%PDF-1.7", run.NOT_TEXT),
-    ("text/html", b"%PDF-1.7 " + b"x" * 500, run.NOT_TEXT),
-    ("text/html", b"x" * (run.PAGE_BYTES + 1), run.TOO_BIG),
-    ("text/html", b"x" * (run.SHORT_PAGE - 1), run.EMPTY),
-    ("text/html", b"word " * 50 + b"Please complete the CAPTCHA (bot test) below", run.CLOSED),
-    ("text/html", b"word " * 50 + b"Verify you are human by completing the action below", run.CLOSED),
+    ("text/html", b"<html><script>render()</script>Please enable JavaScript</html>", pages.EMPTY),
+    ("application/pdf", b"%PDF-1.7", pages.NOT_TEXT),
+    ("text/html", b"%PDF-1.7 " + b"x" * 500, pages.NOT_TEXT),
+    ("text/html", b"x" * (run.PAGE_BYTES + 1), pages.TOO_BIG),
+    ("text/html", b"x" * (run.SHORT_PAGE - 1), pages.EMPTY),
+    ("text/html", b"word " * 50 + b"Please complete the CAPTCHA (bot test) below", pages.CLOSED),
+    ("text/html", b"word " * 50 + b"Verify you are human by completing the action below", pages.CLOSED),
 ], ids=["empty", "pdf", "pdf-as-html", "too-big", "short", "captcha", "human"])
 def test_page_without_text(kind, body, why):
     with pytest.raises(run.Unreadable) as error:
@@ -415,9 +418,9 @@ def test_huge_page_is_not_silently_cut(monkeypatch):
     class Page(io.BytesIO):
         headers = email.message.Message()
     Page.headers["Content-Type"] = "text/html"
-    monkeypatch.setattr(run.socket, "getaddrinfo", lambda *a: [(0, 0, 0, "", ("93.184.216.34", 0))])
+    monkeypatch.setattr(pages.socket, "getaddrinfo", lambda *a: [(0, 0, 0, "", ("93.184.216.34", 0))])
     monkeypatch.setattr(run.urllib.request, "urlopen", lambda *a, **k: Page(b"word " * (run.PAGE_BYTES // 5 + 1)))
-    with pytest.raises(run.Unreadable, match=run.TOO_BIG):
+    with pytest.raises(run.Unreadable, match=pages.TOO_BIG):
         run.page_text("https://example.com/a")
 
 
@@ -443,7 +446,7 @@ def test_menu_kept_in_scripts_is_read():
 
 
 def test_menu_does_not_fill_an_empty_page():
-    with pytest.raises(run.Unreadable, match=run.EMPTY):
+    with pytest.raises(run.Unreadable, match=pages.EMPTY):
         run.readable("text/html", MENU_SCRIPT * 20)
 
 
@@ -657,7 +660,7 @@ def test_every_fact_is_in_answers(counted, monkeypatch):
     assert any("answers.csv не совпадает" in p for p in run.check())
 
 
-@pytest.mark.parametrize("fact, why, unclear", [("price", None, "1"), ("customers", run.CLOSED, "1"),
+@pytest.mark.parametrize("fact, why, unclear", [("price", None, "1"), ("customers", pages.CLOSED, "1"),
                                                 ("customers", None, "0")])
 def test_unreadable_sites_are_not_an_empty_market(counted, monkeypatch, fact, why, unclear):
     """Пятый сервис назван, но цены не видно или сайт закрыт: в таблице он неясный, а не отсутствующий."""
