@@ -15,15 +15,15 @@
 
 ## 2. Счёт
 
-- [ ] 2.1 `decide.trial`: расхождение — ответ сверяющего не равен утверждению сборщика; равен, но ответ не доказан — число
+- [x] 2.1 `decide.trial`: расхождение — ответ сверяющего не равен утверждению сборщика; равен, но ответ не доказан — число
   `unquoted` (решения 1, 2); проверка: `test_probe_is_accepted_by_misses`
-- [ ] 2.2 `decide.measured` печатает новое число, `decide.next_step` показывает его и при пустых клетках (решение 3); проверка:
+- [x] 2.2 `decide.measured` печатает новое число, `decide.next_step` показывает его и при пустых клетках (решение 3); проверка:
   `test_probe_is_accepted_by_misses`, `test_status_counts_by_country`, `test_collected_open_industries_ask_to_open_more`
-- [ ] 2.3 `rules/questions.yaml`: «почему» у `misses_allowed` — что считается расхождением; проверка: `python run.py check` с
+- [x] 2.3 `rules/questions.yaml`: «почему» у `misses_allowed` — что считается расхождением; проверка: `python run.py check` с
   кодом 0
-- [ ] 2.4 `README.md` (порядок сбора, пункт 2) и `docs/28-agent-architecture.md` (раздел «Решение 2026-12-25»): что считается
+- [x] 2.4 `README.md` (порядок сбора, пункт 2) и `docs/28-agent-architecture.md` (раздел «Решение 2026-12-25»): что считается
   расхождением; проверка: `git grep -n "согласен без цитаты" -- README.md docs rules decide.py` находит все четыре места
-- [ ] 2.5 Закоммитить группу с отметками
+- [x] 2.5 Закоммитить группу с отметками
 
 ## 3. Verify
 
