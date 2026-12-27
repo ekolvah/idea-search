@@ -36,39 +36,18 @@ from pathlib import Path
 import yaml
 
 import decide
+import storage
 from loaders import LOADERS, Stop, as_csv
+from storage import git_failed, read_json, sha, write, write_json
 
 ROOT = Path(__file__).parent
-PROGRAM = ("run.py", "decide.py", "loaders.py")  # меняются только через main, как и правила
-
-
-# ---------- файлы ----------
-
-def sha(data):
-    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
-
-
-def read_json(path, default=None):
-    return json.loads(path.read_text("utf8")) if path.exists() else default
-
-
-def write(path, text):
-    """Через временный файл: прерванная запись не оставит половину ответа."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(path.name + ".part")
-    part.write_bytes(text.encode("utf8"))
-    part.replace(path)
-
-
-def write_json(path, value):
-    write(path, json.dumps(value, ensure_ascii=False, indent=1) + "\n")
+PROGRAM = ("run.py", "decide.py", "loaders.py", "storage.py")  # меняются только через main, как и правила
 
 
 # ---------- правила: действует только то, что человек слил в main на GitHub ----------
 
 def git(*args):
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, timeout=20,
-                          env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    return storage.git(ROOT, *args)
 
 
 def refresh():
@@ -79,10 +58,6 @@ def refresh():
         raise Stop("GitHub не ответил, действующие правила неизвестны") from None
     if done.returncode:
         raise git_failed("не удалось узнать правила в main на GitHub", done)
-
-
-def git_failed(what, done):
-    return Stop(f"{what}: {done.stderr.decode('utf8', 'replace').strip()[:200]}")
 
 
 def in_main(name):

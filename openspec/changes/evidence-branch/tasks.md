@@ -5,7 +5,7 @@
 
 ## 1. RED
 
-- [ ] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `storage.py` — `sha`, `read_json`, `write`, `write_json`, `git`
+- [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `storage.py` — `sha`, `read_json`, `write`, `write_json`, `git`
   (папка — параметром), `git_failed`; `run.PROGRAM` дополнен. Отдельный коммит. Проверка: прежние тесты зелёные
 - [ ] 1.2 `tests/conftest.py`: хранилище в памяти для `project`, подмена с `raising=False`: `run.store` ещё нет. В `test_only_main_on_github_counts` — тоже
   хранилище в памяти. `tests/test_storage.py`: тесты из карты сценариев, ветка — на временном
