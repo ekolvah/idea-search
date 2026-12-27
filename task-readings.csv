@@ -6,3 +6,4 @@ pr,change,task_id,start,merged_at,hours,agent_hours,lines,plan_rounds,code_round
 30,count-quote-misses-apart,issue-29,2026-12-27T05:41:40Z,2026-12-27T07:30:35Z,1.82,0.76,393,2,2,18.5469,164,2,0,9,
 32,trap-questions,issue-31,2026-12-27T07:50:38Z,2026-12-27T13:33:58Z,5.72,0.63,1641,3,1,11.4827,59,0,0,7,
 36,evidence-branch,issue-35,2026-12-27T16:14:44Z,2026-12-27T17:11:46Z,0.95,0.68,14878,3,1,13.2431,103,3,0,6,
+39,work-table,issue-15,2026-12-27T18:08:15Z,2026-12-27T19:29:51Z,1.36,0.82,2032,2,1,20.9666,139,2,0,12,
