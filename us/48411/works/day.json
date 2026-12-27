@@ -1,0 +1,947 @@
+{
+ "country": "us",
+ "code": "48411",
+ "question": "day",
+ "at": "2026-12-27T19:58:56+00:00",
+ "version": "a7c013c75ba08b3c9427e0af48d9edf6095c7b76d87db5062b0a905d82e42d04",
+ "collected": {
+  "works": [
+   {
+    "name": "Поиск заказов и согласование ставок с клиентами",
+    "pays": [
+     "https://truckdispatchexperts.com/resources/truck-dispatch-rates/",
+     "https://truckdispatchexperts.com/resources/is-truck-dispatch-worth-it/"
+    ],
+    "time": [
+     "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like",
+     "https://dexterdispatchservices.com/stop-finding-your-own-loads-dispatch-service/"
+    ]
+   },
+   {
+    "name": "Расчёт цены перевозки по запросу клиента",
+    "pays": [],
+    "time": []
+   },
+   {
+    "name": "Проверка платёжеспособности нового клиента или брокера",
+    "pays": [
+     "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost"
+    ],
+    "time": []
+   },
+   {
+    "name": "Проверка и оформление подтверждения заказа (rate confirmation)",
+    "pays": [
+     "https://truckdispatchexperts.com/resources/truck-dispatch-rates/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Планирование маршрутов и назначение водителей на заказы",
+    "pays": [],
+    "time": []
+   },
+   {
+    "name": "Осмотр грузовика до и после рейса",
+    "pays": [],
+    "time": [
+     "https://www.freightwaves.com/news/the-dvir-could-be-the-maintenance-program-key-youre-missing",
+     "https://insurancejournal.com/partner-perspective/iat/2023/05/02/717870.htm"
+    ]
+   },
+   {
+    "name": "Отслеживание рейса и сообщение клиенту о статусе груза",
+    "pays": [],
+    "time": [
+     "https://www.truckbase.com/blog/eliminate-check-calls"
+    ]
+   },
+   {
+    "name": "Сбор подписанных накладных и подтверждений доставки",
+    "pays": [],
+    "time": [
+     "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like"
+    ]
+   },
+   {
+    "name": "Составление и отправка счёта клиенту после доставки",
+    "pays": [],
+    "time": [
+     "https://www.truxello.com/blog/trucking-invoice-guide.html"
+    ]
+   },
+   {
+    "name": "Контроль оплаты и взыскание просроченных счетов",
+    "pays": [
+     "https://www.truxello.com/blog/trucking-invoice-guide.html",
+     "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost"
+    ],
+    "time": []
+   },
+   {
+    "name": "Расчёт выплат водителям за выполненные рейсы",
+    "pays": [],
+    "time": [
+     "https://www.dashdoc.com/en-US/blog/driver-settlement-software-trucking"
+    ]
+   },
+   {
+    "name": "Учёт доходов и расходов по рейсам (бухгалтерия)",
+    "pays": [],
+    "time": [
+     "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like"
+    ]
+   },
+   {
+    "name": "Проверка журналов рабочего времени водителей",
+    "pays": [],
+    "time": [
+     "https://www.popprobe.com/checklist-library/fleet-management/driver-compliance/b26a-fle-hours-of-service-log-review-checklist"
+    ]
+   },
+   {
+    "name": "Подготовка и подача квартального топливного отчёта IFTA",
+    "pays": [
+     "https://fleetrabbit.com/blogs/post/streamline-ifta-small-fleets"
+    ],
+    "time": [
+     "https://fleetrabbit.com/blogs/post/streamline-ifta-small-fleets"
+    ]
+   },
+   {
+    "name": "Ведение досье водителей и документов по требованиям DOT",
+    "pays": [
+     "https://sourceforge.net/software/product/Trucking-Comply/"
+    ],
+    "time": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.7004163999999999,
+  "searches": [
+   {
+    "query": "local trucking company owner typical day tasks per load: quote, dispatch, bill of lading, proof of delivery, invoicing",
+    "ok": true
+   },
+   {
+    "query": "trucking dispatch service pricing percentage of load local box truck dump 2026",
+    "ok": true
+   },
+   {
+    "query": "freight factoring rates percentage small trucking company invoice fee",
+    "ok": true
+   },
+   {
+    "query": "trucking company back office hours per week spent on invoicing paperwork proof of delivery small fleet owner minutes per load",
+    "ok": true
+   },
+   {
+    "query": "trucking back office service pricing per truck per month IFTA driver logs billing outsourcing",
+    "ok": true
+   },
+   {
+    "query": "\"minutes per load\" trucking invoicing rate confirmation check calls POD how long it takes small carrier",
+    "ok": true
+   },
+   {
+    "query": "IFTA filing service price per quarter per truck; DOT compliance driver qualification file management monthly price per driver",
+    "ok": true
+   },
+   {
+    "query": "dump truck company owner daily routine collecting signed tickets, billing hours spent, scheduling dispatch hours per day",
+    "ok": true
+   },
+   {
+    "query": "trucking bookkeeping service monthly price small fleet; trucking billing service percentage of invoice collections",
+    "ok": true
+   },
+   {
+    "query": "trucking billing service fee percentage of invoice for carriers \"billing service\" per invoice price owner operator paperwork",
+    "ok": true
+   },
+   {
+    "query": "small trucking owner \"hours a day\" OR \"hours a week\" finding loads calling brokers, chasing payments, paperwork",
+    "ok": true
+   },
+   {
+    "query": "pre-trip inspection takes minutes local delivery driver; post-trip DVIR time trucking company",
+    "ok": true
+   },
+   {
+    "query": "DOT compliance service price per driver per month trucking; ELD log auditing service price per driver per month",
+    "ok": true
+   },
+   {
+    "query": "IFTA quarterly return takes hours to prepare manually small fleet \"hours per quarter\"",
+    "ok": true
+   },
+   {
+    "query": "trucking collections chasing unpaid invoices hours per week carriers; driver settlements payroll takes hours every week trucking",
+    "ok": true
+   },
+   {
+    "query": "trucking dispatcher check calls minutes per day; time to quote a freight load minutes carrier; hours of service log review minutes per driver",
+    "ok": true
+   },
+   {
+    "query": "bench bookkeeping trucking OR remotebooksonline trucking bookkeeping $ per month; IFTA filing service \"per quarter\" price \"per truck\"",
+    "ok": true
+   },
+   {
+    "query": "how long to find a load on load board per day owner operator hours spent; driver settlement calculation time each week trucking software customer \"hours\" settlements",
+    "ok": true
+   },
+   {
+    "query": "trucking driver settlements \"hours\" every week before software now takes minutes small carrier customer story payroll settlements",
+    "ok": true
+   },
+   {
+    "query": "dump truck OR local hauling tickets matching invoicing \"hours a week\" customer story trucking software paper tickets proof of delivery collecting time",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.freightwaves.com/news/what-a-real-back-office-looks-like-for-a-two-truck-operation",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/how-to-train-your-admin-to-handle-rate-cons-pods-and-invoicing",
+    "code": 200
+   },
+   {
+    "url": "https://otrucking.com/how-much-does-truck-dispatch-service-cost-2026-pricing-guide",
+    "code": 403
+   },
+   {
+    "url": "https://sagnikbhattacharya.com/blog/small-trucking-company-ai-uses",
+    "code": 200
+   },
+   {
+    "url": "https://www.truxello.com/blog/trucking-invoice-guide.html",
+    "code": 200
+   },
+   {
+    "url": "https://truckdispatchexperts.com/resources/truck-dispatch-rates/",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+    "code": 200
+   },
+   {
+    "url": "https://simplexgroup.net/ifta-filing-service/",
+    "code": 200
+   },
+   {
+    "url": "https://www.remotebooksonline.com/blog/?p=10628",
+    "code": 403
+   },
+   {
+    "url": "https://otrucking.com/services/compliance/",
+    "code": 403
+   },
+   {
+    "url": "https://www.freightwaves.com/news/the-dvir-could-be-the-maintenance-program-key-youre-missing",
+    "code": 200
+   },
+   {
+    "url": "https://truckdispatchexperts.com/resources/truck-dispatch-rates/",
+    "code": 200
+   },
+   {
+    "url": "https://truckdispatchexperts.com/resources/is-truck-dispatch-worth-it/",
+    "code": 200
+   },
+   {
+    "url": "https://www.truckbase.com/blog/eliminate-check-calls",
+    "code": 200
+   },
+   {
+    "url": "https://fleetrabbit.com/blogs/post/streamline-ifta-small-fleets",
+    "code": 200
+   },
+   {
+    "url": "https://fleetregulators.com/blog/driver-log-auditing-checklist-small-fleets",
+    "code": 200
+   },
+   {
+    "url": "https://trucking-receivables.com/late-invoices-trucking-cash-flow",
+    "code": 200
+   },
+   {
+    "url": "https://trucking-receivables.com/",
+    "code": 200
+   },
+   {
+    "url": "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like",
+    "code": 200
+   },
+   {
+    "url": "https://dexterdispatchservices.com/stop-finding-your-own-loads-dispatch-service/",
+    "code": 200
+   },
+   {
+    "url": "https://cartage.ai/carrier-quote-request-response-deadline",
+    "code": 200
+   },
+   {
+    "url": "https://power.support.dat.com/authority-3911077b/filing-ifta-taxes-b5afcc54",
+    "code": 404
+   },
+   {
+    "url": "https://www.popprobe.com/checklist-library/fleet-management/driver-compliance/b26a-fle-hours-of-service-log-review-checklist",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Trucking-Comply/",
+    "code": 200
+   },
+   {
+    "url": "https://www.dashdoc.com/en-US/blog/driver-settlement-software-trucking",
+    "code": 200
+   },
+   {
+    "url": "https://bench.co/industries/truck-drivers",
+    "code": 404
+   },
+   {
+    "url": "https://gusto.com/product/solutions/industry/trucking.md",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/best-trucking-bookkeeping-services",
+    "code": 200
+   },
+   {
+    "url": "https://fitsmallbusiness.com/rigbooks-review",
+    "code": 403
+   },
+   {
+    "url": "https://insurancejournal.com/partner-perspective/iat/2023/05/02/717870.htm",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "match": null,
+ "works": [
+  {
+   "name": "Поиск заказов и согласование ставок с клиентами",
+   "names": [
+    "Поиск заказов и согласование ставок с клиентами"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://truckdispatchexperts.com/resources/truck-dispatch-rates/",
+       "page_sha256": "90f72c08ab77be84e38bd898d3b745a880340167ecd6dfae89afea41278a98cc",
+       "page_chars": 13405,
+       "menu_chars": 2798,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.051502,
+       "problem": "страница не отвечает на вопрос"
+      },
+      {
+       "url": "https://truckdispatchexperts.com/resources/is-truck-dispatch-worth-it/",
+       "page_sha256": "70f14948d8a28a09bc61aad405fd947f0a02c3ab242a3cd028f94f050425b16a",
+       "page_chars": 26782,
+       "menu_chars": 5452,
+       "answer": "yes",
+       "quote": "Dispatch services commonly advertise 5-10% of gross; ours is 6 % per load or $ 250 per week flat for a semi, 8 % or $ 350 per week for box truck and hotshot.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0613398
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Dispatch services commonly advertise 5-10% of gross; ours is 6 % per load or $ 250 per week flat for a semi, 8 % or $ 350 per week for box truck and hotshot.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.134028
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like",
+       "page_sha256": "3a4c6f2a82f02dd864fc405d849723f47537863950a8127a20aa5c79ddc992e2",
+       "page_chars": 11632,
+       "menu_chars": 178,
+       "answer": "yes",
+       "quote": "Load board searching and rate negotiation typically eat more time than most new carriers expect, often 30-45 minutes combined per load booked.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0243458
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Load board searching and rate negotiation typically eat more time than most new carriers expect, often 30-45 minutes combined per load booked.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0455642
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Расчёт цены перевозки по запросу клиента",
+   "names": [
+    "Расчёт цены перевозки по запросу клиента"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Проверка платёжеспособности нового клиента или брокера",
+   "names": [
+    "Проверка платёжеспособности нового клиента или брокера"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+       "page_sha256": "a1861c39e10e5d2bb1a95f3e589cb9486822b68fbd96c739855b2abc5525e473",
+       "page_chars": 11772,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Some factors charge for onboarding or evaluating new brokers. Credit checks typically cost $10 to $50 per customer, while setup fees range from $100 to $500.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0233598
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Some factors charge for onboarding or evaluating new brokers. Credit checks typically cost $10 to $50 per customer",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0463602
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Проверка и оформление подтверждения заказа (rate confirmation)",
+   "names": [
+    "Проверка и оформление подтверждения заказа (rate confirmation)"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://truckdispatchexperts.com/resources/truck-dispatch-rates/",
+       "page_sha256": "90f72c08ab77be84e38bd898d3b745a880340167ecd6dfae89afea41278a98cc",
+       "page_chars": 13405,
+       "menu_chars": 2798,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0363138,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Планирование маршрутов и назначение водителей на заказы",
+   "names": [
+    "Планирование маршрутов и назначение водителей на заказы"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Осмотр грузовика до и после рейса",
+   "names": [
+    "Осмотр грузовика до и после рейса"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.freightwaves.com/news/the-dvir-could-be-the-maintenance-program-key-youre-missing",
+       "page_sha256": "097f47eaa6b5d4f28f541285e2b8597d1d11c0be479900f9c3f5806e7b1bd65b",
+       "page_chars": 9706,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "A proper pre-trip inspection on a tractor-trailer combination takes 15 to 20 minutes for a driver who knows what to look at.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0218118
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "A proper pre-trip inspection on a tractor-trailer combination takes 15 to 20 minutes for a driver who knows what to look at.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0396562
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Отслеживание рейса и сообщение клиенту о статусе груза",
+   "names": [
+    "Отслеживание рейса и сообщение клиенту о статусе груза"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.truckbase.com/blog/eliminate-check-calls",
+       "page_sha256": "f89afe79227df3da3ed2099e04c2b3c218f72a1beb037844c28b36c4cc7f349b",
+       "page_chars": 13007,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Dispatchers can get frequent calls & emails from customers, which they relay on to drivers via text or phone call. This can add up to >30% of the dispatchers’ time",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0274538
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Dispatchers can get frequent calls & emails from customers, which they relay on to drivers via text or phone call. This can add up to >30% of the dispatchers’ time",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0519162
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Сбор подписанных накладных и подтверждений доставки",
+   "names": [
+    "Сбор подписанных накладных и подтверждений доставки"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like",
+       "page_sha256": "3a4c6f2a82f02dd864fc405d849723f47537863950a8127a20aa5c79ddc992e2",
+       "page_chars": 11632,
+       "menu_chars": 178,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0252098,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Составление и отправка счёта клиенту после доставки",
+   "names": [
+    "Составление и отправка счёта клиенту после доставки"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.truxello.com/blog/trucking-invoice-guide.html",
+       "page_sha256": "7208cd359db2eb630859d8bb92908327532a0a9f44b5004fc6a6dd9596ee7941",
+       "page_chars": 20286,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Manual invoicing for a single load takes 15–25 minutes when you include finding the rate con, typing up the invoice, scanning the BOL, assembling the package, and emailing it.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0372218
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Manual invoicing for a single load takes 15–25 minutes when you include finding the rate con, typing up the invoice, scanning the BOL, assembling the package, and emailing it.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.07329619999999999
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Контроль оплаты и взыскание просроченных счетов",
+   "names": [
+    "Контроль оплаты и взыскание просроченных счетов"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.truxello.com/blog/trucking-invoice-guide.html",
+       "page_sha256": "7208cd359db2eb630859d8bb92908327532a0a9f44b5004fc6a6dd9596ee7941",
+       "page_chars": 20286,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0358238,
+       "problem": "страница не отвечает на вопрос"
+      },
+      {
+       "url": "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+       "page_sha256": "a1861c39e10e5d2bb1a95f3e589cb9486822b68fbd96c739855b2abc5525e473",
+       "page_chars": 11772,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0236978,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Расчёт выплат водителям за выполненные рейсы",
+   "names": [
+    "Расчёт выплат водителям за выполненные рейсы"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.dashdoc.com/en-US/blog/driver-settlement-software-trucking",
+       "page_sha256": "26c15614f82d4bb960212ff2f7830ffde1da7ff1a04260c901359c5601603348",
+       "page_chars": 17144,
+       "menu_chars": 4647,
+       "answer": "yes",
+       "quote": "For a fleet of even 20-30 trucks, that's easily a full day or more of administrative work that has to happen on a fixed schedule no matter what else is going on.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0404558,
+       "problem": "в цитате нет суммы и периода"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Учёт доходов и расходов по рейсам (бухгалтерия)",
+   "names": [
+    "Учёт доходов и расходов по рейсам (бухгалтерия)"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.loadworkhub.com/post/what-a-day-in-the-life-of-a-cargo-van-owner-operator-looks-like",
+       "page_sha256": "3a4c6f2a82f02dd864fc405d849723f47537863950a8127a20aa5c79ddc992e2",
+       "page_chars": 11632,
+       "menu_chars": 178,
+       "answer": "yes",
+       "quote": "A typical day runs from a 5:45 AM load board check through a delivery in the early afternoon and 15-20 minutes of bookkeeping in the evening.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0249938
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Fifteen to twenty minutes daily covering miles, fuel, and rate earned is enough to keep numbers accurate.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0456842,
+      "problem": "в цитате нет суммы и периода"
+     },
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Проверка журналов рабочего времени водителей",
+   "names": [
+    "Проверка журналов рабочего времени водителей"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.popprobe.com/checklist-library/fleet-management/driver-compliance/b26a-fle-hours-of-service-log-review-checklist",
+       "page_sha256": "39dee42b2e0ab773d407cf273fcb3c0644d6df0ed7979b9aecd1639dd75e7679",
+       "page_chars": 9516,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "The checklist includes 38 fields across 7 sections and typically takes 20-30 minutes to complete.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0229118
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Industry: Transportation Frequency: Daily Estimated Time: 20-30 minutes Role: DOT Compliance Officer",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0461562
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Подготовка и подача квартального топливного отчёта IFTA",
+   "names": [
+    "Подготовка и подача квартального топливного отчёта IFTA"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://fleetrabbit.com/blogs/post/streamline-ifta-small-fleets",
+       "page_sha256": "456a1f6cb6bd17f47682b0e8718bde7c2b85bd9dadbed017fd09fa1a587510c7",
+       "page_chars": 17281,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Outsourcing costs $200-400 per truck quarterly plus setup fees, while automation software costs $50-100 per truck monthly with complete control and real-time access.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.034247799999999995
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Outsourcing costs $200-400 per truck quarterly plus setup fees, while automation software costs $50-100 per truck monthly with complete control and real-time access.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0640642
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://fleetrabbit.com/blogs/post/streamline-ifta-small-fleets",
+       "page_sha256": "456a1f6cb6bd17f47682b0e8718bde7c2b85bd9dadbed017fd09fa1a587510c7",
+       "page_chars": 17281,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Manual IFTA quarterly reporting consumes 15-25 hours per quarter for small fleets and creates numerous error opportunities.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0318118
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Manual IFTA quarterly reporting consumes 15-25 hours per quarter for small fleets and creates numerous error opportunities.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0671722
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Ведение досье водителей и документов по требованиям DOT",
+   "names": [
+    "Ведение досье водителей и документов по требованиям DOT"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Trucking-Comply/",
+       "page_sha256": "8acfebc461f29126c60f331ec93fc3380e0efb9fb186b42510fe1db19615061b",
+       "page_chars": 14938,
+       "menu_chars": 38,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.029415800000000002,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}
