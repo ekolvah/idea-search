@@ -27,16 +27,16 @@
 
 ## 3. Verify
 
-- [ ] 3.1 `/simplify` без аргумента, закоммитить правки
-- [ ] 3.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 3.4 `python run.py check`; проверка: код 0
-- [ ] 3.5 `decide.trials` на ответах пробы (`evidence/` из PR 27, только чтение, вне рабочей копии); проверка: 3 расхождения из
+- [x] 3.1 `/simplify` без аргумента, закоммитить правки
+- [x] 3.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 3.4 `python run.py check`; проверка: код 0
+- [x] 3.5 `decide.trials` на ответах пробы (`evidence/` из PR 27, только чтение, вне рабочей копии); проверка: 3 расхождения из
   205, предел 5, согласен без цитаты 3, причины остановки нет
 
 ## 4. Deliver
 
-- [ ] 4.1 `agent-process archive_change count-quote-misses-apart`
+- [x] 4.1 `agent-process archive_change count-quote-misses-apart`
 - [ ] 4.2 `gh pr create --title "fix: count-quote-misses-apart" --body-file <отчёт>`: ссылка на issue без `Closes`, карта
   сценариев, что изменится в отборе, что перестаёт доказываться (до и после приёмки пробы; цитаты нет на странице — тоже без предела), совет не открывать новые отрасли до ловушек
 - [ ] 4.3 `gh pr merge <PR> --auto --squash`, затем `agent-process wait_for_pr <PR>`; замечания — не больше трёх кругов
