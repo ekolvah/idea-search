@@ -65,6 +65,7 @@
 | Chosen industry is incomplete | `test_chosen_is_validated` |
 | Chosen code is not in the list | `test_chosen_code_must_be_listed` |
 | One pass per run | `test_one_pass_per_run` |
+| Another country has no choice | `test_country_without_a_choice_is_skipped` |
 | Industry cannot be worked on | `test_collection_needs_a_usable_industry` |
 | Enough passes are made | `test_enough_passes_stop` |
 | Pass fails | `test_failed_pass_is_recorded` |

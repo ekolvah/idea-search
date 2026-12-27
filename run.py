@@ -711,11 +711,15 @@ def collect_works():
     """По одному проходу на страну: следующий запуск человек оплачивает, увидев, что дал этот."""
     with storage.only_one(ROOT / LOCK):
         agreed = begin()
+        if not any("chosen" in rule for rule in agreed["countries"].values()):
+            raise Stop(f"отрасль не выбрана. Дальше: PR с полем chosen в файле страны, {decide.COUNTRIES}")
         passes, rows, bad, written = current_passes(agreed), listed(agreed), [], []
         with (storage.afterwards(lambda: write_table(agreed) if written else None, "таблица не пересчитана: {}. Дальше: python run.py table"),
               storage.afterwards(store().send, "{}")):
             for country, found, empty in standing(agreed):
                 code, why = chosen(country, found, agreed)
+                if code is None:
+                    continue
                 why = decide.unready(country, found, empty) or why
                 done = passes.get((country, code), [])
                 step = None if why else works.next_pass(agreed["works"], done)
@@ -741,11 +745,9 @@ def collect_works():
 
 
 def chosen(country, found, agreed):
-    """(код выбранной отрасли, почему её работы собирать нельзя)."""
-    choice = agreed["countries"][country].get("chosen")
-    if choice is None:
-        return None, f"отрасль не выбрана. Дальше: PR с полем chosen в {decide.COUNTRIES}{country}.yaml"
-    return choice["code"], decide.unusable(country, choice["code"], found, agreed)
+    """(код выбранной отрасли, почему её работы собирать нельзя). Не выбрана — (None, None)."""
+    code = agreed["countries"][country].get("chosen", {}).get("code")
+    return code, code and decide.unusable(country, code, found, agreed)
 
 
 def collect_pass(row, step, agreed, done):

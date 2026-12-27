@@ -4,6 +4,7 @@ import re
 import pytest
 import yaml
 from conftest import choose, empty_cells, finished, merge, open_only, others, rows_of, trace
+from test_table import second_country
 
 import run
 import works
@@ -194,6 +195,19 @@ def test_one_pass_per_run(chosen, monkeypatch, capsys):
     assert "us/56172/works/day.json" in run.store().sent[-1]
     assert run.check() == []
     assert round(price(capsys) - before, 2) == 1.5
+
+
+def test_country_without_a_choice_is_skipped(chosen, monkeypatch):
+    """Во второй стране отрасль ещё не выбрана: первой это не мешает."""
+    second_country(chosen, monkeypatch)
+    path = chosen / "rules/countries/ca.yaml"
+    rule = yaml.safe_load(path.read_text("utf8"))
+    del rule["chosen"]
+    path.write_text(yaml.safe_dump(rule, allow_unicode=True), "utf8", newline="\n")
+    merge(chosen)
+    assert run.main(["load"]) == 0
+    collected(monkeypatch, proven("Sending invoices"))
+    assert current() == ["day"]
 
 
 def test_too_many_searches_are_visible(chosen, monkeypatch, capsys):
