@@ -1,0 +1,951 @@
+{
+ "country": "us",
+ "code": "48411",
+ "question": "money",
+ "at": "2026-12-28T15:14:54+00:00",
+ "version": "0c8ad70f170382f56135bf24c51e88a1e5dbddaf125fe78e6b4ab2db6904408d",
+ "collected": {
+  "works": [
+   {
+    "name": "Find loads, negotiate rates and dispatch trucks",
+    "pays": [
+     "https://truckdispatchexperts.com/pricing/"
+    ],
+    "time": [
+     "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719"
+    ]
+   },
+   {
+    "name": "Keep the trucking company's bookkeeping records",
+    "pays": [
+     "https://loadwrap.com/services/company/owner-operator-books-llc-2"
+    ],
+    "time": [
+     "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719"
+    ]
+   },
+   {
+    "name": "Prepare and file quarterly IFTA fuel tax returns",
+    "pays": [
+     "https://motorcarrier-ai.pages.dev/services/ifta"
+    ],
+    "time": [
+     "https://motorcarrier-ai.pages.dev/services/ifta"
+    ]
+   },
+   {
+    "name": "File Form 2290 heavy vehicle use tax",
+    "pays": [
+     "https://www.expresstrucktax.com/pricing/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Run DOT random drug and alcohol testing program",
+    "pays": [
+     "https://www.foley.io/dot-drug-testing-consortium",
+     "https://sourceforge.net/software/product/Trucking-Comply/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Screen new drivers' records and background before hiring",
+    "pays": [
+     "https://verticalidentity-staging.pages.dev/pre-employment-drug-testing/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Maintain driver qualification files and FMCSA compliance",
+    "pays": [
+     "https://sourceforge.net/software/product/Trucking-Comply/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Record and monitor drivers' hours-of-service logs electronically",
+    "pays": [
+     "https://hos247.com/resources/eld/eld-cost-per-truck/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Factor freight invoices and collect customer payments",
+    "pays": [
+     "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+     "https://www.freightwaves.com/checkpoint/cost-of-factoring/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Run payroll for drivers and staff",
+    "pays": [
+     "https://onpay.com/payroll/software/industries/trucking/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Recruit and hire replacement truck drivers",
+    "pays": [
+     "https://www.freightwaves.com/news/driver-retention-masterclass-the-cost-of-recruitment"
+    ],
+    "time": []
+   },
+   {
+    "name": "Repair and maintain trucks, including mobile service",
+    "pays": [
+     "https://www.fleetmaintenance.com/shop-operations/data-and-telematics/article/55366419/fullbay-fullbay-state-of-heavy-duty-repair-insights-into-labor-rates-and-technican-hiring",
+     "https://www.truckinginfo.com/156951/bringing-maintenance-to-the-truck"
+    ],
+    "time": []
+   },
+   {
+    "name": "Perform annual DOT inspections on trucks and trailers",
+    "pays": [
+     "https://www.logrock.com/fmcsa-and-dot-compliance/annual-vehicle-inspection/"
+    ],
+    "time": []
+   },
+   {
+    "name": "Wash fleet trucks and trailers",
+    "pays": [
+     "https://www.americanservicesar.com/fleet-washing/"
+    ],
+    "time": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.7058942,
+  "searches": [
+   {
+    "query": "small trucking company operating expenses breakdown local carrier dispatch, bookkeeping, compliance, factoring costs",
+    "ok": true
+   },
+   {
+    "query": "DOT compliance service pricing per driver per month trucking company",
+    "ok": true
+   },
+   {
+    "query": "truck dispatch service pricing percentage of gross local trucking dump truck box truck",
+    "ok": true
+   },
+   {
+    "query": "trucking bookkeeping service monthly price owner operator IFTA filing service price per quarter",
+    "ok": true
+   },
+   {
+    "query": "drug and alcohol consortium enrollment price trucking company per driver annual random testing",
+    "ok": true
+   },
+   {
+    "query": "fleet truck washing price per truck tractor trailer mobile wash local trucking fleet",
+    "ok": true
+   },
+   {
+    "query": "mobile fleet truck repair labor rate per hour DOT annual inspection price semi truck",
+    "ok": true
+   },
+   {
+    "query": "freight factoring rates trucking company fee percentage of invoice pricing",
+    "ok": true
+   },
+   {
+    "query": "trucking permit service pricing IRP registration UCR filing BOC-3 Form 2290 service fee",
+    "ok": true
+   },
+   {
+    "query": "CDL driver recruiting cost per hire trucking recruiting agency fee local drivers",
+    "ok": true
+   },
+   {
+    "query": "ELD hours of service log auditing service price per driver per month trucking",
+    "ok": true
+   },
+   {
+    "query": "trucking company hours per week spent on paperwork invoicing IFTA dispatch owner survey",
+    "ok": true
+   },
+   {
+    "query": "dump truck company dispatch fee percentage broker hauling bookkeeping invoicing tickets time hours per week",
+    "ok": true
+   },
+   {
+    "query": "IFTA quarterly filing service price per truck per quarter \"per quarter\" trucking service fees list",
+    "ok": true
+   },
+   {
+    "query": "trucking payroll service price per driver; trucking company tax preparation fee owner operator",
+    "ok": true
+   },
+   {
+    "query": "DOT physical cost CDL driver employer pays MVR background check price trucking pre-employment screening package",
+    "ok": true
+   },
+   {
+    "query": "DOT driver qualification file management service price per driver trucking \"driver file\" monthly fee pricing HOS log audit",
+    "ok": true
+   },
+   {
+    "query": "owner operator trucking tax preparation price list annual return 2290 filing fee service",
+    "ok": true
+   },
+   {
+    "query": "trucking invoicing billing back office service price per load or percentage for small carriers proof of delivery paperwork",
+    "ok": true
+   },
+   {
+    "query": "fleet DOT annual inspection price per truck \"annual inspection\" mobile fleet service price list tractor trailer PM service",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://fleetworthy.com/wp-content/uploads/2025/01/2025-Trucking-Insights-Infographic-Owner-Operators.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719",
+    "code": 200
+   },
+   {
+    "url": "https://go.gomotive.com/rs/264-HRT-423/images/Freightwaves_Fleet%20Card%20Fraud%20Ebook.pdf?version=0",
+    "code": 200
+   },
+   {
+    "url": "https://wfqa.com/fmcsa-consortium-sign-up/",
+    "code": 200
+   },
+   {
+    "url": "https://trucking42.com/?p=733",
+    "code": 200
+   },
+   {
+    "url": "https://kellerpermits.com/trucking-service",
+    "code": 403
+   },
+   {
+    "url": "https://power.support.dat.com/authority-3911077b/filing-ifta-taxes-b5afcc54",
+    "code": 404
+   },
+   {
+    "url": "https://otrucking.com/pricing/",
+    "code": 403
+   },
+   {
+    "url": "https://www.remotebooksonline.com/blog/?p=10628",
+    "code": 403
+   },
+   {
+    "url": "https://www.freightwaves.com/checkpoint/cost-of-factoring/",
+    "code": 200
+   },
+   {
+    "url": "https://www.foleyservices.com/dot-drug-testing-consortium/",
+    "code": 301
+   },
+   {
+    "url": "https://www.neweradrugtesting.com/dot-programs/",
+    "code": 403
+   },
+   {
+    "url": "https://www.americanservicesar.com/fleet-washing/",
+    "code": 200
+   },
+   {
+    "url": "https://schneiderowneroperators.com/owner-operator-tips/semi-truck-maintenance-cost",
+    "code": 302
+   },
+   {
+    "url": "https://otrucking.com/resources/guides/boc-3-cost/",
+    "code": 403
+   },
+   {
+    "url": "https://truckdispatchexperts.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.foley.io/dot-drug-testing-consortium",
+    "code": 200
+   },
+   {
+    "url": "https://wfqa.com/consortium-sign-up-2/",
+    "code": 200
+   },
+   {
+    "url": "https://www.fleetowner.com/operations/article/55251002/paperwork-toll-management-are-top-issues-for-carriers-says-fleetworthy-survey",
+    "code": 200
+   },
+   {
+    "url": "https://motorcarrier-ai.pages.dev/services/ifta",
+    "code": 200
+   },
+   {
+    "url": "https://www.expresstrucktax.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://nefi.com/about-us/member-benefits/drug-alcohol-testing-and-driver-qualification-services/_files/2026_ARCpoint_Labs_Rate_Sheet.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://sourceforge.net/software/product/Trucking-Comply/",
+    "code": 200
+   },
+   {
+    "url": "https://onpay.com/payroll/software/industries/trucking/",
+    "code": 200
+   },
+   {
+    "url": "https://swivl.tech/cost-guide/truck-washing-and-cleaning",
+    "code": 410
+   },
+   {
+    "url": "https://www.logrock.com/fmcsa-and-dot-compliance/annual-vehicle-inspection/",
+    "code": 200
+   },
+   {
+    "url": "https://trucking42.com/wp-content/uploads/pdf/accounting.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+    "code": 200
+   },
+   {
+    "url": "https://www.ttnews.com/articles/truck-driver-cost-hire-jumps-q3",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/best-trucking-bookkeeping-services",
+    "code": 200
+   },
+   {
+    "url": "https://www.truckinginfo.com/156951/bringing-maintenance-to-the-truck",
+    "code": 200
+   },
+   {
+    "url": "https://www.fleetmaintenance.com/shop-operations/data-and-telematics/article/55366419/fullbay-fullbay-state-of-heavy-duty-repair-insights-into-labor-rates-and-technican-hiring",
+    "code": 200
+   },
+   {
+    "url": "https://taxstra.com/bookkeeping-for-trucking-companies/",
+    "code": 200
+   },
+   {
+    "url": "https://loadwrap.com/services/company/owner-operator-books-llc-2",
+    "code": 200
+   },
+   {
+    "url": "https://www.remotebooksonline.com/blog/trucking-bookkeeping-owner-operators",
+    "code": 403
+   },
+   {
+    "url": "https://www.upwork.com/services/product/consulting-hr-cdl-driver-recruiting-one-time-fee-per-driver-hired-1928113817981130405",
+    "code": 403
+   },
+   {
+    "url": "https://hiring.drivemyway.com/employer-blog/tag/cost-per-hire/",
+    "code": 200
+   },
+   {
+    "url": "https://verticalidentity-staging.pages.dev/dqf/",
+    "code": 200
+   },
+   {
+    "url": "https://programminginsider.com/what-it-really-costs-to-get-your-own-trucking-authority-in-2026-full-cost-breakdown/",
+    "code": 200
+   },
+   {
+    "url": "https://www.dat.com/solutions/factoring-rates",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/driver-retention-masterclass-the-cost-of-recruitment",
+    "code": 200
+   },
+   {
+    "url": "https://www.foleyservices.com/background-checks/",
+    "code": 301
+   },
+   {
+    "url": "https://verticalidentity-staging.pages.dev/pre-employment-drug-testing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.jjkeller.com/shop/Product/Driver-Qualification-File-Management-Service",
+    "code": 403
+   },
+   {
+    "url": "https://hos247.com/resources/eld/eld-cost-per-truck/",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "match": {
+  "answers": {
+   "N1": "new",
+   "N2": "K12",
+   "N3": "K14",
+   "N4": "new",
+   "N5": "new",
+   "N6": "new",
+   "N7": "K15",
+   "N8": "K13",
+   "N9": "new",
+   "N10": "new",
+   "N11": "new",
+   "N12": "new",
+   "N13": "new",
+   "N14": "new"
+  },
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 0.054079999999999996
+ },
+ "works": [
+  {
+   "name": "Find loads, negotiate rates and dispatch trucks",
+   "names": [
+    "Find loads, negotiate rates and dispatch trucks"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://truckdispatchexperts.com/pricing/",
+       "page_sha256": "afda9ee5a3b69f4c09690fd127c789a13a1eb045a00f6f94b4a974b0d6ae72ff",
+       "page_chars": 21638,
+       "menu_chars": 4006,
+       "answer": "yes",
+       "quote": "Semi truck dispatch is 6% per load or $250 a week flat. Box truck, sprinter van and hotshot dispatch is 8% per load or $350 a week flat.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.058954
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Our semi truck dispatch is 6% of the gross revenue of each load we book, or $250 per week flat for unlimited loads.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.111932
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719",
+       "page_sha256": "0ec99d80100ec2d47b511569500435bc21986284957dbf2c90a81b41e5103026",
+       "page_chars": 12707,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Booking Freight takes less than an hour per day when you get good, (Quality customers help)",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0314578,
+       "problem": "в цитате нет суммы и периода"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Keep the trucking company's bookkeeping records",
+   "names": [
+    "Keep the trucking company's bookkeeping records"
+   ],
+   "known": "Учёт доходов и расходов по рейсам (бухгалтерия)",
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://loadwrap.com/services/company/owner-operator-books-llc-2",
+       "problem": "сайт закрыт",
+       "detail": "код 403"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719",
+       "page_sha256": "0ec99d80100ec2d47b511569500435bc21986284957dbf2c90a81b41e5103026",
+       "page_chars": 12707,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Initially I spent 8-10 hours a week then another 5 or so hours once a month \"cleaning\" stuff up. Then I got better at billing a customer when I was delivering and getting everything in to my books",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0334038
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Initially I spent 8-10 hours a week then another 5 or so hours once a month \"cleaning\" stuff up. Then I got better at billing a customer when I was delivering and getting everything in to my books",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0616442
+     },
+     "answer": "yes"
+    }
+   }
+  },
+  {
+   "name": "Prepare and file quarterly IFTA fuel tax returns",
+   "names": [
+    "Prepare and file quarterly IFTA fuel tax returns"
+   ],
+   "known": "Подготовка и подача квартального топливного отчёта IFTA",
+   "facts": {}
+  },
+  {
+   "name": "File Form 2290 heavy vehicle use tax",
+   "names": [
+    "File Form 2290 heavy vehicle use tax"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.expresstrucktax.com/pricing/",
+       "page_sha256": "d4c61b21c9259d9bc07a70f0a46ca7aceb5a0bd63152d1f395b29b3fb82b3eae",
+       "page_chars": 3168,
+       "menu_chars": 242,
+       "answer": "yes",
+       "quote": "Form 2290 Pricing One Truck (Single Vehicle) $19.90 Mini Fleet (2 Vehicles) $29.90 Small Fleet (3 to 24 Vehicles) $49.90",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0154018
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Form 2290 Pricing One Truck (Single Vehicle) $19.90 Mini Fleet (2 Vehicles) $29.90 Small Fleet (3 to 24 Vehicles) $49.90",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.027712200000000003
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Run DOT random drug and alcohol testing program",
+   "names": [
+    "Run DOT random drug and alcohol testing program"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.foley.io/dot-drug-testing-consortium",
+       "page_sha256": "3fbb6a3b968ca168a9ef9ccefc4b47ba3485e53c91daaf71e559e274cbc844ee",
+       "page_chars": 19838,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Consortium enrollment fees range from $50 to $150 per driver per year for random pool administration, MIS reporting, and program management, which can be set up quarterly or monthly.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0363738
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Consortium enrollment fees range from $50 to $150 per driver per year for random pool administration, MIS reporting, and program management, which can be set up quarterly or monthly.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.07060820000000001
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Screen new drivers' records and background before hiring",
+   "names": [
+    "Screen new drivers' records and background before hiring"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://verticalidentity-staging.pages.dev/pre-employment-drug-testing/",
+       "page_sha256": "eff84f9491d548966da08640db94233f85d9e841b1b16f29dfd51177f40fb68d",
+       "page_chars": 12725,
+       "menu_chars": 52,
+       "answer": "yes",
+       "quote": "MVR from the state that issued the CDL required $14.25–$37.25 by state DOT physical (NRCME examiner) $129 PSP report recommended $20 CDLIS report recommended $10 Criminal background check recommended $39",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0289438
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Pre-employment drug test $69 Clearinghouse pre-employment query (our fee) $12 MVR (required, priced by state) $14.25–$37.25 DOT physical (NRCME examiner) $129 PSP report (recommended) $20 CDLIS report (recommended) $10 Criminal background check (recommended) $39",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0531682
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Maintain driver qualification files and FMCSA compliance",
+   "names": [
+    "Maintain driver qualification files and FMCSA compliance"
+   ],
+   "known": "Ведение досье водителей и документов по требованиям DOT",
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://sourceforge.net/software/product/Trucking-Comply/",
+       "page_sha256": "f8b20337afbd31485723464a52be60e1edccc2af3fb222de8a6273ad4acf7988",
+       "page_chars": 14959,
+       "menu_chars": 38,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.030661800000000003,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Record and monitor drivers' hours-of-service logs electronically",
+   "names": [
+    "Record and monitor drivers' hours-of-service logs electronically"
+   ],
+   "known": "Проверка журналов рабочего времени водителей",
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://hos247.com/resources/eld/eld-cost-per-truck/",
+       "page_sha256": "62400c2b57df54226560d7f2487815b3b596d5d564811548e67bb925de30bb61",
+       "page_chars": 21805,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.037057799999999995,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Factor freight invoices and collect customer payments",
+   "names": [
+    "Factor freight invoices and collect customer payments"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+       "page_sha256": "a1861c39e10e5d2bb1a95f3e589cb9486822b68fbd96c739855b2abc5525e473",
+       "page_chars": 11772,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Standard industry ranges Recourse factoring: 1.5% to 3.0% per invoice Non-recourse factoring: 2.5% to 5.0% per invoice",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0254838
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "A carrier factors $20,000 per week at a 3% rate. At first glance, the math seems simple: $20,000 × 3% = $600 per week",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0464162
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Run payroll for drivers and staff",
+   "names": [
+    "Run payroll for drivers and staff"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://onpay.com/payroll/software/industries/trucking/",
+       "page_sha256": "d1b060bb4347f476bfcb9592461c3dfba2b8f95464b72d7c7386e8d2f2b26248",
+       "page_chars": 11232,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "How much does it cost for me to run payroll for my drivers? OnPay starts at $49 per month, plus $6 per worker for payroll and hiring essentials.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0241898
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "How much does it cost for me to run payroll for my drivers? OnPay starts at $49 per month, plus $6 per worker for payroll and hiring essentials.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.045296199999999995
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Recruit and hire replacement truck drivers",
+   "names": [
+    "Recruit and hire replacement truck drivers"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.freightwaves.com/news/driver-retention-masterclass-the-cost-of-recruitment",
+       "page_sha256": "2b165537227274449866563a092410bc28422fc4e53fc5bfa3681f70aa605253",
+       "page_chars": 7156,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0193738,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Repair and maintain trucks, including mobile service",
+   "names": [
+    "Repair and maintain trucks, including mobile service"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.fleetmaintenance.com/shop-operations/data-and-telematics/article/55366419/fullbay-fullbay-state-of-heavy-duty-repair-insights-into-labor-rates-and-technican-hiring",
+       "page_sha256": "d48c2122cbf020b4e968e19383a48c714a28c8c4a99aa1ba924b1c176ee29638",
+       "page_chars": 14061,
+       "menu_chars": 54,
+       "answer": "yes",
+       "quote": "The survey indicated the median rate hit at $145/hour in 2025, for a 7.4% increase YoY.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0284458
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "On the mobile maintenance side, the labor rate was $160/hour, rising 10% YoY.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0539602
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Perform annual DOT inspections on trucks and trailers",
+   "names": [
+    "Perform annual DOT inspections on trucks and trailers"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.logrock.com/fmcsa-and-dot-compliance/annual-vehicle-inspection/",
+       "page_sha256": "8fa02e372d122bb21549a13a2f6e89a97a6e9c9598d68b1ac273f967ced89f27",
+       "page_chars": 28794,
+       "menu_chars": 104,
+       "answer": "yes",
+       "quote": "A DOT annual vehicle inspection commonly costs $100–$250 per power unit (plus trailers), but for most owner-operators the biggest expense is usually downtime",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0502598
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "A DOT annual vehicle inspection commonly costs $100–$250 per power unit (plus trailers), but for most owner-operators the biggest expense is usually downtime",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0943562
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Wash fleet trucks and trailers",
+   "names": [
+    "Wash fleet trucks and trailers"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.americanservicesar.com/fleet-washing/",
+       "page_sha256": "2ce80492a86be29577070ee5cdf47eeb21748ccc490fbb100514660e9a05abba",
+       "page_chars": 19658,
+       "menu_chars": 61,
+       "answer": "yes",
+       "quote": "Fleet washing starts at $55 per truck, washed at your yard, and is never priced by the square foot.",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.03695179999999999
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Fleet washing starts at $55 per truck, washed at your yard, and is never priced by the square foot.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0710642
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}
