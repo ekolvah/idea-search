@@ -1,0 +1,741 @@
+{
+ "country": "us",
+ "code": "48411",
+ "question": "pain",
+ "at": "2026-12-28T15:20:04+00:00",
+ "version": "8433b1584a836f879eb4da4416746354c225d5b24250b56fd50e42b9adf27f73",
+ "collected": {
+  "works": [
+   {
+    "name": "Поиск грузов, согласование ставок и диспетчеризация рейсов",
+    "pays": [
+     "https://truckdispatchexperts.com/pricing/"
+    ],
+    "time": [
+     "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719"
+    ]
+   },
+   {
+    "name": "Выставление счетов с подтверждениями доставки и накладными",
+    "pays": [],
+    "time": [
+     "https://truckpedia.io/resources/how-brown-dog-carriers-saves-45-hours-a-week-with-truckpedias-ai-powered-tms",
+     "https://www.thetruckersreport.com/truckingindustryforum/posts/5109734"
+    ]
+   },
+   {
+    "name": "Ввод заказов на перевозку в учётную систему",
+    "pays": [],
+    "time": [
+     "https://www.casestudies.com/company/axele/case-study/success-logistics-customer-case-study"
+    ]
+   },
+   {
+    "name": "Ответы клиентам на запросы о статусе груза",
+    "pays": [],
+    "time": [
+     "https://www.freightwaves.com/news/how-automating-check-calls-gave-eldon-frieghways-dispatchers-time-back"
+    ]
+   },
+   {
+    "name": "Взыскание просроченных оплат с клиентов и брокеров",
+    "pays": [
+     "https://www.freightwaves.com/news/cash-flow-corner-few-options-for-truckers-when-customer-does-not-pay"
+    ],
+    "time": []
+   },
+   {
+    "name": "Ведение бухгалтерии и сверка банковских и топливных выписок",
+    "pays": [
+     "https://loadwrap.com/services/company/owner-operator-books-llc-2"
+    ],
+    "time": [
+     "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719"
+    ]
+   },
+   {
+    "name": "Расчёт зарплаты водителей и выплат по рейсам",
+    "pays": [],
+    "time": []
+   },
+   {
+    "name": "Квартальная отчётность по топливному налогу IFTA",
+    "pays": [
+     "https://form.jotform.com/252888108960165"
+    ],
+    "time": []
+   },
+   {
+    "name": "Ведение квалификационных досье водителей для DOT",
+    "pays": [
+     "https://form.jotform.com/252888108960165"
+    ],
+    "time": []
+   },
+   {
+    "name": "Проверка журналов рабочего времени водителей (ELD/HOS)",
+    "pays": [],
+    "time": [
+     "https://www.freightwaves.com/?p=553867"
+    ]
+   },
+   {
+    "name": "Администрирование тестов водителей на наркотики и алкоголь",
+    "pays": [],
+    "time": []
+   },
+   {
+    "name": "Продление регистраций перевозчика и машин (UCR, MCS-150, IRP)",
+    "pays": [
+     "https://form.jotform.com/252888108960165"
+    ],
+    "time": []
+   },
+   {
+    "name": "Подача формы 2290 по налогу на тяжёлые грузовики",
+    "pays": [
+     "https://www.simpletrucktax.com/blog/Form-2290-E-filing-Cost-Per-Truck",
+     "https://eform2290.com/pricing"
+    ],
+    "time": []
+   },
+   {
+    "name": "Планирование техобслуживания и учёт ремонтов грузовиков",
+    "pays": [],
+    "time": []
+   },
+   {
+    "name": "Поиск и найм водителей на замену",
+    "pays": [],
+    "time": []
+   }
+  ]
+ },
+ "trace": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 0.6495128000000001,
+  "searches": [
+   {
+    "query": "local trucking company owner hours spent per week invoicing paperwork proof of delivery small fleet survey",
+    "ok": true
+   },
+   {
+    "query": "trucking dispatch service pricing percentage of load or flat weekly fee local box truck",
+    "ok": true
+   },
+   {
+    "query": "IFTA quarterly filing service price per truck trucking company",
+    "ok": true
+   },
+   {
+    "query": "DOT compliance service pricing per driver driver qualification file management monthly fee small fleet",
+    "ok": true
+   },
+   {
+    "query": "freight factoring rates percentage small trucking company fee invoices",
+    "ok": true
+   },
+   {
+    "query": "trucking bookkeeping service monthly price owner operator fleet",
+    "ok": true
+   },
+   {
+    "query": "drug and alcohol testing consortium annual fee trucking company FMCSA Clearinghouse query service price owner operator",
+    "ok": true
+   },
+   {
+    "query": "Form 2290 filing service price per truck; MCS-150 UCR filing service fee trucking",
+    "ok": true
+   },
+   {
+    "query": "ELD hours of service log auditing service price per driver per month small carrier",
+    "ok": true
+   },
+   {
+    "query": "trucking back office billing service percentage of invoice POD invoicing collections for carriers price",
+    "ok": true
+   },
+   {
+    "query": "\"hours a week\" trucking company owner spend on payroll driver settlements small fleet local delivery",
+    "ok": true
+   },
+   {
+    "query": "thetruckersreport how long does it take to do IFTA quarterly hours my small fleet",
+    "ok": true
+   },
+   {
+    "query": "detention time invoicing collecting unpaid detention small carrier hours chasing brokers late payments collection agency fee trucking percentage",
+    "ok": true
+   },
+   {
+    "query": "fleet maintenance records DVIR small trucking company hours per week managing; outsourced fleet maintenance management fee per truck per month",
+    "ok": true
+   },
+   {
+    "query": "cost per hire truck driver recruiting agency fee small trucking company local drivers",
+    "ok": true
+   },
+   {
+    "query": "trucking compliance service price list driver qualification file setup, DataQs challenge fee, new entrant audit preparation, permit service fee",
+    "ok": true
+   },
+   {
+    "query": "\"hours\" per quarter doing IFTA myself trucks forum \"takes me\" IFTA miles fuel receipts",
+    "ok": true
+   },
+   {
+    "query": "local delivery trucking company spends hours every day dispatching scheduling drivers manually, entering delivery tickets customer story TMS vendor small fleet \"hours a day\"",
+    "ok": true
+   },
+   {
+    "query": "small trucking company maintenance scheduling and repair records takes hours per week owner; fleet maintenance software customer small carrier saved hours",
+    "ok": true
+   },
+   {
+    "query": "trucking insurance certificate requests and cargo claims handling service fee small carrier; toll and parking violation management service price per truck fleet",
+    "ok": true
+   }
+  ],
+  "opened": [
+   {
+    "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719",
+    "code": 200
+   },
+   {
+    "url": "https://otrucking.com/pricing/",
+    "code": 403
+   },
+   {
+    "url": "https://www.freightwaves.com/news/what-a-real-back-office-looks-like-for-a-two-truck-operation",
+    "code": 200
+   },
+   {
+    "url": "https://truckdispatchexperts.com/pricing/",
+    "code": 200
+   },
+   {
+    "url": "https://www.thetruckersreport.com/truckingindustryforum/posts/5109734",
+    "code": 200
+   },
+   {
+    "url": "https://www.remotebooksonline.com/blog/trucking-bookkeeping-owner-operators",
+    "code": 403
+   },
+   {
+    "url": "https://form.jotform.com/252888108960165",
+    "code": 200
+   },
+   {
+    "url": "https://loadwrap.com/services/company/owner-operator-books-llc-2",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/cash-flow-corner-few-options-for-truckers-when-customer-does-not-pay",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/news/freight-factoring-rates-how-much-does-factoring-really-cost",
+    "code": 200
+   },
+   {
+    "url": "https://fleetworthy.com/wp-content/uploads/2025/01/2025-Trucking-Insights-Infographic-Owner-Operators.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://www.freightwaves.com/?p=553867",
+    "code": 200
+   },
+   {
+    "url": "https://www.roserocket.com/blog/us-owner-operator-settlements-truth-in-leasing-chargebacks-escrow-2026",
+    "code": 200
+   },
+   {
+    "url": "https://truckpedia.io/resources/how-brown-dog-carriers-saves-45-hours-a-week-with-truckpedias-ai-powered-tms",
+    "code": 200
+   },
+   {
+    "url": "https://www.casestudies.com/company/alvys-com/case-study/tamana-truck-lines-customer-case-study",
+    "code": 200
+   },
+   {
+    "url": "https://www.ccjdigital.com/ccj-innovators/article/15833480/one-fleet-owners-journey-through-ai-to-a-custom-tms",
+    "code": 403
+   },
+   {
+    "url": "https://www.freightwaves.com/news/how-automating-check-calls-gave-eldon-frieghways-dispatchers-time-back",
+    "code": 200
+   },
+   {
+    "url": "https://nefi.com/about-us/member-benefits/drug-alcohol-testing-and-driver-qualification-services/_files/2026_ARCpoint_Labs_Rate_Sheet.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://eform2290.com/pricing",
+    "code": 200
+   },
+   {
+    "url": "https://trucking42.com/wp-content/uploads/pdf/general_offer.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://trucking42.com/wp-content/uploads/pdf/accounting.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://www.ooida.com/wp-content/uploads/2025/09/Welcome-to-OOIDA-Fees-Revised.pdf",
+    "code": 200
+   },
+   {
+    "url": "https://www.simpletrucktax.com/blog/Form-2290-E-filing-Cost-Per-Truck",
+    "code": 200
+   },
+   {
+    "url": "https://www.roserocket.com/blog/customer-story-alpine-logistics",
+    "code": 200
+   },
+   {
+    "url": "https://www.casestudies.com/company/axele/case-study/success-logistics-customer-case-study",
+    "code": 200
+   },
+   {
+    "url": "https://www.thetruckersreport.com/truckingindustryforum/posts/2294530",
+    "code": 200
+   },
+   {
+    "url": "https://www.upwork.com/services/product/admin-customer-support-weekly-semi-truck-driver-payroll-calculations-and-settlements-1623189401735680000",
+    "code": 403
+   },
+   {
+    "url": "https://www.upwork.com/services/product/consulting-hr-cdl-driver-recruiting-one-time-fee-per-driver-hired-1928113817981130405",
+    "code": 403
+   },
+   {
+    "url": "https://avatarfleet.com/blog/how-much-does-it-cost-to-hire-a-truck-driver",
+    "code": null
+   },
+   {
+    "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/how-to-get-brokers-to-actually-pay-detention.2145331/",
+    "code": 200
+   },
+   {
+    "url": "https://www.truckinginfo.com/articles/managing-maintenance-with-software-part-two",
+    "code": 200
+   }
+  ]
+ },
+ "over_limit": false,
+ "match": {
+  "answers": {
+   "N1": "K16",
+   "N2": "K9",
+   "N3": "new",
+   "N4": "new",
+   "N5": "K10",
+   "N6": "new",
+   "N7": "K11",
+   "N8": "K14",
+   "N9": "K15",
+   "N10": "K13",
+   "N11": "K18",
+   "N12": "new",
+   "N13": "K17",
+   "N14": "new",
+   "N15": "K22"
+  },
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 0.058632
+ },
+ "works": [
+  {
+   "name": "Поиск грузов, согласование ставок и диспетчеризация рейсов",
+   "names": [
+    "Поиск грузов, согласование ставок и диспетчеризация рейсов"
+   ],
+   "known": "Find loads, negotiate rates and dispatch trucks",
+   "facts": {
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719",
+       "page_sha256": "0ec99d80100ec2d47b511569500435bc21986284957dbf2c90a81b41e5103026",
+       "page_chars": 12707,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Booking Freight takes less than an hour per day when you get good, (Quality customers help)",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0088301,
+       "problem": "в цитате нет суммы и периода"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Выставление счетов с подтверждениями доставки и накладными",
+   "names": [
+    "Выставление счетов с подтверждениями доставки и накладными"
+   ],
+   "known": "Составление и отправка счёта клиенту после доставки",
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Ввод заказов на перевозку в учётную систему",
+   "names": [
+    "Ввод заказов на перевозку в учётную систему"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.casestudies.com/company/axele/case-study/success-logistics-customer-case-study",
+       "problem": "сайт закрыт",
+       "detail": "код 429"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Ответы клиентам на запросы о статусе груза",
+   "names": [
+    "Ответы клиентам на запросы о статусе груза"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.freightwaves.com/news/how-automating-check-calls-gave-eldon-frieghways-dispatchers-time-back",
+       "page_sha256": "f8a747ab33a1a8f18dcc2c6ee714ab492d78c6a2437e6f7c9aefae6432bcacc3",
+       "page_chars": 6574,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0202678,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Взыскание просроченных оплат с клиентов и брокеров",
+   "names": [
+    "Взыскание просроченных оплат с клиентов и брокеров"
+   ],
+   "known": "Контроль оплаты и взыскание просроченных счетов",
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://www.freightwaves.com/news/cash-flow-corner-few-options-for-truckers-when-customer-does-not-pay",
+       "page_sha256": "4929a1bcd9160fe11fe7e9450a8e7aa32ee7cf7d82664c68994803458826e7b5",
+       "page_chars": 8665,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Depending on the size of the debt an agency is asked to collect, it could be a small flat fee or a percentage of the receivable. That percentage can typically run from 25% to 50% or more",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.022489799999999997
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "That percentage can typically run from 25% to 50% or more, depending on the time it is past due and the difficulty it will take to collect the debt.",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.038064200000000006
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Ведение бухгалтерии и сверка банковских и топливных выписок",
+   "names": [
+    "Ведение бухгалтерии и сверка банковских и топливных выписок"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://loadwrap.com/services/company/owner-operator-books-llc-2",
+       "problem": "сайт закрыт",
+       "detail": "код 403"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [
+      {
+       "url": "https://www.thetruckersreport.com/truckingindustryforum/threads/o-o-how-much-time-do-you-spend-on-admin-stuff.237719",
+       "page_sha256": "0ec99d80100ec2d47b511569500435bc21986284957dbf2c90a81b41e5103026",
+       "page_chars": 12707,
+       "menu_chars": 0,
+       "answer": "unknown",
+       "quote": "",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0305018,
+       "problem": "страница не отвечает на вопрос"
+      }
+     ],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Расчёт зарплаты водителей и выплат по рейсам",
+   "names": [
+    "Расчёт зарплаты водителей и выплат по рейсам"
+   ],
+   "known": "Расчёт выплат водителям за выполненные рейсы",
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Квартальная отчётность по топливному налогу IFTA",
+   "names": [
+    "Квартальная отчётность по топливному налогу IFTA"
+   ],
+   "known": "Подготовка и подача квартального топливного отчёта IFTA",
+   "facts": {}
+  },
+  {
+   "name": "Ведение квалификационных досье водителей для DOT",
+   "names": [
+    "Ведение квалификационных досье водителей для DOT"
+   ],
+   "known": "Ведение досье водителей и документов по требованиям DOT",
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://form.jotform.com/252888108960165",
+       "page_sha256": "4619932ab4a142e72c6fec9d0c7db6c67f406c5ffdc6e6daccf31b32cfcd1b98",
+       "page_chars": 20911,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Driver Qualification File (DQF) Management Service: $199.99 FMCSA Policies & Procedures Handbook",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0411078
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "Driver Qualification File (DQF) Management Service: $199.99",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.0769842
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Проверка журналов рабочего времени водителей (ELD/HOS)",
+   "names": [
+    "Проверка журналов рабочего времени водителей (ELD/HOS)"
+   ],
+   "known": "Проверка журналов рабочего времени водителей",
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Администрирование тестов водителей на наркотики и алкоголь",
+   "names": [
+    "Администрирование тестов водителей на наркотики и алкоголь"
+   ],
+   "known": "Run DOT random drug and alcohol testing program",
+   "facts": {
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Продление регистраций перевозчика и машин (UCR, MCS-150, IRP)",
+   "names": [
+    "Продление регистраций перевозчика и машин (UCR, MCS-150, IRP)"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [
+      {
+       "url": "https://form.jotform.com/252888108960165",
+       "page_sha256": "4619932ab4a142e72c6fec9d0c7db6c67f406c5ffdc6e6daccf31b32cfcd1b98",
+       "page_chars": 20911,
+       "menu_chars": 0,
+       "answer": "yes",
+       "quote": "Annual Filing Package (UCR, IFTA License Renewal, & Biennial Update): $325 UCR Filing (starting at): $99 IRP Renewal: $115 Biennial Updates or Corrections: $47",
+       "models": [
+        "claude-sonnet-5-6"
+       ],
+       "cost_usd": 0.0407038
+      }
+     ],
+     "verifier": "yes",
+     "recheck": {
+      "answer": "yes",
+      "quote": "UCR Filing (starting at): $99 IRP Renewal: $115 Biennial Updates or Corrections: $47",
+      "models": [
+       "claude-opus-5-6"
+      ],
+      "cost_usd": 0.07757620000000001
+     },
+     "answer": "yes"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Подача формы 2290 по налогу на тяжёлые грузовики",
+   "names": [
+    "Подача формы 2290 по налогу на тяжёлые грузовики"
+   ],
+   "known": "File Form 2290 heavy vehicle use tax",
+   "facts": {
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Планирование техобслуживания и учёт ремонтов грузовиков",
+   "names": [
+    "Планирование техобслуживания и учёт ремонтов грузовиков"
+   ],
+   "known": null,
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  },
+  {
+   "name": "Поиск и найм водителей на замену",
+   "names": [
+    "Поиск и найм водителей на замену"
+   ],
+   "known": "Recruit and hire replacement truck drivers",
+   "facts": {
+    "pays": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    },
+    "time": {
+     "pages": [],
+     "verifier": null,
+     "recheck": null,
+     "answer": "unknown"
+    }
+   }
+  }
+ ]
+}
