@@ -344,7 +344,7 @@ def test_reasons_counts_only_current_answers(counted, questions_first, monkeypat
     assert run.failures()[0]["spent"] == [trace()]
     capsys.readouterr()
     run.reasons()
-    first, *others = [q["id"] for q in run.rules()["questions"]]
+    first, *others = [q["id"] for part in ("questions", "stops", "against") for q in run.rules()[part]]
     assert capsys.readouterr().out.splitlines() == [
         "карточек: 0, сервисов в них: 0", *(f"products.{f['id']}: 0" for f in run.rules()["products"]["facts"]),
         f"{first}: 2", "    2 disputed — ответы разошлись", *(f"{q}: 0" for q in others),

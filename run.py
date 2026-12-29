@@ -5,6 +5,7 @@
   python run.py table           пересчитать таблицу отраслей в results/
   python run.py collect [N]     собрать следующие N клеток и пересчитать таблицу
   python run.py works           собрать следующий проход: работы внутри выбранной отрасли
+  python run.py stops [N]       собрать N ответов о работах выбранной отрасли: стопы, потом доводы против
   python run.py traps           проверить судей вопросами, где верный ответ всегда «нет»
   python run.py reasons         что стоит за ответами: доказательство, его отсутствие или закрытый сайт
   python run.py control         узнают ли правила отрасли, где одиночки уже зарабатывают
@@ -13,6 +14,7 @@
 Правила лежат в rules/. Менять их и эту программу можно в ветке, действуют они после того, как человек слил PR в main.
 """
 import collections
+import contextlib
 import csv
 import datetime
 import hashlib
@@ -28,6 +30,7 @@ from pathlib import Path
 import yaml
 
 import decide
+import stops
 import storage
 import works
 from agents import AgentFailed, agent, fits, read_trace
@@ -89,7 +92,7 @@ def rules(here=False):
         except yaml.YAMLError as error:
             raise Stop(f"{name}: не читается как YAML: {error}") from None
     try:
-        return works.validated(decide.validated(found, LOADERS))
+        return stops.validated(works.validated(decide.validated(found, LOADERS)))
     except ValueError as error:
         raise Stop(str(error)) from None
 
@@ -453,18 +456,30 @@ def unfilled(agreed, ours, judged):
     rows = [r for r in decide.opened(universe(agreed), agreed, judged) if not judged[r["country"]]["problem"]]
     # сначала один вопрос для всех строк, потом следующий: ни одна отрасль не получает внимания больше других
     out = {(r["country"], r["code"], q["id"]): (r, q) for q in tasks(agreed) for r in rows}
-    # клетка со сбоем уходит в конец, иначе она не пустит остальные
+    return failed_last({key: item for key, item in out.items() if key not in ours})
+
+
+def failed_last(waits):
+    """Вопрос со сбоем уходит в конец, иначе он не пустит остальные."""
     failed = collections.Counter((f["country"], f["code"], f["question"]) for f in failures())
-    return {key: out[key] for key in sorted(out, key=failed.__getitem__) if key not in ours}
+    return {key: waits[key] for key in sorted(waits, key=failed.__getitem__)}
+
+
+@contextlib.contextmanager
+def recorded(agreed, written):
+    """Чем бы ни кончился сбор: ответы отправлены, а если written не пуст, таблица пересчитана."""
+    with (storage.afterwards(lambda: write_table(agreed) if written else None, "таблица не пересчитана: {}. Дальше: python run.py table"),
+          storage.afterwards(store().send, "{}")):
+        yield
 
 
 def collect(count=1):
     with storage.only_one(ROOT / LOCK):
         agreed = begin()
         ours, written = current_cells(agreed), []
-        with (storage.afterwards(lambda: write_table(agreed) if written else None, "таблица не пересчитана: {}. Дальше: python run.py table"),
-              storage.afterwards(store().send, "{}")):
-            fill(count, agreed, ours, written)
+        with recorded(agreed, written):
+            fill(count, lambda: unfilled(agreed, ours, trials(agreed, ours)), lambda row, task: collect_one(row, task, agreed),
+                 lambda key, item, result: print("/".join(key), said(result, agreed)), ours, written)
     judged = trials(agreed, ours)
     left = unfilled(agreed, ours, judged)
     bad = [decide.advice(name, found) for name, found in judged.items() if found["problem"]]
@@ -474,35 +489,37 @@ def collect(count=1):
     print(next_steps(agreed))
 
 
-def fill(count, agreed, ours, written):
-    """Собрать count клеток. Следующую выбираем заново: ответ мог открыть новые отрасли или остановить страну.
+def fill(count, left, ask, told, ours, written):
+    """Собрать count ответов, вернуть число сбоев. Следующий выбираем заново: ответ мог открыть новые отрасли, остановить страну или работу.
 
+    left() — что осталось по порядку, ключ -> что передать в ask. told(ключ, оно же, ответ или сбой) печатает.
     ours и written пополняются сразу: по ним видно, что успели до сбоя.
     """
-    in_a_row, last, tried = 0, None, set()
+    in_a_row, last, lost, tried = 0, None, 0, set()
     for _ in range(count):
-        left = unfilled(agreed, ours, trials(agreed, ours))
-        key = next((k for k in left if k not in tried), None)
+        waits = left()
+        key = next((k for k in waits if k not in tried), None)
         if key is None:
             break
         tried.add(key)
         name = "/".join(key)
         try:
-            result = collect_one(*left[key], agreed)
+            result = ask(*waits[key])
         except AgentFailed as error:
             lose(key, str(error), error.spent)
-            print(name, "сбой, клетка осталась пустой:", error)
-            in_a_row, last = in_a_row + 1, error
+            told(key, waits[key], error)
+            in_a_row, last, lost = in_a_row + 1, error, lost + 1
             if in_a_row == FAILURES_IN_A_ROW:
                 raise Stop(f"сбоев подряд: {in_a_row}, последний: {error}") from None
             continue
         keep(name, result)
         ours[key] = result
         written.append(name)
-        print(name, said(result, agreed))
+        told(key, waits[key], result)
         in_a_row = 0
     if last and not written:  # иначе по одной клетке можно гонять сбой без конца
         raise Stop(f"ни одна клетка не заполнена, последний сбой: {last}")
+    return lost
 
 
 # ---------- ловушки ----------
@@ -608,18 +625,10 @@ def collect_works():
     """По одному проходу на страну: следующий запуск человек оплачивает, увидев, что дал этот."""
     with storage.only_one(ROOT / LOCK):
         agreed = begin()
-        if not any("chosen" in rule for rule in agreed["countries"].values()):
-            raise Stop(f"отрасль не выбрана. Дальше: PR с полем chosen в файле страны, {decide.COUNTRIES}")
-        passes, rows, bad, written = current_passes(agreed), listed(agreed), [], []
-        with (storage.afterwards(lambda: write_table(agreed) if written else None, "таблица не пересчитана: {}. Дальше: python run.py table"),
-              storage.afterwards(store().send, "{}")):
-            for country, found, empty in standing(agreed):
-                code, why = chosen(country, found, agreed)
-                if code is None:
-                    continue
-                why = decide.unready(country, found, empty) or why
-                done = passes.get((country, code), [])
-                step = None if why else works.next_pass(agreed["works"], done)
+        rows, bad, written = listed(agreed), [], []
+        with recorded(agreed, written):
+            for country, code, why, done in picked(agreed):
+                step = None if why else works.next_pass(agreed["works"], done, accepted(country, agreed))
                 if why:
                     bad.append(f"{country}: {why}")
                 if step is None:
@@ -639,6 +648,70 @@ def collect_works():
     if bad:
         raise Stop("; ".join(bad))
     print(next_steps(agreed))
+
+
+def collect_stops(count=1):
+    """Ответы о подтверждённых работах. Страну, где спрашивать рано, называем, остальные собираем."""
+    with storage.only_one(ROOT / LOCK):
+        agreed = begin()
+        rows, ready, bad, written = listed(agreed), {}, [], []
+        for country, code, why, done in picked(agreed):
+            own = accepted(country, agreed)
+            if why or not works.progress(agreed["works"], done, own)[1]:
+                bad.append(f"{country}: {why or works.next_step(agreed['works'], done, own)}")
+            else:
+                ready[country, code] = works.confirmed(done)
+        ours = current_stops(agreed)
+
+        def left():
+            return failed_last({(*key, place): (rows[key], works.about(question, name), name) for key, names in ready.items()
+                                for place, (name, question) in stops.queue(agreed, names, answers_of(ours, key)).items()})
+
+        def told(key, item, result):
+            spent = result.spent if isinstance(result, AgentFailed) else bills(result)
+            print(f"{item[2]}, {item[1]['id']}: {said(result, agreed)}, цена ${decide.cost(spent):.2f}")
+
+        with recorded(agreed, written):
+            lost = fill(count, left, lambda row, question, name: {**collect_one(row, question, agreed), "work": name}, told, ours, written)
+    if lost:
+        bad.append(f"сбоев: {lost}, эти ответы не записаны. Дальше: python run.py stops")
+    print(next_steps(agreed))
+    if bad:
+        raise Stop("; ".join(bad))
+
+
+def current_stops(agreed):
+    """Действующие ответы о подтверждённых работах: (страна, код, место) -> ответ."""
+    rows, out = listed(agreed), {}
+    for key, done in current_passes(agreed).items():
+        for name in works.confirmed(done):
+            for question in stops.questions(agreed):
+                place = stops.place(name, question["id"])
+                cell = read_json(ROOT / f"evidence/{'/'.join(key)}/{place}.json", {})
+                if cell.get("version") == version(rows[key], works.about(question, name), agreed):
+                    out[*key, place] = cell
+    return out
+
+
+def answers_of(ours, key):
+    """Ответы одной отрасли: место -> ответ."""
+    return {place: cell for (*industry, place), cell in ours.items() if tuple(industry) == key}
+
+
+def picked(agreed):
+    """Выбранные отрасли: страна, код, почему работать с отраслью нельзя, её проходы. Страну без выбора пропускаем."""
+    if not any("chosen" in rule for rule in agreed["countries"].values()):
+        raise Stop(f"отрасль не выбрана. Дальше: PR с полем chosen в файле страны, {decide.COUNTRIES}")
+    passes = current_passes(agreed)
+    for country, found, empty in standing(agreed):
+        code, why = chosen(country, found, agreed)
+        if code:
+            yield country, code, decide.unready(country, found, empty) or why, passes.get((country, code), [])
+
+
+def accepted(country, agreed):
+    """Предел новых работ, который человек принял для выбранной отрасли; None — действует общий."""
+    return agreed["countries"][country].get("chosen", {}).get("new_allowed")
 
 
 def chosen(country, found, agreed):
@@ -710,6 +783,8 @@ def current_passes(agreed):
 
 
 def said(cell, agreed):
+    if isinstance(cell, AgentFailed):
+        return f"сбой, клетка осталась пустой: {cell}"
     if "products" in cell:
         return f"сервисов названо {len(cell['products'])}, доказано {len(decide.counted(cell['products'], agreed))}"
     return f"{cell['answer']} — {reason(cell)}"
@@ -728,13 +803,15 @@ def reasons():
         print(f"  {number:3} пустых — {why}")
     groups = [(f"products.{f['id']}", [p[f["id"]] for p in named if f["id"] in p]) for f in agreed["products"]["facts"]]
     groups += [(q["id"], [c for (*_, id), c in ours.items() if id == q["id"]]) for q in agreed["questions"]]
+    stopped = current_stops(agreed)
+    groups += [(q["id"], [c for c in stopped.values() if c["question"] == q["id"]]) for q in stops.questions(agreed)]
     for title, answers in groups:
         found = collections.Counter((c["answer"], reason(c)) for c in answers)
         print(f"{title}: {len(answers)}")
         for (answer, why), number in found.most_common():
             print(f"  {number:3} {answer} — {why}")
     lost = failures()
-    collected = [*ours.values(), *(c for done in current_passes(agreed).values() for c in done)]
+    collected = [*ours.values(), *stopped.values(), *(c for done in current_passes(agreed).values() for c in done)]
     judged = [t[role] for asked in asked_traps(agreed).values() for t in asked for role in ("verifier", "recheck") if role in t]
     kept = decide.cost([*(b for c in collected for b in bills(c)), *judged, *(t for r in judged for t in r.get("lost", []))])
     print(f"цена: ${kept:.2f} и ещё ${decide.cost(t for f in lost for t in f['spent']):.2f} на сбои; "
@@ -776,9 +853,11 @@ def answers(row, ours, agreed):
 
 def table_files(agreed):
     """Таблицы отраслей и работ, ответы с цитатами и откуда взят каждый столбец."""
-    ours, origins, work_origins = current_cells(agreed), decide.columns(agreed), works.columns(agreed)
-    made, header, rows = industries(agreed, ours), works.header(agreed["works"]), listed(agreed)
-    work_rows = [r for key, done in current_passes(agreed).items() for r in works.rows(rows[key], done)]
+    ours, origins, work_origins = current_cells(agreed), decide.columns(agreed), [*works.columns(agreed), *stops.columns(agreed)]
+    made, header, rows = industries(agreed, ours), [*works.header(agreed["works"]), *stops.header(agreed)], listed(agreed)
+    stopped = current_stops(agreed)
+    work_rows = [r for key, done in current_passes(agreed).items()
+                 for r in stops.rows(agreed, works.rows(rows[key], done), answers_of(stopped, key))]
     for names, known in ((made[0], origins), (header, work_origins)):
         unknown = sorted({*names} - {c["column"] for c in known})
         if unknown:
@@ -817,11 +896,16 @@ def standing(agreed):
 
 def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
-    out, passes = [], current_passes(agreed)
+    out, passes, stopped = [], current_passes(agreed), current_stops(agreed)
     for name, found, empty in standing(agreed):
         code, why = chosen(name, found, agreed)
         title = next((r["title"] for r in found["rows"] if r["code"] == code), "")
-        choice = code and f"Выбрана отрасль {code} {title}: {why or works.next_step(agreed['works'], passes.get((name, code), []))}"
+        choice = code and f"Выбрана отрасль {code} {title}: {why or ''}"
+        if code and not why:
+            done, own = passes.get((name, code), []), accepted(name, agreed)
+            choice += works.next_step(agreed["works"], done, own)
+            if works.progress(agreed["works"], done, own)[1]:
+                choice += f". {stops.next_step(agreed, works.confirmed(done), answers_of(stopped, (name, code)))}"
         outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
         out.append(decide.next_step(name, found, empty, outside, choice))
     return "\n".join(out)
@@ -890,7 +974,7 @@ def check():
     same_math = not differs("decide.py")  # новый расчёт из PR ещё не действует, прежние итоги им не проверить
     problems += check_evidence(same_math)
     # с новым кодом сбора прежние ответы могут считаться устаревшими
-    if agreed and same_math and not any(differs(name) for name in ("run.py", "agents.py", "pages.py", "works.py")):
+    if agreed and same_math and not any(differs(name) for name in ("run.py", "agents.py", "pages.py", "stops.py", "works.py")):
         files = attempt("таблица", lambda: table_files(agreed))  # на GitHub таблицы нет, но посчитаться по ответам она должна
         if files and any((ROOT / "results").glob("*.csv")):
             attempt("таблица", lambda: compare(files))
@@ -928,7 +1012,7 @@ def check_evidence(same_math):
     latest = {key: digest for digest, key in (line.split(" ", 1) for line in
               (ledger.read_text("utf8").splitlines() if ledger.exists() else []))}
     problems = [f"ответ {key} удалён" for key in latest if not (folder / f"{key}.json").exists()]
-    for path in sorted((*folder.glob("*/*/*.json"), *folder.glob("*/*/works/*.json"), *folder.glob("*/traps.json"))):
+    for path in sorted(folder.rglob("*.json")):
         key, c = path.relative_to(folder).with_suffix("").as_posix(), read_json(path)
         if latest.get(key) != sha(path.read_bytes()):
             problems.append(f"ответ {key} записан не программой")
@@ -978,6 +1062,8 @@ def main(argv):
             return bool(problems)
         elif command == "collect":
             collect(int(args[0]) if args else 1)
+        elif command == "stops":
+            collect_stops(int(args[0]) if args else 1)
         elif command == "works":
             collect_works()
         elif command in ("load", "table", "traps", "reasons", "control"):

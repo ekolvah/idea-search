@@ -17,22 +17,22 @@
 
 ## 2. Этап 5
 
-- [ ] 2.1 `works.progress`, `works.next_pass`, `works.next_step`, `works.validated`: свой предел отрасли (решение 6); проверка: `test_accepted_list`,
+- [x] 2.1 `works.progress`, `works.next_pass`, `works.next_step`, `works.validated`: свой предел отрасли (решение 6); проверка: `test_accepted_list`,
   `test_accepted_limit_is_validated`, `test_completeness`
-- [ ] 2.2 Общая проверка вопросов о работе из `works.validated`, `stops.validated` и `run.rules` (решение 2); проверка:
+- [x] 2.2 Общая проверка вопросов о работе из `works.validated`, `stops.validated` и `run.rules` (решение 2); проверка:
   `test_stop_rules_are_validated`, прежние проверки правил этапа 4
-- [ ] 2.3 `stops.outcome`, `stops.queue` (решения 4, 5); проверка: `test_outcome`, `test_queue_order`
-- [ ] 2.4 Общие проверки страны из `collect_works`, `stops.left`, `run.fill` общий для двух этапов, `run.collect_stops`, `run.current_stops`, команда в `main` и в справке: сбор, запись, сбои, цена (решения 1, 3, 4); проверка:
+- [x] 2.3 `stops.outcome`, `stops.queue` (решения 4, 5); проверка: `test_outcome`, `test_queue_order`
+- [x] 2.4 Общие проверки страны из `collect_works`, `stops.left`, `run.fill` общий для двух этапов, `run.collect_stops`, `run.current_stops`, команда в `main` и в справке: сбор, запись, сбои, цена (решения 1, 3, 4); проверка:
   `test_question_differs_only_by_work`, `test_requested_number_is_collected`, `test_unconfirmed_work_is_not_asked`,
   `test_stops_need_enough_works`, `test_stops_need_a_usable_industry`, `test_stops_skip_a_country_without_choice`, `test_failed_stop_is_recorded`, `test_stopped_work_is_not_asked_again`,
   `test_changed_stop_expires_only_its_answers`, прежние тесты сбора
-- [ ] 2.5 Общие функции столбцов ответа в `works.py`, столбцы, происхождение, `next_steps`, `reasons`, `check_evidence` (решения 3, 5); проверка: `test_every_confirmed_work_has_an_outcome`,
+- [x] 2.5 Общие функции столбцов ответа в `works.py`, столбцы, происхождение, `next_steps`, `reasons`, `check_evidence` (решения 3, 5); проверка: `test_every_confirmed_work_has_an_outcome`,
   `test_argument_does_not_change_the_outcome`, `test_status_leads_through_the_stops`, `test_edited_stop_answer_is_reported`,
   `test_stop_answers_are_in_the_bill`
-- [ ] 2.6 Документы: `README.md` (этап 5, команда, файлы, столбцы), `CLAUDE.md` (стопы 9, 22, 30, 45; список принят; «сам приводит клиентов»
+- [x] 2.6 Документы: `README.md` (этап 5, команда, файлы, столбцы), `CLAUDE.md` (стопы 9, 22, 30, 45; список принят; «сам приводит клиентов»
   проверяем на этапе 5), `docs/README.md`, `docs/13-selection-criteria.md` (какие стопы спрашивает программа), `docs/28-agent-architecture.md`
   (статус, раздел решения); проверка: `git grep -n "проверяем на этапе 4\|стоп на этапе 4\|5–6 — нет" -- README.md docs CLAUDE.md` ничего не находит
-- [ ] 2.7 Закоммитить группу с отметками
+- [x] 2.7 Закоммитить группу с отметками
 
 ## 3. Verify
 

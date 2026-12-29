@@ -10,6 +10,7 @@ SETTINGS = {"works.max": NUMBER, "works.searches": NUMBER, "works.new_allowed.va
             "works.least.value": NUMBER, "works.least.why": TEXT, "works.passes": (list,), "works.facts": (list,)}
 STEP = dict.fromkeys(("id", "why", "ask"), TEXT)
 FACT = dict.fromkeys(("id", "quote_has", "ask", "yes", "no"), TEXT)
+ANSWER_COLUMNS = ("", "_why", "_quote", "_url")  # ответ, почему такой, цитата, адрес страницы
 FIRST_COLUMNS, LAST_COLUMNS = ("country", "code", "industry", "work", "confirmed"), ("passes", "other_names", "at")
 SEARCH = (
     "\nSearch the web, at most {limit} searches, and open the pages you rely on. List up to {most} different works. A work is a "
@@ -33,32 +34,50 @@ def validated(agreed):
     """Правила этапа 4 в общем словаре правил. Ошибка называет файл и поле."""
     need(RULES[0], agreed, SETTINGS)
     task = agreed["works"]
-    for field, value, least in (("max", task["max"], 1), ("searches", task["searches"], 1), ("least.value", task["least"]["value"], 1),
-                                ("new_allowed.value", task["new_allowed"]["value"], 0)):
+    for field, value, least in (("max", task["max"], 1), ("searches", task["searches"], 1), ("least.value", task["least"]["value"], 1)):
         if value < least:
             raise ValueError(f"{RULES[0]}: в поле works.{field} число меньше {least}")
-    if task["new_allowed"]["value"] > 100:
-        raise ValueError(f"{RULES[0]}: в поле works.new_allowed.value больше 100 процентов")
-    for field, least, fields in (("passes", 2, STEP), ("facts", 1, FACT)):
-        place = f"{RULES[0]}, works.{field}"
-        if len(task[field]) < least:
-            raise ValueError(f"{place}: нужно не меньше {least}")
-        for item in task[field]:
-            need(place, item, fields)
-            if not re.fullmatch(r"[a-z][a-z0-9_]*", item["id"]):
-                raise ValueError(f"{place}: id {item['id']} — нужны строчные латинские буквы, цифры и знак _")
-        unique(place, "id", [item["id"] for item in task[field]])
-        unique(place, "ask", [item["ask"] for item in task[field]])
+    percent(RULES[0], "works.new_allowed.value", task["new_allowed"]["value"])
+    for name, country in agreed["countries"].items():
+        if "new_allowed" in country.get("chosen", {}):
+            place = f"{COUNTRIES}{name}.yaml, chosen"
+            need(place, country["chosen"], {"new_allowed.value": NUMBER, "new_allowed.why": TEXT})
+            percent(place, "new_allowed.value", country["chosen"]["new_allowed"]["value"])
+    listed(f"{RULES[0]}, works.passes", task["passes"], STEP, 2)
     place = f"{RULES[0]}, works.facts"
+    questions(place, task["facts"], FACT, 1)
     unique(place, "столбец", header(task))
     for fact in task["facts"]:
-        if "{work}" not in fact["ask"]:
-            raise ValueError(f"{place}: в поле ask у {fact['id']} нет места для имени работы: {{work}}")
         try:
             re.compile(fact["quote_has"])
         except re.error as error:
             raise ValueError(f"{place}: поле quote_has у {fact['id']} не читается: {error}") from None
     return agreed
+
+
+def percent(place, field, value):
+    if not 0 <= value <= 100:
+        raise ValueError(f"{place}: в поле {field} нужно число от 0 до 100")
+
+
+def listed(place, items, fields, least):
+    """Список правил: поля на месте, id годится в имя столбца и файла, повторов нет."""
+    if len(items) < least:
+        raise ValueError(f"{place}: нужно не меньше {least}")
+    for item in items:
+        need(place, item, fields)
+        if not re.fullmatch(r"[a-z][a-z0-9_]*", item["id"]):
+            raise ValueError(f"{place}: id {item['id']} — нужны строчные латинские буквы, цифры и знак _")
+    for field in ("id", "ask"):
+        unique(place, field, [item[field] for item in items])
+
+
+def questions(place, items, fields, least):
+    """Вопросы о работе: то же, и в каждом есть место для её имени."""
+    listed(place, items, fields, least)
+    for item in items:
+        if "{work}" not in item["ask"]:
+            raise ValueError(f"{place}: в поле ask у {item['id']} нет места для имени работы: {{work}}")
 
 
 # ---------- задания агентам ----------
@@ -155,8 +174,14 @@ def proven(row):
 
 # ---------- полнота ----------
 
-def progress(task, done):
-    """(что дал последний проход, достаточно ли работ). Считаем только подтверждённые: названное без доказательства — не находка."""
+def confirmed(done):
+    """Имена подтверждённых работ. Только о них спрашивают дальше."""
+    return [row["name"] for row in merged(done) if proven(row)]
+
+
+def progress(task, done, own=None):
+    """(что дал последний проход, достаточно ли работ). Считаем только подтверждённые: названное без доказательства — не находка.
+    own — предел новых, который человек принял для этой отрасли вместо общего."""
     rows = merged(done)
     shown = f"Проходов {len(done)}, работ {len(rows)}, подтверждено {sum(bool(proven(r)) for r in rows)}"
     if len(done) < 2:
@@ -165,26 +190,29 @@ def progress(task, done):
     last = [r for r in rows if done[-1]["question"] in r["passes"]]
     good = [r for r in last if proven(r)]
     new, allowed = sum(r["name"] not in before for r in good), task["new_allowed"]["value"]
+    limits = f"общий предел {allowed}%, свой предел этой отрасли {own['value']}%" if own else f"предел {allowed}%"
     unproven = sum(r["passes"] == [done[-1]["question"]] and not proven(r) for r in last)
-    shown += (f". Последний проход: новых {new} из {len(good)} подтверждённых, предел {allowed}%, "
+    shown += (f". Последний проход: новых {new} из {len(good)} подтверждённых, {limits}, "
               f"новых без доказательства: {unproven}")
     if len(good) < task["least"]["value"]:
         return f"{shown}. Подтверждённых меньше {task['least']['value']}, полнота неизвестна", False
-    return shown, 100 * new <= allowed * len(good)
+    share = 100 * new / len(good)
+    if own and allowed < share <= own["value"]:
+        shown += f". Список принял человек: {own['why'].rstrip('.')}"
+    return shown, share <= (own["value"] if own else allowed)
 
 
-def next_pass(task, done):
+def next_pass(task, done, own=None):
     """Проход, который пора собирать; None — работ достаточно или проходы кончились."""
-    return None if len(done) == len(task["passes"]) or progress(task, done)[1] else task["passes"][len(done)]
+    return None if len(done) == len(task["passes"]) or progress(task, done, own)[1] else task["passes"][len(done)]
 
 
-def next_step(task, done):
-    """Что дали проходы и что дальше."""
-    shown, enough = progress(task, done)
+def next_step(task, done, own=None):
+    """Что дали проходы и что дальше. Что делать с готовым списком, говорит следующий этап."""
+    shown, enough = progress(task, done, own)
     if enough:
-        return (f"{shown}. Работ собрано достаточно, они в results/works.csv. Программы для "
-                "следующего этапа ещё нет")
-    if next_pass(task, done):
+        return f"{shown}. Работ собрано достаточно, они в results/works.csv"
+    if next_pass(task, done, own):
         return f"{shown}. Дальше: python run.py works"
     return f"{shown}. Проходы кончились. Дальше: PR с новым проходом в {RULES[0]}, works.passes"
 
@@ -192,7 +220,29 @@ def next_step(task, done):
 # ---------- таблица ----------
 
 def header(task):
-    return [*FIRST_COLUMNS, *(f"{f['id']}{part}" for f in task["facts"] for part in ("", "_why", "_quote", "_url")), *LAST_COLUMNS]
+    return [*FIRST_COLUMNS, *answer_header(task["facts"]), *LAST_COLUMNS]
+
+
+def answer_header(items):
+    return [f"{item['id']}{part}" for item in items for part in ANSWER_COLUMNS]
+
+
+def answer_cells(name, proof):
+    """Четыре столбца одного ответа."""
+    page, why = proof["pages"][-1] if proof["pages"] else {}, reason(proof)
+    return dict(zip(answer_header([{"id": name}]), (
+        proof["answer"], "в цитате нет числа" if why == INCOMPLETE else why, page.get("quote", ""), page.get("url", "")), strict=True))
+
+
+def answer_origins(name, source, searched):
+    """Откуда взяты четыре столбца одного ответа."""
+    return dict(zip(answer_header([{"id": name}]), (
+        (PAGE, source + searched), (ESTIMATE, f"{source}: почему такой ответ"), (PAGE, f"{source}: цитата проверяющего"),
+        (PAGE, f"{source}: адрес страницы")), strict=True))
+
+
+def searched(country):
+    return f"; где искали: {COUNTRIES}{country}.yaml, search_sites"
 
 
 def rows(industry, done):
@@ -203,9 +253,7 @@ def rows(industry, done):
                "confirmed": YES if proven(work) else UNKNOWN, "passes": ", ".join(work["passes"]),
                "other_names": "; ".join(name for name in work["names"] if name != work["name"]), "at": work["at"]}
         for name, proof in work["facts"].items():
-            page, why = proof["pages"][-1] if proof["pages"] else {}, reason(proof)
-            row |= {name: proof["answer"], f"{name}_why": "в цитате нет числа" if why == INCOMPLETE else why,
-                    f"{name}_quote": page.get("quote", ""), f"{name}_url": page.get("url", "")}
+            row |= answer_cells(name, proof)
         out.append(row)
     return out
 
@@ -215,14 +263,12 @@ def columns(agreed):
     out, rule = [], f"{RULES[0]}, works"
     for name, country in agreed["countries"].items():
         own = f"{COUNTRIES}{name}.yaml"
-        listed, searched = f"{country['classification']}: {own}, list_files", f"; где искали: {own}, search_sites"
-        named = f"{rule}.passes: назвал агент{searched}"
-        found = {"country": (GUESS, own), "code": (STATISTICS, listed), "industry": (STATISTICS, listed), "work": (ESTIMATE, named),
+        codes = f"{country['classification']}: {own}, list_files"
+        named = f"{rule}.passes: назвал агент{searched(name)}"
+        found = {"country": (GUESS, own), "code": (STATISTICS, codes), "industry": (STATISTICS, codes), "work": (ESTIMATE, named),
                  "confirmed": (ESTIMATE, f"{rule}.facts: yes — доказан хотя бы один факт")}
         for fact in agreed["works"]["facts"]:
-            source = f"{rule}.facts, {fact['id']}"
-            found |= {fact["id"]: (PAGE, source + searched), f"{fact['id']}_why": (ESTIMATE, f"{source}: почему такой ответ"),
-                      f"{fact['id']}_quote": (PAGE, f"{source}: цитата проверяющего"), f"{fact['id']}_url": (PAGE, f"{source}: адрес страницы")}
+            found |= answer_origins(fact["id"], f"{rule}.facts, {fact['id']}", searched(name))
         found |= {"passes": (ESTIMATE, f"{rule}.passes: какие проходы назвали работу"),
                   "other_names": (ESTIMATE, f"{named}; одинаковость решил сопоставитель"),
                   "at": (ESTIMATE, "дата последнего прохода, который назвал работу")}

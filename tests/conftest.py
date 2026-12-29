@@ -288,5 +288,5 @@ def edit(project, change, name="questions"):
     path = project / f"rules/{name}.yaml"
     rules = yaml.safe_load(path.read_text("utf8"))
     change(rules)
-    path.write_text(yaml.safe_dump(rules, allow_unicode=True), "utf8", newline="\n")
+    path.write_text(yaml.safe_dump(rules, allow_unicode=True, sort_keys=False), "utf8", newline="\n")
     merge(project)

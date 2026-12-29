@@ -79,7 +79,7 @@ def outcomes(project):
 def test_stop_rules_are_validated(counted, capsys, change, shown):
     edit(counted, change)
     capsys.readouterr()
-    assert run.main(["status"]) == 1
+    assert run.main(["table"]) == 1
     error = capsys.readouterr().err
     assert "rules/questions.yaml" in error and shown in error
 
@@ -155,7 +155,7 @@ def test_requested_number_is_collected(listed, monkeypatch, capsys):
         assert "yes" in line and "$1.50" in line
     assert LEFT.format(18, 15) in shown and MORE in shown
     written = [*(listed / "evidence/us/56172/stops").rglob("*.json")]
-    assert len(written) == 2 and all(path.name in run.store().sent[-1] for path in written)
+    assert len(written) == 2 and {path.relative_to(listed / "evidence").as_posix() for path in written} <= {*run.store().sent[-1]}
     assert run.check() == []
 
 
@@ -269,6 +269,7 @@ def test_changed_stop_expires_only_its_answers(listed, monkeypatch):
     assert LEFT.format(12, 15) in run.status()
     industries = len(run.current_cells(run.rules()))
     edit(listed, lambda r: r["stops"][1].update(no="another meaning of no: {work}."))
+    run.table()
     assert LEFT.format(14, 15) in run.status()
     assert len(run.current_cells(run.rules())) == industries
     assert len(run.current_passes(run.rules())["us", "56172"]) == 2
