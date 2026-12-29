@@ -179,9 +179,13 @@ def confirmed(done):
     return [row["name"] for row in merged(done) if proven(row)]
 
 
-def progress(task, done, own=None):
-    """(что дал последний проход, достаточно ли работ). Считаем только подтверждённые: названное без доказательства — не находка.
-    own — предел новых, который человек принял для этой отрасли вместо общего."""
+def terms(agreed, country):
+    """Правила этапа 4 для одной страны. own — предел новых, который человек принял для её отрасли; None — действует общий."""
+    return {**agreed["works"], "own": agreed["countries"][country].get("chosen", {}).get("new_allowed")}
+
+
+def progress(task, done):
+    """(что дал последний проход, достаточно ли работ). Считаем только подтверждённые: названное без доказательства — не находка."""
     rows = merged(done)
     shown = f"Проходов {len(done)}, работ {len(rows)}, подтверждено {sum(bool(proven(r)) for r in rows)}"
     if len(done) < 2:
@@ -189,7 +193,7 @@ def progress(task, done, own=None):
     before = {r["name"] for r in merged(done[:-1]) if proven(r)}
     last = [r for r in rows if done[-1]["question"] in r["passes"]]
     good = [r for r in last if proven(r)]
-    new, allowed = sum(r["name"] not in before for r in good), task["new_allowed"]["value"]
+    new, allowed, own = sum(r["name"] not in before for r in good), task["new_allowed"]["value"], task["own"]
     limits = f"общий предел {allowed}%, свой предел этой отрасли {own['value']}%" if own else f"предел {allowed}%"
     unproven = sum(r["passes"] == [done[-1]["question"]] and not proven(r) for r in last)
     shown += (f". Последний проход: новых {new} из {len(good)} подтверждённых, {limits}, "
@@ -202,17 +206,17 @@ def progress(task, done, own=None):
     return shown, share <= (own["value"] if own else allowed)
 
 
-def next_pass(task, done, own=None):
+def next_pass(task, done):
     """Проход, который пора собирать; None — работ достаточно или проходы кончились."""
-    return None if len(done) == len(task["passes"]) or progress(task, done, own)[1] else task["passes"][len(done)]
+    return None if len(done) == len(task["passes"]) or progress(task, done)[1] else task["passes"][len(done)]
 
 
-def next_step(task, done, own=None):
+def next_step(task, done):
     """Что дали проходы и что дальше. Что делать с готовым списком, говорит следующий этап."""
-    shown, enough = progress(task, done, own)
+    shown, enough = progress(task, done)
     if enough:
         return f"{shown}. Работ собрано достаточно, они в results/works.csv"
-    if next_pass(task, done, own):
+    if next_pass(task, done):
         return f"{shown}. Дальше: python run.py works"
     return f"{shown}. Проходы кончились. Дальше: PR с новым проходом в {RULES[0]}, works.passes"
 
@@ -220,24 +224,24 @@ def next_step(task, done, own=None):
 # ---------- таблица ----------
 
 def header(task):
-    return [*FIRST_COLUMNS, *answer_header(task["facts"]), *LAST_COLUMNS]
+    return [*FIRST_COLUMNS, *answer_header(f["id"] for f in task["facts"]), *LAST_COLUMNS]
 
 
-def answer_header(items):
-    return [f"{item['id']}{part}" for item in items for part in ANSWER_COLUMNS]
+def answer_header(ids):
+    return [f"{id}{part}" for id in ids for part in ANSWER_COLUMNS]
 
 
 def answer_cells(name, proof):
     """Четыре столбца одного ответа."""
     page, why = proof["pages"][-1] if proof["pages"] else {}, reason(proof)
-    return dict(zip(answer_header([{"id": name}]), (
+    return dict(zip(answer_header([name]), (
         proof["answer"], "в цитате нет числа" if why == INCOMPLETE else why, page.get("quote", ""), page.get("url", "")), strict=True))
 
 
-def answer_origins(name, source, searched):
+def answer_origins(name, source, country):
     """Откуда взяты четыре столбца одного ответа."""
-    return dict(zip(answer_header([{"id": name}]), (
-        (PAGE, source + searched), (ESTIMATE, f"{source}: почему такой ответ"), (PAGE, f"{source}: цитата проверяющего"),
+    return dict(zip(answer_header([name]), (
+        (PAGE, source + searched(country)), (ESTIMATE, f"{source}: почему такой ответ"), (PAGE, f"{source}: цитата проверяющего"),
         (PAGE, f"{source}: адрес страницы")), strict=True))
 
 
@@ -268,7 +272,7 @@ def columns(agreed):
         found = {"country": (GUESS, own), "code": (STATISTICS, codes), "industry": (STATISTICS, codes), "work": (ESTIMATE, named),
                  "confirmed": (ESTIMATE, f"{rule}.facts: yes — доказан хотя бы один факт")}
         for fact in agreed["works"]["facts"]:
-            found |= answer_origins(fact["id"], f"{rule}.facts, {fact['id']}", searched(name))
+            found |= answer_origins(fact["id"], f"{rule}.facts, {fact['id']}", name)
         found |= {"passes": (ESTIMATE, f"{rule}.passes: какие проходы назвали работу"),
                   "other_names": (ESTIMATE, f"{named}; одинаковость решил сопоставитель"),
                   "at": (ESTIMATE, "дата последнего прохода, который назвал работу")}

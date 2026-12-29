@@ -1,9 +1,6 @@
 """Этап 5: стопы и доводы против. Останавливает только доказанное «нет», доводы взвешивает человек."""
-import re
-
 import pytest
-import yaml
-from conftest import FIVE, QUOTE, WORK_QUOTE, choose, collected, edit, finished, merge, open_only, others, proven, rows_of, trace
+from conftest import FIVE, QUOTE, UNUSABLE, WORK_QUOTE, choose_unusable, collected, edit, price, proven, rows_of, trace
 from test_table import second_country
 
 import run
@@ -27,10 +24,8 @@ class Panel:
 
     def __call__(self, prompt, tools, schema, model):
         if tools:
-            rules = yaml.safe_load((run.ROOT / "rules/questions.yaml").read_text("utf8"))
-            self.asked.append(next(
-                ((work, q["id"]) for section in ("stops", "against") for q in rules[section] for work in FIVE
-                 if q["ask"].replace("{work}", work) in prompt), ("?", "?")))
+            self.asked.append(next((work, q["id"]) for q in stops.questions(run.rules()) for work in FIVE
+                                   if q["ask"].replace("{work}", work) in prompt))
             self.prompts.append(prompt)
             if self.asked[-1] in self.broken:
                 raise run.AgentFailed("обрыв", [trace(searches=())])
@@ -113,15 +108,9 @@ def test_stops_need_enough_works(chosen, monkeypatch, capsys):
     assert panel.asked == []
 
 
-@pytest.mark.parametrize("code, why", [("238", "not_shrinking"), ("closed", "не собрана"), ("early", "run.py collect"),
-                                       (None, "chosen")])
+@pytest.mark.parametrize("code, why", [*UNUSABLE, (None, "chosen"), ("early", "run.py collect")])
 def test_stops_need_a_usable_industry(counted, monkeypatch, capsys, code, why):
-    if code != "early":
-        open_only(counted, 3 if code == "238" else 1)
-        finished(counted, monkeypatch)
-    codes = {"closed": next(c for c in ("238", "711") if c not in others()) if code == "closed" else None, "early": "56172"}
-    choose(counted, codes.get(code, code))
-    merge(counted)
+    choose_unusable(counted, monkeypatch, code)
     panel = seat(monkeypatch)
     capsys.readouterr()
     assert run.main(["stops"]) == 1
@@ -131,11 +120,7 @@ def test_stops_need_a_usable_industry(counted, monkeypatch, capsys, code, why):
 
 def test_stops_skip_a_country_without_choice(listed, monkeypatch):
     second_country(listed, monkeypatch)
-    path = listed / "rules/countries/ca.yaml"
-    rule = yaml.safe_load(path.read_text("utf8"))
-    del rule["chosen"]
-    path.write_text(yaml.safe_dump(rule, allow_unicode=True), "utf8", newline="\n")
-    merge(listed)
+    edit(listed, lambda r: r.pop("chosen"), "countries/ca")
     assert run.main(["load"]) == 0
     panel = seat(monkeypatch)
     assert run.main(["stops"]) == 0
@@ -248,17 +233,13 @@ def test_status_leads_through_the_stops(listed, monkeypatch):
 
 
 def test_stop_answers_are_in_the_bill(listed, monkeypatch, capsys):
-    def bill():
-        capsys.readouterr()
-        assert run.main(["reasons"]) == 0
-        return capsys.readouterr().out
-    cost = re.compile(r"цена: \$([\d.]+)")
-    before = float(cost.search(bill())[1])
+    before = price(capsys)
     seat(monkeypatch)
     assert run.main(["stops", "2"]) == 0
-    shown = bill()
-    assert round(float(cost.search(shown)[1]) - before, 2) == 3
-    assert "scales" in shown and "no_licence" in shown
+    assert round(price(capsys) - before, 2) == 3
+    assert run.main(["reasons"]) == 0
+    shown = capsys.readouterr().out.splitlines()
+    assert "scales: 1" in shown and "no_licence: 1" in shown
 
 
 # ---------- метки и сверка ----------

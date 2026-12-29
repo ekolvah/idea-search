@@ -290,3 +290,28 @@ def edit(project, change, name="questions"):
     change(rules)
     path.write_text(yaml.safe_dump(rules, allow_unicode=True, sort_keys=False), "utf8", newline="\n")
     merge(project)
+
+
+UNUSABLE = [("99999", "нет в списке"), ("238", "not_shrinking"), ("711", "enough_firms"), ("closed", "не собрана")]
+
+
+def choose_unusable(project, monkeypatch, code):
+    """Собрать пробу и выбрать отрасль, для которой работы собирать нельзя. closed — ещё не открытая, early — проба не собрана."""
+    if code == "early":
+        choose(project, "56172")
+        merge(project)
+        return "56172"
+    open_only(project, 3 if code in ("238", "711") else 1)
+    finished(project, monkeypatch)
+    if code == "closed":
+        code = next(c for c in ("238", "711") if c not in others())
+    choose(project, code)
+    merge(project)
+    return code
+
+
+def price(capsys):
+    """Цена всех действующих ответов, как её печатает reasons."""
+    capsys.readouterr()
+    assert run.main(["reasons"]) == 0
+    return float(re.search(r"цена: \$([\d.]+)", capsys.readouterr().out)[1])

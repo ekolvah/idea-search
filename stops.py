@@ -1,9 +1,9 @@
 """Этап 5: стопы и доводы против для работ выбранной отрасли. Только расчёты: агентов запускает и ответы пишет run.py."""
 import collections
-import hashlib
 
 import works
 from decide import ABSENT, ESTIMATE, NO, QUESTION, RULES, UNKNOWN, YES, need, overall, unique
+from storage import sha
 
 STOPPED, PASSED, UNCLEAR = "стоп", "проходит", "неизвестно"
 SECTIONS = {"stops": 1, "against": 0}  # раздел правил -> сколько в нём вопросов самое меньшее
@@ -28,7 +28,7 @@ def questions(agreed):
 
 def place(work, question):
     """Место ответа внутри папки отрасли. Имя работы длинное и на двух языках, в путь Windows не годится: берём отпечаток."""
-    return f"stops/{hashlib.sha256(work.encode('utf8')).hexdigest()[:12]}/{question}"
+    return f"stops/{sha(work.encode('utf8'))[:12]}/{question}"
 
 
 def outcome(answers):
@@ -78,7 +78,7 @@ def next_step(agreed, confirmed, cells):
 
 def header(agreed):
     """Столбцы, которые этап 5 добавляет к таблице работ."""
-    return ["outcome", *works.answer_header(questions(agreed))]
+    return ["outcome", *works.answer_header(q["id"] for q in questions(agreed))]
 
 
 def rows(agreed, listed, cells):
@@ -102,6 +102,6 @@ def columns(agreed):
         found = {"outcome": (ESTIMATE, f"{RULES[0]}, stops: «{STOPPED}» — доказано хотя бы одно «нет»")}
         for section in SECTIONS:
             for question in agreed[section]:
-                found |= works.answer_origins(question["id"], f"{RULES[0]}, {section}, {question['id']}", works.searched(name))
+                found |= works.answer_origins(question["id"], f"{RULES[0]}, {section}, {question['id']}", name)
         out += [{"country": name, "column": column, "kind": kind, "source": source} for column, (kind, source) in found.items()]
     return out

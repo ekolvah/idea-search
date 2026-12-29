@@ -628,7 +628,7 @@ def collect_works():
         rows, bad, written = listed(agreed), [], []
         with recorded(agreed, written):
             for country, code, why, done in picked(agreed):
-                step = None if why else works.next_pass(agreed["works"], done, accepted(country, agreed))
+                step = None if why else works.next_pass(works.terms(agreed, country), done)
                 if why:
                     bad.append(f"{country}: {why}")
                 if step is None:
@@ -656,12 +656,12 @@ def collect_stops(count=1):
         agreed = begin()
         rows, ready, bad, written = listed(agreed), {}, [], []
         for country, code, why, done in picked(agreed):
-            own = accepted(country, agreed)
-            if why or not works.progress(agreed["works"], done, own)[1]:
-                bad.append(f"{country}: {why or works.next_step(agreed['works'], done, own)}")
+            task = works.terms(agreed, country)
+            if why or not works.progress(task, done)[1]:
+                bad.append(f"{country}: {why or works.next_step(task, done)}")
             else:
                 ready[country, code] = works.confirmed(done)
-        ours = current_stops(agreed)
+        ours = current_stops(agreed, current_passes(agreed))
 
         def left():
             return failed_last({(*key, place): (rows[key], works.about(question, name), name) for key, names in ready.items()
@@ -680,10 +680,10 @@ def collect_stops(count=1):
         raise Stop("; ".join(bad))
 
 
-def current_stops(agreed):
+def current_stops(agreed, passes):
     """Действующие ответы о подтверждённых работах: (страна, код, место) -> ответ."""
     rows, out = listed(agreed), {}
-    for key, done in current_passes(agreed).items():
+    for key, done in passes.items():
         for name in works.confirmed(done):
             for question in stops.questions(agreed):
                 place = stops.place(name, question["id"])
@@ -695,7 +695,7 @@ def current_stops(agreed):
 
 def answers_of(ours, key):
     """Ответы одной отрасли: место -> ответ."""
-    return {place: cell for (*industry, place), cell in ours.items() if tuple(industry) == key}
+    return {place: cell for (country, code, place), cell in ours.items() if (country, code) == key}
 
 
 def picked(agreed):
@@ -707,11 +707,6 @@ def picked(agreed):
         code, why = chosen(country, found, agreed)
         if code:
             yield country, code, decide.unready(country, found, empty) or why, passes.get((country, code), [])
-
-
-def accepted(country, agreed):
-    """Предел новых работ, который человек принял для выбранной отрасли; None — действует общий."""
-    return agreed["countries"][country].get("chosen", {}).get("new_allowed")
 
 
 def chosen(country, found, agreed):
@@ -803,7 +798,8 @@ def reasons():
         print(f"  {number:3} пустых — {why}")
     groups = [(f"products.{f['id']}", [p[f["id"]] for p in named if f["id"] in p]) for f in agreed["products"]["facts"]]
     groups += [(q["id"], [c for (*_, id), c in ours.items() if id == q["id"]]) for q in agreed["questions"]]
-    stopped = current_stops(agreed)
+    passes = current_passes(agreed)
+    stopped = current_stops(agreed, passes)
     groups += [(q["id"], [c for c in stopped.values() if c["question"] == q["id"]]) for q in stops.questions(agreed)]
     for title, answers in groups:
         found = collections.Counter((c["answer"], reason(c)) for c in answers)
@@ -811,7 +807,7 @@ def reasons():
         for (answer, why), number in found.most_common():
             print(f"  {number:3} {answer} — {why}")
     lost = failures()
-    collected = [*ours.values(), *stopped.values(), *(c for done in current_passes(agreed).values() for c in done)]
+    collected = [*ours.values(), *stopped.values(), *(c for done in passes.values() for c in done)]
     judged = [t[role] for asked in asked_traps(agreed).values() for t in asked for role in ("verifier", "recheck") if role in t]
     kept = decide.cost([*(b for c in collected for b in bills(c)), *judged, *(t for r in judged for t in r.get("lost", []))])
     print(f"цена: ${kept:.2f} и ещё ${decide.cost(t for f in lost for t in f['spent']):.2f} на сбои; "
@@ -855,8 +851,9 @@ def table_files(agreed):
     """Таблицы отраслей и работ, ответы с цитатами и откуда взят каждый столбец."""
     ours, origins, work_origins = current_cells(agreed), decide.columns(agreed), [*works.columns(agreed), *stops.columns(agreed)]
     made, header, rows = industries(agreed, ours), [*works.header(agreed["works"]), *stops.header(agreed)], listed(agreed)
-    stopped = current_stops(agreed)
-    work_rows = [r for key, done in current_passes(agreed).items()
+    passes = current_passes(agreed)
+    stopped = current_stops(agreed, passes)
+    work_rows = [r for key, done in passes.items()
                  for r in stops.rows(agreed, works.rows(rows[key], done), answers_of(stopped, key))]
     for names, known in ((made[0], origins), (header, work_origins)):
         unknown = sorted({*names} - {c["column"] for c in known})
@@ -896,16 +893,17 @@ def standing(agreed):
 
 def next_steps(agreed):
     """По строке на страну: что собрано и что дальше."""
-    out, passes, stopped = [], current_passes(agreed), current_stops(agreed)
+    out, passes = [], current_passes(agreed)
+    stopped = current_stops(agreed, passes)
     for name, found, empty in standing(agreed):
         code, why = chosen(name, found, agreed)
         title = next((r["title"] for r in found["rows"] if r["code"] == code), "")
-        choice = code and f"Выбрана отрасль {code} {title}: {why or ''}"
         if code and not why:
-            done, own = passes.get((name, code), []), accepted(name, agreed)
-            choice += works.next_step(agreed["works"], done, own)
-            if works.progress(agreed["works"], done, own)[1]:
-                choice += f". {stops.next_step(agreed, works.confirmed(done), answers_of(stopped, (name, code)))}"
+            done, task = passes.get((name, code), []), works.terms(agreed, name)
+            why = works.next_step(task, done)
+            if works.progress(task, done)[1]:
+                why += f". {stops.next_step(agreed, works.confirmed(done), answers_of(stopped, (name, code)))}"
+        choice = code and f"Выбрана отрасль {code} {title}: {why}"
         outside = max(len((ROOT / f"data/{name}/not_covered.csv").read_text("utf8").splitlines()) - 1, 0)
         out.append(decide.next_step(name, found, empty, outside, choice))
     return "\n".join(out)
@@ -974,7 +972,7 @@ def check():
     same_math = not differs("decide.py")  # новый расчёт из PR ещё не действует, прежние итоги им не проверить
     problems += check_evidence(same_math)
     # с новым кодом сбора прежние ответы могут считаться устаревшими
-    if agreed and same_math and not any(differs(name) for name in ("run.py", "agents.py", "pages.py", "stops.py", "works.py")):
+    if agreed and same_math and not any(differs(name) for name in PROGRAM if name not in ("loaders.py", "storage.py")):
         files = attempt("таблица", lambda: table_files(agreed))  # на GitHub таблицы нет, но посчитаться по ответам она должна
         if files and any((ROOT / "results").glob("*.csv")):
             attempt("таблица", lambda: compare(files))

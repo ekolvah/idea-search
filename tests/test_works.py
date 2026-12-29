@@ -1,11 +1,8 @@
 """Этап 4: работы внутри выбранной отрасли. Проход за запуск, одна работа — одна строка, без доказательства — «неизвестно»."""
-import re
-
 import pytest
-import yaml
 from conftest import (
-    FACTS, FIVE, WORK_QUOTE, choose, collected, edit, empty_cells, finished, hire, merge, open_only, others, proven, rows_of,
-    trace)
+    FACTS, FIVE, UNUSABLE, WORK_QUOTE, choose, choose_unusable, collected, edit, empty_cells, finished, hire, merge, open_only, price,
+    proven, rows_of, trace)
 from test_table import second_country
 
 import run
@@ -91,20 +88,6 @@ def test_status_names_the_chosen_industry(counted, monkeypatch, number):
     assert "открыть следующие" not in shown and "выбирает человек" not in shown
 
 
-UNUSABLE = [("99999", "нет в списке"), ("238", "not_shrinking"), ("711", "enough_firms"), ("closed", "не собрана")]
-
-
-def choose_unusable(project, monkeypatch, code):
-    """Собрать пробу и выбрать отрасль, для которой работы собирать нельзя. closed — ещё не открытая."""
-    open_only(project, 3 if code in ("238", "711") else 1)
-    finished(project, monkeypatch)
-    if code == "closed":
-        code = next(c for c in ("238", "711") if c not in others())
-    choose(project, code)
-    merge(project)
-    return code
-
-
 @pytest.mark.parametrize("code, why", UNUSABLE)
 def test_unusable_choice_is_visible(counted, monkeypatch, code, why):
     code = choose_unusable(counted, monkeypatch, code)
@@ -115,11 +98,7 @@ def test_unusable_choice_is_visible(counted, monkeypatch, code, why):
 
 @pytest.mark.parametrize("code, why", [*UNUSABLE, (None, "chosen"), ("early", "run.py collect")])
 def test_collection_needs_a_usable_industry(counted, monkeypatch, capsys, code, why):
-    if code == "early":  # проба не собрана
-        choose(counted, "56172")
-        merge(counted)
-    else:
-        choose_unusable(counted, monkeypatch, code)
+    choose_unusable(counted, monkeypatch, code)
     crew = hire(monkeypatch, proven(*FIVE))
     assert run.main(["works"]) == 1
     assert why in capsys.readouterr().err
@@ -127,13 +106,6 @@ def test_collection_needs_a_usable_industry(counted, monkeypatch, capsys, code, 
 
 
 # ---------- проход ----------
-
-def price(capsys):
-    """Цена всех действующих ответов, как её печатает reasons."""
-    capsys.readouterr()
-    assert run.main(["reasons"]) == 0
-    return float(re.search(r"цена: \$([\d.]+)", capsys.readouterr().out)[1])
-
 
 def test_one_pass_per_run(chosen, monkeypatch, capsys):
     before = price(capsys)
@@ -149,11 +121,7 @@ def test_one_pass_per_run(chosen, monkeypatch, capsys):
 def test_country_without_a_choice_is_skipped(chosen, monkeypatch):
     """Во второй стране отрасль ещё не выбрана: первой это не мешает."""
     second_country(chosen, monkeypatch)
-    path = chosen / "rules/countries/ca.yaml"
-    rule = yaml.safe_load(path.read_text("utf8"))
-    del rule["chosen"]
-    path.write_text(yaml.safe_dump(rule, allow_unicode=True), "utf8", newline="\n")
-    merge(chosen)
+    edit(chosen, lambda r: r.pop("chosen"), "countries/ca")
     assert run.main(["load"]) == 0
     collected(monkeypatch, proven("Sending invoices"))
     assert current() == ["day"]
@@ -321,12 +289,12 @@ MORE = "Дальше: python run.py works"
 ])
 def test_completeness(project, done, expected, absent):
     merge(project)
-    shown = works.next_step(run.rules()["works"], done)
+    shown = works.next_step(works.terms(run.rules(), "us"), done)
     assert [text for text in expected if text not in shown] == [] and [text for text in absent if text in shown] == [], shown
 
 
 @pytest.mark.parametrize("own, enough", [(34, True), (33, False), (None, False)])
-def test_accepted_list(chosen, monkeypatch, capsys, own, enough):
+def test_accepted_list(chosen, monkeypatch, own, enough):
     """Новых 3 из 9 — 33,3%: больше общего предела. Список достаточен, только если человек принял такую долю для этой отрасли."""
     known, new = proven(*FIVE, "Ironing"), proven("Folding", "Dusting", "Waxing")
     collected(monkeypatch, known, known | new)
