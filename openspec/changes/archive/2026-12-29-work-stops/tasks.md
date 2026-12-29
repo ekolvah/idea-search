@@ -36,16 +36,16 @@
 
 ## 3. Verify
 
-- [ ] 3.1 `/simplify` без аргумента, закоммитить правки
-- [ ] 3.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 3.4 `python run.py check`; проверка: код 0
-- [ ] 3.5 На настоящих ответах, только чтение, без агентов: метки отраслей и трёх проходов прежние, `next_steps` с правилами ветки во временной
+- [x] 3.1 `/simplify` без аргумента, закоммитить правки
+- [x] 3.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 3.4 `python run.py check`; проверка: код 0
+- [x] 3.5 На настоящих ответах, только чтение, без агентов: метки отраслей и трёх проходов прежние, `next_steps` с правилами ветки во временной
   копии говорит, что список принял человек, и называет `python run.py stops` 80 стопов и до 60 доводов
 
 ## 4. Deliver
 
-- [ ] 4.1 `agent-process archive_change work-stops`
+- [x] 4.1 `agent-process archive_change work-stops`
 - [ ] 4.2 `gh pr create --title "feat: work-stops" --body-file <отчёт>`: ссылка на issue 40 без `Closes`, карта сценариев, что изменится в отборе,
   цена сбора
 - [ ] 4.3 `agent-process wait_for_pr <PR>`; замечания — не больше трёх кругов. Слияние включает `auto-merge.yml` после Approve
