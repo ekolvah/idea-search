@@ -39,7 +39,7 @@ from pages import (
 from storage import git_failed, read_json, sha, write, write_json
 
 ROOT = Path(__file__).parent
-PROGRAM = ("run.py", "agents.py", "decide.py", "loaders.py", "pages.py", "storage.py", "works.py")  # меняются только через main, как и правила
+PROGRAM = ("run.py", "agents.py", "decide.py", "loaders.py", "pages.py", "stops.py", "storage.py", "works.py")  # меняются только через main
 LOCK = "evidence.lock"  # два сбора в одной папке взяли бы одну клетку
 
 

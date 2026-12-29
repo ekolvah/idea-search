@@ -8,12 +8,12 @@
 - [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `agents.py`, `run.PROGRAM`, `run.check`, подмены запуска в
   `tests/test_process.py` (решение 7). `test_changed_step_changes_method` меняет строку `structured_output`, она переезжает: случай оставить и
   направить на `agents.py`. Отдельный коммит. Проверка: прежние тесты зелёные, `METHOD_SOURCE` прежний
-- [ ] 1.2 `rules/questions.yaml`: секции `stops` и `against`, текст из решения 2, номера критериев из
+- [x] 1.2 `rules/questions.yaml`: секции `stops` и `against`, текст из решения 2, номера критериев из
   комментариев — в поля `criteria` и `meaning`; `rules/countries/us.yaml`: `chosen.new_allowed`; `stops.py` — заглушки с
   `NotImplementedError`, он записан в `run.PROGRAM`. Помощники `Crew`, `hire`, `chosen`, `collected`, `edit` переезжают из `tests/test_works.py` в
   `tests/conftest.py`, ответы на стопы дают прежние `answering` и `fake_agent`. Тесты из карты в `tests/test_stops.py` и `tests/test_works.py`. Проверка:
   `agent-process check_red` на новые случаи завершился с кодом 0; охранные, зелёные с начала, в него не идут
-- [ ] 1.3 Закоммитить RED с отметками группы
+- [x] 1.3 Закоммитить RED с отметками группы
 
 ## 2. Этап 5
 
