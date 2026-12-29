@@ -14,6 +14,7 @@ import urllib.error
 import pytest
 from conftest import HOME, NAMES, Memory, QUOTE, RECHECKER, alter, facts_file, fake_agent, finished, merge, opened, product, rows_of, trace
 
+import agents
 import decide
 import pages
 import run
@@ -249,7 +250,7 @@ def test_changed_industry_name_makes_answers_stale(answered):
     ("page[:PAGE_CHARS]", "page"), ("urlopen(request, timeout=30)", "urlopen(request, timeout=31)")])
 def test_changed_step_changes_method(tmp_path, monkeypatch, old, new):
     """Правку способа чтения и сверки видно: без решения о версии в том же PR тесты не пройдут."""
-    for name in ("pages", "run"):
+    for name in ("agents", "pages", "run"):
         shutil.copy(HOME / f"{name}.py", tmp_path / f"{name}.py")
         if old in (HOME / f"{name}.py").read_text("utf8"):
             alter(tmp_path / f"{name}.py", old, new)
@@ -720,7 +721,7 @@ def test_trace_is_read_from_agent_output(monkeypatch):
                 use("4", "WebSearch", {"query": "w"}), got("4", broken),
                 use("2", "WebFetch", {"url": "u2"}), use("3", "WebFetch", {"url": "u3"}), got("3", "Error"),
                 got("2", {"code": 403}), RESULT)
-    monkeypatch.setattr(run, "launch", lambda *a: (out, ""))
+    monkeypatch.setattr(agents, "launch", lambda *a: (out, ""))
     reply, seen = run.agent("q", "WebSearch", run.ANSWER, "m")
     assert reply == RESULT["structured_output"]
     assert seen == {"models": ["a", "b"], "cost_usd": 0.05,
@@ -735,7 +736,7 @@ def test_trace_is_read_from_agent_output(monkeypatch):
     lines({**RESULT, "structured_output": {"answer": "yes", "urls": [1]}}),
 ])
 def test_malformed_reply_is_a_failure(monkeypatch, out):
-    monkeypatch.setattr(run, "launch", lambda *a: (out, "нет входа"))
+    monkeypatch.setattr(agents, "launch", lambda *a: (out, "нет входа"))
     with pytest.raises(run.AgentFailed):
         run.agent("q", "", run.ANSWER, "m")
 
@@ -750,7 +751,7 @@ def test_search_that_never_worked_is_a_failure(monkeypatch, result, broken):
     """Иначе сбой поиска закрепился бы как «искали, не нашли»."""
     done = {"type": "user", "tool_use_result": result, "message": {"content": [
         {"type": "tool_result", "tool_use_id": "1", "is_error": broken}]}}
-    monkeypatch.setattr(run, "launch", lambda *a: (lines(SEARCH, done, RESULT), ""))
+    monkeypatch.setattr(agents, "launch", lambda *a: (lines(SEARCH, done, RESULT), ""))
     with pytest.raises(run.AgentFailed, match="поиск не сработал") as error:
         run.agent("q", "WebSearch", run.ANSWER, "m")
     assert error.value.spent[0]["cost_usd"] == 0.05
@@ -763,7 +764,7 @@ def test_search_that_never_worked_is_a_failure(monkeypatch, result, broken):
         {"type": "tool_use", "id": "1", "name": "WebSearch", "input": {"query": "\ud800"}}]}},
 ], ids=["message", "part", "no-input", "surrogate"])
 def test_unknown_output_is_a_failure(monkeypatch, event):
-    monkeypatch.setattr(run, "launch", lambda *a: (lines(event, RESULT), ""))
+    monkeypatch.setattr(agents, "launch", lambda *a: (lines(event, RESULT), ""))
     with pytest.raises(run.AgentFailed, match="не разобран"):
         run.agent("q", "", run.ANSWER, "m")
 
@@ -771,7 +772,7 @@ def test_unknown_output_is_a_failure(monkeypatch, event):
 def test_agent_command(monkeypatch):
     """Без наших файлов и памяти, с журналом работы; инструменты только те, что даны."""
     seen = []
-    monkeypatch.setattr(run, "launch", lambda command, *a: seen.append(command[1:]) or (lines(RESULT), ""))
+    monkeypatch.setattr(agents, "launch", lambda command, *a: seen.append(command[1:]) or (lines(RESULT), ""))
     run.agent("q", "WebSearch,WebFetch", run.ANSWER, "m")
     run.agent("q", "", run.ANSWER, "m")
     common = ["-p", "--safe-mode", "--no-session-persistence", "--model", "m", "--tools"]
@@ -790,7 +791,7 @@ def test_collector_can_open_pages(counted, questions_first, monkeypatch):
 
 def test_agent_that_is_not_installed(tmp_path):
     with pytest.raises(run.AgentFailed, match="не запустился"):
-        run.launch([str(tmp_path / "нет-такой-программы")], "", tmp_path, 5)
+        agents.launch([str(tmp_path / "нет-такой-программы")], "", tmp_path, 5)
 
 
 @pytest.mark.skipif(os.name == "nt", reason="в Windows потомка погибшей обёртки не найти")
@@ -799,7 +800,7 @@ def test_child_of_a_dead_wrapper_is_stopped(tmp_path):
     child = f"import time, pathlib; time.sleep(3); pathlib.Path({str(mark)!r}).touch()"
     parent = f"import subprocess, sys; subprocess.Popen([sys.executable, '-c', {child!r}])"
     with pytest.raises(run.AgentFailed, match="не ответил"):
-        run.launch([sys.executable, "-c", parent], "", tmp_path, 1)
+        agents.launch([sys.executable, "-c", parent], "", tmp_path, 1)
     time.sleep(3)
     assert not mark.exists()
 
@@ -818,7 +819,7 @@ def test_hung_agent_is_stopped_with_its_children(tmp_path):
     parent = f"import subprocess, sys; subprocess.run([sys.executable, '-c', {child!r}])"
     started = time.monotonic()
     with pytest.raises(run.AgentFailed, match="не ответил"):
-        run.launch([sys.executable, "-c", parent], "", tmp_path, 1.5)
+        agents.launch([sys.executable, "-c", parent], "", tmp_path, 1.5)
     assert time.monotonic() - started < 4
     time.sleep(4)
     assert not mark.exists()

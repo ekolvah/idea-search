@@ -5,7 +5,7 @@
 
 ## 1. RED
 
-- [ ] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `agents.py`, `run.PROGRAM`, `run.check`, подмены запуска в
+- [x] 1.1 Перенос без изменения поведения, до RED (§I, исключение для перемещения): `agents.py`, `run.PROGRAM`, `run.check`, подмены запуска в
   `tests/test_process.py` (решение 7). `test_changed_step_changes_method` меняет строку `structured_output`, она переезжает: случай оставить и
   направить на `agents.py`. Отдельный коммит. Проверка: прежние тесты зелёные, `METHOD_SOURCE` прежний
 - [ ] 1.2 `rules/questions.yaml`: секции `stops` и `against`, текст из решения 2, номера критериев из
