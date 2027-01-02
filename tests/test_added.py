@@ -1,6 +1,6 @@
 """Отрасль, которой нет в статистике: человек вписал её в правила страны."""
 import pytest
-from conftest import (add, alter, answering, choose, empty_cells, finished, limits, merge, open_only, others, rows_of)
+from conftest import (add, alter, answering, choose, empty_cells, finished, merge, open_only, others, rows_of)
 
 import decide
 import run
