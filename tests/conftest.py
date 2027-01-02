@@ -59,6 +59,7 @@ def project(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "store", lambda: memory, raising=False)
     shutil.copytree(HOME / "rules", tmp_path / "rules")
     choose(tmp_path, None)  # выбранной отрасли в выдуманном списке нет
+    add(tmp_path, None)
     # большинство тестов не о приёмке пробы: без этого сбор остановился бы на первой же контрольной без сервисов
     alter(tmp_path / "rules/questions.yaml", "control_pass:\n  value: 3", "control_pass:\n  value: 0")
     alter(tmp_path / "rules/questions.yaml", "traps:\n  value: 60", "traps:\n  value: 0")  # ловушкам нужны свои сервисы: test_traps.py
@@ -168,6 +169,14 @@ def choose(project, code):
     path = project / "rules/countries/us.yaml"
     text = re.sub(r"(?m)^chosen:\n(?:(?: .*)?\n)+", "", path.read_text("utf8"))
     path.write_text(text + (f'\nchosen:\n  code: "{code}"\n  why: проверка\n' if code else ""), "utf8", newline="\n")
+
+
+def add(project, code):
+    """Вписать в правила страны отрасль, которой нет в списке; None — убрать вписанные. Действует после merge."""
+    path = project / "rules/countries/us.yaml"
+    text = re.sub(r"(?m)^added:\n(?:(?: .*)?\n)+", "", path.read_text("utf8"))
+    entry = f'\nadded:\n  - code: "{code}"\n    title: Firms that build AI agents\n    why: проверка\n'
+    path.write_text(text + (entry if code else ""), "utf8", newline="\n")
 
 
 def limits(project, control=0, drop="yes"):
