@@ -3,7 +3,7 @@ import json
 import re
 
 import pytest
-from conftest import (HOME, QUOTE, RECHECKER, alter, empty_cells, merge, open_only, others, product, trace)
+from conftest import (HOME, QUOTE, RECHECKER, add, alter, empty_cells, merge, open_only, others, product, trace)
 from test_table import edit, two_countries
 
 import decide
@@ -30,7 +30,7 @@ class Judges:
         self.asked, self.read = [], []
 
     def agent(self, prompt, tools, schema, model):
-        code = re.search(r"(\d+)\)\.\n", prompt)[1]
+        code = re.search(r"(\w+)\)\.\n", prompt)[1]
         if tools:
             self.collected += 1
             if "products" not in schema["properties"]:
@@ -297,6 +297,18 @@ def test_industry_outside_the_list_is_skipped(judges, counted, monkeypatch):
     run.collect(100)  # открылась следующая отрасль, её карточка даёт новые пары
     run.traps()
     assert not any("711" in (t["made_for"], t["asked_about"]) for t in records(counted))
+
+
+def test_added_industry_makes_no_traps(judges, counted):
+    add(counted, "AGENTS")
+    merge(counted)
+    assert run.main(["traps"]) == 0
+    run.collect(len(empty_cells()))  # открыты вторая отрасль очереди и вписанная
+    assert ("us", "AGENTS", "products") in run.current_cells(run.rules())
+    want(counted, 100)
+    agreed = run.rules()
+    left = run.new_traps("us", agreed, run.asked_traps(agreed)["us"])
+    assert left and not any("AGENTS" in (t["made_for"], t["asked_about"]) for t in left)
 
 
 def test_recollected_cards_keep_traps(judges, counted):
