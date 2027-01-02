@@ -230,3 +230,97 @@ def rows_of(project, name):
 
 def facts_file(project):
     return rows_of(project, "answers")
+
+
+# ---------- работы выбранной отрасли ----------
+
+WORK_QUOTE = "firms pay $300 for this work and spend 5 hours on it"
+FACTS = ("pays", "time")
+FIVE = ("Sending invoices", "Booking visits", "Training cleaners", "Ordering supplies", "Washing cloths")
+
+
+class Crew:
+    """Агенты по сценарию. passes — что сборщик назовёт в каждом проходе: работа -> факты, для которых он нашёл страницы.
+    same — новое имя -> известное: так ответит сопоставитель. broken — роль, у которой каждый запуск сорвётся."""
+
+    def __init__(self, *passes, same=(), broken=None, quote=WORK_QUOTE):
+        self.passes, self.same, self.broken, self.quote, self.asked = list(passes), dict(same), broken, quote, []
+
+    def __call__(self, prompt, tools, schema, model):
+        role = "сборщик" if tools else "судья" if "quote" in schema["properties"] else "сопоставитель"
+        self.asked.append((role, prompt))
+        if role == self.broken:
+            raise run.AgentFailed("обрыв", [trace(searches=())])
+        if role == "сборщик":
+            return {"works": [{"name": name, **{f: [f"https://example.com/{f}"] if f in found else [] for f in FACTS}}
+                              for name, found in self.passes.pop(0).items()]}, trace()
+        if role == "судья":
+            return {"answer": "yes", "quote": self.quote}, trace(searches=())
+        listed = {key: name for key, name in re.findall(r"(?m)^([KN]\d+)\. (.+)$", prompt)}
+        known = {name: key for key, name in listed.items() if key[0] == "K"}
+        return {key: known.get(self.same.get(name), "new") for key, name in listed.items() if key[0] == "N"}, trace(searches=())
+
+    def prompts(self, role):
+        return [prompt for who, prompt in self.asked if who == role]
+
+
+def hire(monkeypatch, *passes, **how):
+    crew = Crew(*passes, **how)
+    monkeypatch.setattr(run, "agent", crew)
+    monkeypatch.setattr(run, "page_text", lambda url: f"They say {crew.quote}. Bye.")
+    return crew
+
+
+@pytest.fixture
+def chosen(counted, monkeypatch):
+    """Все отрасли собраны, выбрана 56172: она прошла все фильтры."""
+    finished(counted, monkeypatch)
+    choose(counted, "56172")
+    merge(counted)
+    return counted
+
+
+def collected(monkeypatch, *passes, **how):
+    """Собрать столько проходов, сколько дано сборщику."""
+    crew = hire(monkeypatch, *passes, **how)
+    for _ in passes:
+        assert run.main(["works"]) == 0
+    return crew
+
+
+def proven(*names):
+    return dict.fromkeys(names, FACTS)
+
+
+def edit(project, change, name="questions"):
+    """Правка файла правил, попавшая в main."""
+    path = project / f"rules/{name}.yaml"
+    rules = yaml.safe_load(path.read_text("utf8"))
+    change(rules)
+    path.write_text(yaml.safe_dump(rules, allow_unicode=True, sort_keys=False), "utf8", newline="\n")
+    merge(project)
+
+
+UNUSABLE = [("99999", "нет в списке"), ("238", "not_shrinking"), ("711", "enough_firms"), ("closed", "не собрана")]
+
+
+def choose_unusable(project, monkeypatch, code):
+    """Собрать пробу и выбрать отрасль, для которой работы собирать нельзя. closed — ещё не открытая, early — проба не собрана."""
+    if code == "early":
+        choose(project, "56172")
+        merge(project)
+        return "56172"
+    open_only(project, 3 if code in ("238", "711") else 1)
+    finished(project, monkeypatch)
+    if code == "closed":
+        code = next(c for c in ("238", "711") if c not in others())
+    choose(project, code)
+    merge(project)
+    return code
+
+
+def price(capsys):
+    """Цена всех действующих ответов, как её печатает reasons."""
+    capsys.readouterr()
+    assert run.main(["reasons"]) == 0
+    return float(re.search(r"цена: \$([\d.]+)", capsys.readouterr().out)[1])
