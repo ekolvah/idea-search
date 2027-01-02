@@ -34,7 +34,7 @@
 
 ## 4. Deliver
 
-- [ ] 4.1 `agent-process archive_change added-industry`
+- [x] 4.1 `agent-process archive_change added-industry`
 - [ ] 4.2 `gh pr create --title "feat: added-industry" --body-file <отчёт>`: ссылка на issue без `Closes`, карта сценариев, что изменится в
   отборе, конфликты с PR 41 и то, что его `new_allowed: 34` к `AGENTS` не переходит
 - [ ] 4.3 `agent-process wait_for_pr <PR>`; замечания — не больше трёх кругов. Слияние включает `auto-merge.yml` после Approve
