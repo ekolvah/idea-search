@@ -179,6 +179,67 @@ works:
         time that a product promises to save do not count.
       "no": "the page states that this work takes firms of this industry no time: {work}."
 
+# ---------- вопросы о работе ----------
+
+# Стопы: «да» — работа проходит, доказанное «нет» — останавливает её. «Неизвестно» не останавливает. criteria — номера из списка
+# 64 критериев. Порядок здесь — порядок сбора: первые чаще дают «нет», и остановленная работа дальше не оплачивается.
+stops:
+  - id: scales
+    criteria: [45]
+    meaning: Эту работу можно делать для новых фирм, не прибавляя людей? «Сейчас её делают руками» — не «нет».
+    ask: "Can this work be done for more and more firms without adding people: {work}?"
+    "yes": >-
+      the page states that software or an automatic service does this work for firms of this industry or of one trade inside it, without
+      a person at the provider handling each client. The work is: {work}.
+    "no": >-
+      the page states that this work cannot be done without a person's hands, presence or judgement for each client. That people do it
+      by hand today is not enough. The work is: {work}.
+  - id: no_licence
+    criteria: [30]
+    meaning: Тому, кто делает эту работу для фирм, не нужна своя лицензия? Лицензия самой фирмы не считается.
+    ask: "May an outside company do this work for firms of this industry without a licence of its own: {work}?"
+    "yes": >-
+      the page states that whoever does this work for such firms needs no licence, permit or professional registration. The work is: {work}.
+    "no": >-
+      the page states that whoever does this work for such firms must hold a licence, permit or professional registration. A licence that
+      the firm itself needs for its main job does not count. The work is: {work}.
+  - id: repeats
+    criteria: [9]
+    meaning: Работа повторяется, и за неё платят снова и снова?
+    ask: "Do firms of this industry pay for this work again and again: {work}?"
+    "yes": >-
+      the page states that a firm of this industry or of one trade inside it pays for this work repeatedly: with every job, every month or
+      every year, or by subscription. The work is: {work}.
+    "no": "the page states that a firm needs or pays for this work only once: {work}."
+  - id: seen
+    criteria: [22]
+    meaning: Результат работы видят другие фирмы? От этого зависит, сможет ли сервис сам приводить новых клиентов.
+    ask: "Do other firms see the result of this work: {work}?"
+    "yes": >-
+      the page states that the result of this work, such as a document, a message or a web page, is sent to or used by another firm. A
+      government body and the firm's own staff do not count. The work is: {work}.
+    "no": "the page states that the result of this work stays inside the firm or goes only to a government body: {work}."
+
+# Доводы против: «да» — довод доказан. Итог работы они не меняют, их взвешивает человек.
+against:
+  - id: by_assistant
+    meaning: С работой справится обычный ИИ-помощник, без отдельного сервиса? Это критерий 37, но здесь он довод, а не стоп.
+    ask: "Can a general AI assistant do this work for a firm without a special service: {work}?"
+    "yes": "the page shows a general AI assistant, such as ChatGPT or Claude, doing this whole work for a firm or its owner: {work}."
+    "no": "the page states that a general AI assistant fails at this work or cannot be relied on for it: {work}."
+  - id: free_way
+    meaning: Фирмы обходятся бесплатно? Вопрос из docs/26-idea-search-process.md.
+    ask: "Do firms of this industry get this work done for free: {work}?"
+    "yes": >-
+      the page states that firms do this work with a free tool or template, or get it at no extra charge with something they already pay
+      for. A free trial does not count. The work is: {work}.
+    "no": "the page states that there is no free way to get this work done: {work}."
+  - id: closed
+    meaning: Сервис для этой работы уже закрылся? Вопрос из docs/26-idea-search-process.md.
+    ask: "Has a service that did this work for firms of this industry shut down: {work}?"
+    "yes": "the page names a service or company that did this work for such firms and states that it closed or dropped it: {work}."
+    "no": "the page states that no service for this work has shut down: {work}."
+
 # ---------- вопросы об отрасли ----------
 
 # criteria — номера из списка 64 критериев. Какой ответ отсеивает отрасль, сказано в rules/filters.yaml.

@@ -1,80 +1,14 @@
 """Этап 4: работы внутри выбранной отрасли. Проход за запуск, одна работа — одна строка, без доказательства — «неизвестно»."""
-import re
-
 import pytest
-import yaml
-from conftest import choose, empty_cells, finished, merge, open_only, others, rows_of, trace
+from conftest import (
+    FACTS, FIVE, UNUSABLE, WORK_QUOTE, choose, choose_unusable, collected, edit, empty_cells, finished, hire, merge, open_only, price,
+    proven, rows_of, trace)
 from test_table import second_country
 
 import run
 import works
 
-QUOTE = "firms pay $300 for this work and spend 5 hours on it"
 VAGUE = "firms spend a lot of money and time on this work"
-FACTS = ("pays", "time")
-FIVE = ("Sending invoices", "Booking visits", "Training cleaners", "Ordering supplies", "Washing cloths")
-
-
-class Crew:
-    """Агенты по сценарию. passes — что сборщик назовёт в каждом проходе: работа -> факты, для которых он нашёл страницы.
-    same — новое имя -> известное: так ответит сопоставитель. broken — роль, у которой каждый запуск сорвётся."""
-
-    def __init__(self, *passes, same=(), broken=None, quote=QUOTE):
-        self.passes, self.same, self.broken, self.quote, self.asked = list(passes), dict(same), broken, quote, []
-
-    def __call__(self, prompt, tools, schema, model):
-        role = "сборщик" if tools else "судья" if "quote" in schema["properties"] else "сопоставитель"
-        self.asked.append((role, prompt))
-        if role == self.broken:
-            raise run.AgentFailed("обрыв", [trace(searches=())])
-        if role == "сборщик":
-            return {"works": [{"name": name, **{f: [f"https://example.com/{f}"] if f in found else [] for f in FACTS}}
-                              for name, found in self.passes.pop(0).items()]}, trace()
-        if role == "судья":
-            return {"answer": "yes", "quote": self.quote}, trace(searches=())
-        listed = {key: name for key, name in re.findall(r"(?m)^([KN]\d+)\. (.+)$", prompt)}
-        known = {name: key for key, name in listed.items() if key[0] == "K"}
-        return {key: known.get(self.same.get(name), "new") for key, name in listed.items() if key[0] == "N"}, trace(searches=())
-
-    def prompts(self, role):
-        return [prompt for who, prompt in self.asked if who == role]
-
-
-def hire(monkeypatch, *passes, **how):
-    crew = Crew(*passes, **how)
-    monkeypatch.setattr(run, "agent", crew)
-    monkeypatch.setattr(run, "page_text", lambda url: f"They say {crew.quote}. Bye.")
-    return crew
-
-
-@pytest.fixture
-def chosen(counted, monkeypatch):
-    """Все отрасли собраны, выбрана 56172: она прошла все фильтры."""
-    finished(counted, monkeypatch)
-    choose(counted, "56172")
-    merge(counted)
-    return counted
-
-
-def collected(monkeypatch, *passes, **how):
-    """Собрать столько проходов, сколько дано сборщику."""
-    crew = hire(monkeypatch, *passes, **how)
-    for _ in passes:
-        assert run.main(["works"]) == 0
-    return crew
-
-
-def proven(*names):
-    return dict.fromkeys(names, FACTS)
-
-
-def edit(project, change):
-    """Правка раздела works, попавшая в main."""
-    path = project / "rules/questions.yaml"
-    rules = yaml.safe_load(path.read_text("utf8"))
-    change(rules)
-    path.write_text(yaml.safe_dump(rules, allow_unicode=True), "utf8", newline="\n")
-    merge(project)
 
 
 def current():
@@ -121,6 +55,18 @@ def test_chosen_is_validated(counted, capsys, written, field):
     assert "rules/countries/us.yaml, chosen" in told and field in told
 
 
+@pytest.mark.parametrize("limit, field", [
+    ("{why: принял}", "value"), ("{value: 34}", "why"), ("{value: -1, why: принял}", "value"), ("{value: 101, why: принял}", "value"),
+    ("{value: много, why: принял}", "value"), ("", "value")])
+def test_accepted_limit_is_validated(counted, capsys, limit, field):
+    path = counted / "rules/countries/us.yaml"
+    path.write_text(f'{path.read_text("utf8")}\nchosen:\n  code: "56172"\n  why: проверка\n  new_allowed: {limit}\n', "utf8", newline="\n")
+    merge(counted)
+    assert run.main(["table"]) == 1
+    told = capsys.readouterr().err
+    assert "rules/countries/us.yaml, chosen" in told and "new_allowed" in told and field in told
+
+
 def test_chosen_code_must_be_listed(counted):
     choose(counted, "56172")
     assert run.check() == []
@@ -142,20 +88,6 @@ def test_status_names_the_chosen_industry(counted, monkeypatch, number):
     assert "открыть следующие" not in shown and "выбирает человек" not in shown
 
 
-UNUSABLE = [("99999", "нет в списке"), ("238", "not_shrinking"), ("711", "enough_firms"), ("closed", "не собрана")]
-
-
-def choose_unusable(project, monkeypatch, code):
-    """Собрать пробу и выбрать отрасль, для которой работы собирать нельзя. closed — ещё не открытая."""
-    open_only(project, 3 if code in ("238", "711") else 1)
-    finished(project, monkeypatch)
-    if code == "closed":
-        code = next(c for c in ("238", "711") if c not in others())
-    choose(project, code)
-    merge(project)
-    return code
-
-
 @pytest.mark.parametrize("code, why", UNUSABLE)
 def test_unusable_choice_is_visible(counted, monkeypatch, code, why):
     code = choose_unusable(counted, monkeypatch, code)
@@ -166,11 +98,7 @@ def test_unusable_choice_is_visible(counted, monkeypatch, code, why):
 
 @pytest.mark.parametrize("code, why", [*UNUSABLE, (None, "chosen"), ("early", "run.py collect")])
 def test_collection_needs_a_usable_industry(counted, monkeypatch, capsys, code, why):
-    if code == "early":  # проба не собрана
-        choose(counted, "56172")
-        merge(counted)
-    else:
-        choose_unusable(counted, monkeypatch, code)
+    choose_unusable(counted, monkeypatch, code)
     crew = hire(monkeypatch, proven(*FIVE))
     assert run.main(["works"]) == 1
     assert why in capsys.readouterr().err
@@ -178,13 +106,6 @@ def test_collection_needs_a_usable_industry(counted, monkeypatch, capsys, code, 
 
 
 # ---------- проход ----------
-
-def price(capsys):
-    """Цена всех действующих ответов, как её печатает reasons."""
-    capsys.readouterr()
-    assert run.main(["reasons"]) == 0
-    return float(re.search(r"цена: \$([\d.]+)", capsys.readouterr().out)[1])
-
 
 def test_one_pass_per_run(chosen, monkeypatch, capsys):
     before = price(capsys)
@@ -200,11 +121,7 @@ def test_one_pass_per_run(chosen, monkeypatch, capsys):
 def test_country_without_a_choice_is_skipped(chosen, monkeypatch):
     """Во второй стране отрасль ещё не выбрана: первой это не мешает."""
     second_country(chosen, monkeypatch)
-    path = chosen / "rules/countries/ca.yaml"
-    rule = yaml.safe_load(path.read_text("utf8"))
-    del rule["chosen"]
-    path.write_text(yaml.safe_dump(rule, allow_unicode=True), "utf8", newline="\n")
-    merge(chosen)
+    edit(chosen, lambda r: r.pop("chosen"), "countries/ca")
     assert run.main(["load"]) == 0
     collected(monkeypatch, proven("Sending invoices"))
     assert current() == ["day"]
@@ -361,7 +278,7 @@ MORE = "Дальше: python run.py works"
     ([], [MORE], ["достаточно"]),
     ([cell("day", new="abcde")], [MORE], ["достаточно"]),
     ([cell("day", new="abcd"), cell("money", known="abcd", new="e", unproven="fg")],
-     ["новых 1 из 5", "предел 25%", "без доказательства: 2", "достаточно", "следующего этапа ещё нет"], [MORE]),
+     ["новых 1 из 5", "предел 25%", "без доказательства: 2", "достаточно"], [MORE, "следующего этапа ещё нет"]),
     ([cell("day", new="abcdef"), cell("money", known="abcdef", new="gh")], ["новых 2 из 8", "достаточно"], [MORE]),
     ([cell("day", new="abc"), cell("money", known="abc", new="de")], ["новых 2 из 5", MORE], ["достаточно"]),
     ([cell("day", new="abcd", unproven="xy"), LATE], ["новых 2 из 6", MORE], ["достаточно"]),
@@ -372,8 +289,24 @@ MORE = "Дальше: python run.py works"
 ])
 def test_completeness(project, done, expected, absent):
     merge(project)
-    shown = works.next_step(run.rules()["works"], done)
+    shown = works.next_step(works.terms(run.rules(), "us"), done)
     assert [text for text in expected if text not in shown] == [] and [text for text in absent if text in shown] == [], shown
+
+
+@pytest.mark.parametrize("own, enough", [(34, True), (33, False), (None, False)])
+def test_accepted_list(chosen, monkeypatch, own, enough):
+    """Новых 3 из 9 — 33,3%: больше общего предела. Список достаточен, только если человек принял такую долю для этой отрасли."""
+    known, new = proven(*FIVE, "Ironing"), proven("Folding", "Dusting", "Waxing")
+    collected(monkeypatch, known, known | new)
+    if own is not None:
+        edit(chosen, lambda r: r["chosen"].update(new_allowed={"value": own, "why": "видел числа"}), "countries/us")
+    shown = run.status()
+    assert "новых 3 из 9" in shown and "предел 25%" in shown
+    assert ("достаточно" in shown, "принял человек: видел числа" in shown, "python run.py stops" in shown) == (enough,) * 3
+    assert (MORE in shown) == (not enough) and (f"{own}%" in shown) == (own is not None)
+    crew = hire(monkeypatch, known)
+    assert run.main(["works"]) == 0
+    assert bool(crew.asked) == (not enough)
 
 
 # ---------- таблица ----------
@@ -386,7 +319,7 @@ def test_every_named_work_is_in_the_table(chosen, monkeypatch):
         "Training cleaners": ("yes", "yes", "unknown")}
     row = rows["Sending invoices"]
     assert (row["country"], row["code"], row["industry"], row["passes"]) == ("us", "56172", "Cleaning", "day")
-    assert (row["time_why"], row["time_quote"], row["time_url"]) == ("доказано", QUOTE, "https://example.com/time")
+    assert (row["time_why"], row["time_quote"], row["time_url"]) == ("доказано", WORK_QUOTE, "https://example.com/time")
     assert all(r[f"{f}_why"] for r in rows.values() for f in FACTS)
 
 
