@@ -183,7 +183,7 @@ def universe(agreed):
     """Отрасли всех стран из правил."""
     rows = []
     for name, rule in agreed["countries"].items():
-        path, control = ROOT / f"data/{name}/universe.csv", {item["code"] for item in rule["control"]}
+        path = ROOT / f"data/{name}/universe.csv"
         if not path.exists():
             raise Stop(f"список отраслей страны {name} ещё не загружен. Дальше: python run.py load")
         loaded = read_json(ROOT / f"data/{name}/sources.json", {})
@@ -196,8 +196,8 @@ def universe(agreed):
                 r[key] = int(r[key]) if r[key] else None
             for key in ("solo_complete", "employer_complete"):
                 r[key] = r[key] == "True"
-            rows.append({**r, "country": name, "label": rule["label"], "classification": rule["classification"],
-                         "search_sites": rule["search_sites"]["value"], "control": r["code"] in control})
+            rows.append(decide.placed(r, name, rule))
+        rows += decide.added(name, rule)
     return rows
 
 
@@ -637,7 +637,8 @@ def new_traps(name, agreed, asked):
     found = decide.trapped(asked, agreed)
     if found["asked"] >= found["traps"]:
         return []
-    rows, known = listed(agreed), {(t["product"], t["asked_about"]) for t in asked}
+    rows = {key for key, row in listed(agreed).items() if not row["added"]}  # соседей вписанной по коду не узнать
+    known = {(t["product"], t["asked_about"]) for t in asked}
     cards = {code: card["products"] for (country, code, question), card in cells().items()
              if country == name and (country, code) in rows and question == agreed["products"]["id"]}
     return [p for p in decide.trap_pairs(cards, agreed["order_seed"]["value"]) if (p["product"], p["asked_about"]) not in known]
@@ -1011,9 +1012,9 @@ def check_sources(name):
 
 def check_chosen(name, agreed):
     """Опечатку в коде выбранной отрасли видно в PR, а не после него."""
-    choice = agreed["countries"].get(name, {}).get("chosen")
-    rows = csv.DictReader((ROOT / f"data/{name}/universe.csv").read_text("utf8").splitlines())
-    if choice and choice["code"] not in {row["code"] for row in rows}:
+    rule = agreed["countries"].get(name, {})
+    choice, loaded = rule.get("chosen"), (ROOT / f"data/{name}/universe.csv").read_text("utf8").splitlines()
+    if choice and choice["code"] not in {row["code"] for row in [*csv.DictReader(loaded), *rule.get("added", [])]}:
         raise Stop(f"{decide.COUNTRIES}{name}.yaml, chosen: отрасли {choice['code']} нет в списке страны {name}")
 
 

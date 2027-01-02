@@ -23,6 +23,21 @@ def at_least(low, high, threshold):
     return UNKNOWN
 
 
+def placed(row, name, rule, added=False):
+    """Строка списка с тем, что о ней говорят правила страны."""
+    return {**row, "country": name, "label": rule["label"], "classification": rule["classification"],
+            "search_sites": rule["search_sites"]["value"], "control": row["code"] in {c["code"] for c in rule["control"]},
+            "added": added}
+
+
+def added(name, rule):
+    """Отрасли, которые человек вписал сам: в статистике их нет, поэтому чисел нет тоже."""
+    nothing = {**dict.fromkeys(("solo_low", "employer_low", "solo_now", "solo_before")),
+               "solo_complete": False, "employer_complete": False}
+    return [{**placed({**nothing, "code": item["code"], "title": item["title"]}, name, rule, added=True),
+             "classification": f"no {rule['classification']} code,"} for item in rule.get("added", [])]
+
+
 def capable_firms(row):
     """Границы числа мелких фирм, способных платить: без работников с нужной выручкой + с работниками до порога."""
     low = (row["solo_low"] or 0) + (row["employer_low"] or 0)
@@ -83,6 +98,7 @@ def table(rows, answers, filters, first=()):
         checks = {f["id"]: verdict(f, {**got, **numbers}[f["column"]]) for f in filters}
         (low, high), (delta, _) = numbers["capable_firms"], numbers["change"]
         out.append({"country": row["country"], "code": row["code"], "title": row["title"], "control": row["control"],
+                    "added": row["added"],
                     "capable_firms": low, "complete": high is not None,
                     "change": None if delta is None else round(delta, 4),
                     **{column: ABSENT if value is None else value for column, value in got.items()},
@@ -210,12 +226,16 @@ def believed(asked):
 # ---------- что дальше ----------
 
 def opened(everyone, agreed, judged):
-    """Отрасли, по которым разрешён сбор: контрольные и первые из очереди каждой страны. judged — итог trials."""
+    """Отрасли, по которым разрешён сбор: контрольные, первые из очереди каждой страны и, когда способ принят, вписанные.
+
+    judged — итог trials.
+    """
     out = []
     for name, found in judged.items():
         ours = [r for r in everyone if r["country"] == name]
-        waiting = queue([r for r in ours if not r["control"]], agreed["filters"], agreed["order_seed"]["value"])
+        waiting = queue([r for r in ours if not r["control"] and not r["added"]], agreed["filters"], agreed["order_seed"]["value"])
         out += [r for r in ours if r["control"]] + waiting[: found["open"]]
+        out += [r for r in ours if r["added"] and found["accepted"]]
     return out
 
 
@@ -235,7 +255,7 @@ def trial(name, agreed, rows, full, cells, traps=((), 0)):
     rows — строки таблицы, full — те из них, где собрано всё, cells[(страна, код, вопрос)] — действующие ответы,
     traps — действующие ловушки и число пар, о которых ещё не спрашивали.
     """
-    control, others = [r for r in rows if r["control"]], [r for r in rows if not r["control"]]
+    control, others = [r for r in rows if r["control"]], [r for r in rows if not r["control"] and not r["added"]]
     allowed = min(agreed["countries"][name]["open"]["value"], len(others))
     first = min(agreed["probe"]["value"], allowed)
     collected = all(r in full for r in control) and sum(r in full for r in others) >= first
@@ -254,7 +274,7 @@ def trial(name, agreed, rows, full, cells, traps=((), 0)):
     hope = sum(r["products"] == ABSENT for r in control)
     problem = broken(out, hope)
     accepted = collected and not problem and out["asked"] >= out["traps"]
-    return {**out, "problem": problem, "open": allowed if accepted else first}
+    return {**out, "problem": problem, "accepted": accepted, "open": allowed if accepted else first}
 
 
 def broken(found, hope):
@@ -319,8 +339,9 @@ def next_step(name, found, empty, outside, chosen=None):
     """Что собрано по стране и что дальше. found — итог trials, empty — число пустых клеток, outside — отраслей вне списка,
     chosen — что делать с выбранной отраслью, если человек её выбрал."""
     made, full = found["rows"], found["full"]
+    extra = sum(r["added"] for r in made)
     shown = (f"{name}: в списке {len(made)}, вне списка {outside}, открыто {found['open']} и контрольных "
-             f"{found['control']}, собрано {len(full)}. ")
+             f"{found['control']}{f', вписано человеком {extra}' if extra else ''}, собрано {len(full)}. ")
     wait = unready(name, found, empty)
     if wait:
         return shown + wait
@@ -346,14 +367,15 @@ def unready(name, found, empty):
 
 
 def unusable(name, code, found, agreed):
-    """Почему работы выбранной отрасли собирать нельзя; None — можно."""
+    """Почему работы выбранной отрасли собирать нельзя; None — можно. О вписанной статистика молчит, её фильтры не требуем."""
     row = next((r for r in found["rows"] if r["code"] == code), None)
     if row is None:
         why = "её нет в списке отраслей"
     elif row not in found["full"]:
         why = "она не собрана"
     else:
-        why = ", ".join(f"фильтр {f['id']} — {row[f['id']]}" for f in agreed["filters"] if row[f["id"]] != YES)
+        why = ", ".join(f"фильтр {f['id']} — {row[f['id']]}" for f in agreed["filters"]
+                        if row[f["id"]] != YES and not (row["added"] and f["column"] in ORIGINS))
     return f"{why}. Дальше: PR с другой отраслью в {COUNTRIES}{name}.yaml, chosen" if why else None
 
 
@@ -395,7 +417,7 @@ CARD_COLUMNS = {  # столбцы карточки сервисов: вид и 
     "products_at_limit": (ESTIMATE, "True — агент назвал разрешённый max: список мог быть длиннее"),
     "named": (ESTIMATE, "сколько сервисов назвал агент, без проверки"),
     "unclear": (ESTIMATE, "не засчитаны, потому что страница не открылась или на ней не нашлось цены")}
-OWN_COLUMNS = ("country", "code", "title", "control", *ORIGINS, *CARD_COLUMNS, "result")
+OWN_COLUMNS = ("country", "code", "title", "control", "added", *ORIGINS, *CARD_COLUMNS, "result")
 LEAST = {"probe": 1, "misses_allowed": 0, "facts_per_miss": 1, "stop_misses_allowed": 0, "traps": 0,
          "traps_allowed": 0}  # меньше нельзя
 VALUES = {**dict.fromkeys(("model", "recheck_model", "order_seed"), TEXT),
@@ -496,6 +518,13 @@ def country(name, agreed, countries):
     for item in agreed["control"]:
         need(f"{name}, control", item, dict.fromkeys(("code", "name", "product", "source"), TEXT))
     unique(f"{name}, control", "code", [item["code"] for item in agreed["control"]])
+    if "added" in agreed:
+        need(name, agreed, {"added": (list,)})
+        for item in agreed["added"]:
+            need(f"{name}, added", item, dict.fromkeys(("code", "title", "why"), TEXT))
+            if not re.fullmatch("[A-Z]+", item["code"]):
+                raise ValueError(f"{name}, added: код {item['code']} должен быть из заглавных латинских букв")
+        unique(f"{name}, added", "code", [item["code"] for item in agreed["added"]])
     if "chosen" in agreed:
         need(f"{name}, chosen", agreed["chosen"], {"code": TEXT, "why": TEXT})
 
@@ -526,8 +555,9 @@ def columns(agreed):
         own = f"{COUNTRIES}{name}.yaml"
         files, searched = f"{own}, list_files", f"; где искали: {own}, search_sites"
         listed = f"{rule['classification']}: {files}; что загружено — data/{name}/sources.json"
+        listed += f"; вписанные человеком: {own}, added" if "added" in rule else ""
         found = {"country": (GUESS, own), "code": (STATISTICS, listed), "title": (STATISTICS, listed),
-                 "control": (GUESS, f"{own}, control"),
+                 "control": (GUESS, f"{own}, control"), "added": (GUESS, f"{own}, added"),
                  **{column: (origin["kind"], f"{origin['source']} Файлы: {files}")
                     for column, origin in rule["origins"].items()},
                  **{column: (kind, f"{RULES[0]}, products: {what}{searched}")

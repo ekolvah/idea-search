@@ -532,7 +532,7 @@ def test_only_proven_approval_stops(approval, result):
 
 def listed(code, firms=30000, complete=True):
     """Строка списка отраслей, где с 2022 года ничего не менялось."""
-    return {"country": "us", "code": str(code), "title": "t", "control": False, "solo_now": 1, "solo_before": 1,
+    return {"country": "us", "code": str(code), "title": "t", "control": False, "added": False, "solo_now": 1, "solo_before": 1,
             "solo_low": firms, "solo_complete": complete, "employer_low": 0, "employer_complete": True}
 
 

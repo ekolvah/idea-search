@@ -11,25 +11,25 @@
 
 ## 2. Вписанная отрасль
 
-- [ ] 2.1 `decide.country`, `run.check_chosen`: проверка раздела и кода выбранной (решение 1); проверка: `test_added_is_validated`,
+- [x] 2.1 `decide.country`, `run.check_chosen`: проверка раздела и кода выбранной (решение 1); проверка: `test_added_is_validated`,
   `test_chosen_code_may_be_added`
-- [ ] 2.2 `decide.placed`, `decide.added`, `run.universe`, `decide.table`, `decide.columns`, `decide.OWN_COLUMNS`: строка, пометка, происхождение (решения 1, 2, 5);
+- [x] 2.2 `decide.placed`, `decide.added`, `run.universe`, `decide.table`, `decide.columns`, `decide.OWN_COLUMNS`: строка, пометка, происхождение (решения 1, 2, 5);
   проверка: `test_added_industry_is_marked`, `test_origin_names_the_added`, `test_mark_column_is_taken`, `test_agent_sees_there_is_no_code`, `test_collected_answers_stay`
-- [ ] 2.3 `decide.trial`, `decide.opened`, `decide.next_step`: открытие после приёмки, число в состоянии (решение 3); проверка:
+- [x] 2.3 `decide.trial`, `decide.opened`, `decide.next_step`: открытие после приёмки, число в состоянии (решение 3); проверка:
   `test_added_industry_waits_for_the_method`
-- [ ] 2.4 `run.new_traps`: вписанная не участвует в ловушках (решение 3); проверка: `test_added_industry_makes_no_traps`
-- [ ] 2.5 `decide.unusable`: какие фильтры нужны (решение 4); проверка: `test_added_choice_leads_to_works`, `test_added_choice_needs_page_filters`
-- [ ] 2.6 `rules/countries/us.yaml`: `added` и `chosen`; `rules/filters.yaml`: комментарий об исключении; проверка: `python run.py check`, код 0
-- [ ] 2.7 `README.md`, `CLAUDE.md`, `docs/10-business-principles.md` (раздел 8), `docs/28-agent-architecture.md`; проверка:
+- [x] 2.4 `run.new_traps`: вписанная не участвует в ловушках (решение 3); проверка: `test_added_industry_makes_no_traps`
+- [x] 2.5 `decide.unusable`: какие фильтры нужны (решение 4); проверка: `test_added_choice_leads_to_works`, `test_added_choice_needs_page_filters`
+- [x] 2.6 `rules/countries/us.yaml`: `added` и `chosen`; `rules/filters.yaml`: комментарий об исключении; проверка: `python run.py check`, код 0
+- [x] 2.7 `README.md`, `CLAUDE.md`, `docs/10-business-principles.md` (раздел 8), `docs/28-agent-architecture.md`; проверка:
   `git grep -n "48411" -- README.md CLAUDE.md docs` не называет её отраслью, которую доводят сейчас
-- [ ] 2.8 Закоммитить группу с отметками
+- [x] 2.8 Закоммитить группу с отметками
 
 ## 3. Verify
 
-- [ ] 3.1 `/simplify` без аргумента, закоммитить правки
-- [ ] 3.2 `openspec validate --strict --all`; проверка: код 0
-- [ ] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
-- [ ] 3.4 На настоящих ответах, только чтение, без агентов: метки собранных ответов прежние, состояние с правилами ветки во временной копии
+- [x] 3.1 `/simplify` без аргумента, закоммитить правки
+- [x] 3.2 `openspec validate --strict --all`; проверка: код 0
+- [x] 3.3 `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`; проверка: код 0
+- [x] 3.4 На настоящих ответах, только чтение, без агентов: метки собранных ответов прежние, состояние с правилами ветки во временной копии
   называет `python run.py collect`, открыты прежние отрасли и `AGENTS`
 
 ## 4. Deliver

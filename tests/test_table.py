@@ -600,7 +600,7 @@ def test_probe_is_accepted_by_misses(counted, said, rejecting, allowed, expected
     misses, unquoted, accepted = expected
     agreed = run.rules()
     agreed["stop_misses_allowed"]["value"] = allowed
-    rows = [{"country": "us", "code": str(n), "control": n < 3, "products": 5, "enough_products": "yes"} for n in range(6)]
+    rows = [{"country": "us", "code": str(n), "control": n < 3, "added": False, "products": 5, "enough_products": "yes"} for n in range(6)]
     facts = {str(n): judged(*answer) for n, answer in enumerate([*said, *[("yes",)] * (178 - len(said))])}
     ours = {("us", "0", "products"): {"products": [{"name": "Alpha", "facts": facts}]},
             ("us", "0", "vendor_needs_approval"): judged(*rejecting, collected={"answer": "yes"})}
